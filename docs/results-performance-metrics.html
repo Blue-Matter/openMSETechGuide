@@ -5,7 +5,7 @@
 <meta name="generator" content="quarto-1.9.38">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <meta name="description" content="Management Strategy Evaluation with openMSE">
-<title>Getting Started – openMSE Technical Manual</title>
+<title>16&nbsp; Performance Metrics – openMSE Technical Manual</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -21,6 +21,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -30,8 +65,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./start-openmse.html" rel="next">
-<link href="./index.html" rel="prev">
+<link href="./results-slick.html" rel="next">
+<link href="./results-plotting.html" rel="prev">
 <link href="./images/favicon.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -68,7 +103,32 @@ ul.task-list li input[type="checkbox"] {
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script>
+}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script><script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 </head>
 <body class="nav-sidebar floating quarto-light">
 
@@ -77,7 +137,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./start-overview.html">Getting Started</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./results-overview.html">Results and Performance</a></li><li class="breadcrumb-item"><a href="./results-performance-metrics.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Performance Metrics</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -112,13 +172,13 @@ ul.task-list li input[type="checkbox"] {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="./start-overview.html" class="sidebar-item-text sidebar-link active">
+            <a href="./start-overview.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Getting Started</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./start-openmse.html" class="sidebar-item-text sidebar-link">
@@ -225,11 +285,11 @@ ul.task-list li input[type="checkbox"] {
       <div class="sidebar-item-container"> 
             <a href="./results-overview.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Results and Performance</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./results-plotting.html" class="sidebar-item-text sidebar-link">
@@ -238,7 +298,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./results-performance-metrics.html" class="sidebar-item-text sidebar-link">
+  <a href="./results-performance-metrics.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Performance Metrics</span></span></a>
   </div>
 </li>
@@ -413,12 +473,27 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+<li><a href="#sec-performance-functions" id="toc-sec-performance-functions" class="nav-link active" data-scroll-target="#sec-performance-functions"><span class="header-section-number">16.1</span> Performance Metric Functions</a></li>
+  <li><a href="#sec-performance-pm" id="toc-sec-performance-pm" class="nav-link" data-scroll-target="#sec-performance-pm"><span class="header-section-number">16.2</span> The <code>pm</code> Object</a></li>
+  <li>
+<a href="#sec-performance-builtin" id="toc-sec-performance-builtin" class="nav-link" data-scroll-target="#sec-performance-builtin"><span class="header-section-number">16.3</span> Built-In Metrics</a>
+  <ul class="collapse">
+<li><a href="#stocks-and-complexes" id="toc-stocks-and-complexes" class="nav-link" data-scroll-target="#stocks-and-complexes"><span class="header-section-number">16.3.1</span> Stocks and Complexes</a></li>
+  </ul>
+</li>
+  <li><a href="#sec-performance-years" id="toc-sec-performance-years" class="nav-link" data-scroll-target="#sec-performance-years"><span class="header-section-number">16.4</span> Choosing the Evaluation Years</a></li>
+  <li><a href="#sec-performance-multiple-oms" id="toc-sec-performance-multiple-oms" class="nav-link" data-scroll-target="#sec-performance-multiple-oms"><span class="header-section-number">16.5</span> Several Operating Models</a></li>
+  <li><a href="#sec-performance-custom" id="toc-sec-performance-custom" class="nav-link" data-scroll-target="#sec-performance-custom"><span class="header-section-number">16.6</span> Custom Performance Metrics</a></li>
+  <li><a href="#see-also" id="toc-see-also" class="nav-link" data-scroll-target="#see-also"><span class="header-section-number">16.7</span> See Also</a></li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/blue-matter/openMSETechGuide/edit/master/results-performance-metrics.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
-<h1 class="title"><span id="sec-gettingstarted" class="quarto-section-identifier">Getting Started</span></h1>
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./results-overview.html">Results and Performance</a></li><li class="breadcrumb-item"><a href="./results-performance-metrics.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Performance Metrics</span></a></li></ol></nav><div class="quarto-title">
+<h1 class="title"><span id="sec-performance" class="quarto-section-identifier"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Performance Metrics</span></span></h1>
 </div>
 
 
@@ -432,15 +507,285 @@ ul.task-list li input[type="checkbox"] {
   
 
 
-</header><p>This part introduces <code>openMSE</code> and walks through the core workflow from object construction to a complete management strategy evaluation. No prior familiarity with the package is assumed.</p>
-<p><a href="#sec-overview" class="quarto-xref"><span class="quarto-unresolved-ref">sec-overview</span></a> introduces the primary objects and functions, explains how they fit together in the framework, and describes the S4 class system that underpins it.</p>
-<p><a href="#sec-primaryobjects" class="quarto-xref"><span class="quarto-unresolved-ref">sec-primaryobjects</span></a> gives a tour of the key object classes, with descriptions of their main slots and how they relate to each other.</p>
-<p><a href="#sec-exampleobjects" class="quarto-xref"><span class="quarto-unresolved-ref">sec-exampleobjects</span></a> provides an overview of the built-in example objects available in <code>openMSE</code>.</p>
-<p><a href="#sec-example-mse" class="quarto-xref"><span class="quarto-unresolved-ref">sec-example-mse</span></a> runs a complete MSE using a built-in operating model, covering historical simulation, specifying management procedures, and running forward projections.</p>
+</header><p>Performance metrics (PMs) are the quantitative summaries used to compare management procedures against the objectives set for a fishery. For example, the probability that the stock is above a limit reference point, the mean catch, or the variability of the catch from one management cycle to the next.</p>
+<p>This chapter describes the built-in performance metric functions, the <code>pm</code> object they return, and how to write a custom performance metric. <a href="results-slick.html" class="quarto-xref"><span>Chapter 17</span></a> describes how the performance metrics are visualised and explored with <a href="https://slick.bluematterscience.com/">Slick</a>.</p>
+<p>The examples use an <code>MSE</code> object from the example in <a href="start-example-mse.html" class="quarto-xref"><span>Chapter 5</span></a>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">Hist</span> <span class="op">&lt;-</span> <span class="fu">Simulate</span><span class="op">(</span><span class="va">SingleStockOM</span><span class="op">)</span></span>
+<span><span class="va">MSE</span>  <span class="op">&lt;-</span> <span class="fu">Project</span><span class="op">(</span><span class="va">Hist</span>, MPs <span class="op">=</span> <span class="fu">ExampleMPs</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="sec-performance-functions" class="level2" data-number="16.1"><h2 data-number="16.1" class="anchored" data-anchor-id="sec-performance-functions">
+<span class="header-section-number">16.1</span> Performance Metric Functions</h2>
+<p>Each built-in performance metric is a function with the prefix <code>PM_</code>, which takes an <code>MSE</code> object and returns a <code>pm</code> object:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">pm</span> <span class="op">&lt;-</span> <span class="fu">PM_Status</span><span class="op">(</span><span class="va">MSE</span><span class="op">)</span></span>
+<span><span class="va">pm</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><a href="https://msetool.openmse.com/reference/PM.html" target="_blank" rel="noopener"><code>PM_Status()</code></a> is the probability that the stock is neither overfished nor subject to overfishing (<span class="math inline">\(SB &gt; SB_\text{MSY}\)</span> and <span class="math inline">\(F &lt; F_\text{MSY}\)</span>), the green quadrant of the Kobe plot. The arguments common to most metrics are:</p>
+<ul>
+<li>
+<code>Years</code>: the calendar years over which the metric is calculated (<a href="#sec-performance-years" class="quarto-xref"><span>Section 16.4</span></a>).</li>
+<li>
+<code>Ref</code>: the reference or threshold value of the objective, e.g.&nbsp;<code>Ref = 0.5</code> in <a href="https://msetool.openmse.com/reference/PM.html" target="_blank" rel="noopener"><code>PM_SBSBMSY()</code></a> for the probability that <span class="math inline">\(SB &gt; 0.5\,SB_\text{MSY}\)</span>.</li>
+<li>
+<code>Lim</code>, <code>Target</code>, <code>Reference</code>: the limit or target of the limit and rebuilding metrics, as a fraction of <span class="math inline">\(SB_\text{MSY}\)</span> (<code>Reference = "MSY"</code>, the default) or of unfished spawning biomass (<code>Reference = "Unfished"</code>).</li>
+</ul></section><section id="sec-performance-pm" class="level2" data-number="16.2"><h2 data-number="16.2" class="anchored" data-anchor-id="sec-performance-pm">
+<span class="header-section-number">16.2</span> The <code>pm</code> Object</h2>
+<p>A <a href="https://msetool.openmse.com/reference/pm-class.html" target="_blank" rel="noopener"><code>pm-class</code></a> object holds three summaries of the metric:</p>
+<ul>
+<li>
+<code>Stat</code>: the statistic itself (e.g.&nbsp;<span class="math inline">\(SB/SB_\text{MSY}\)</span>, or the catch), for each simulation, stock, and MP.</li>
+<li>
+<code>Prob</code>: for each simulation, stock, and MP, the probability of meeting the objective: the proportion of years in <code>Years</code> in which the objective is met. <code>Prob</code> is always scaled so that higher values are better outcomes.</li>
+<li>
+<code>Mean</code>: <code>Prob</code> averaged over the simulations, for each stock and MP.</li>
+</ul>
+<p>A metric with an objective (e.g.&nbsp;<span class="math inline">\(SB &gt; SB_\text{MSY}\)</span>) is a <em>probability</em>. A metric with no objective (e.g.&nbsp;the mean catch from <a href="https://msetool.openmse.com/reference/PM.html" target="_blank" rel="noopener"><code>PM_Yield()</code></a>) is a <em>statistic</em>: its <code>Prob</code> is <code>NA</code>, and <code>Mean</code> is <code>Stat</code> averaged over the simulations. The <code>pm</code> object also records the <code>Name</code> and <code>Caption</code> of the metric, the <code>Ref</code> value, the <code>MPs</code>, and the <code>Years</code> it was calculated over.</p>
+<p><a href="https://msetool.openmse.com/reference/PM-accessors.html" target="_blank" rel="noopener"><code>Stat()</code></a>, <a href="https://msetool.openmse.com/reference/PM-accessors.html" target="_blank" rel="noopener"><code>Prob()</code></a>, and <a href="https://msetool.openmse.com/reference/PM-accessors.html" target="_blank" rel="noopener"><code>Mean()</code></a> return these summaries as data frames:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">Mean</span><span class="op">(</span><span class="fu">PM_Status</span><span class="op">(</span><span class="va">MSE</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu">Stat</span><span class="op">(</span><span class="fu">PM_Yield</span><span class="op">(</span><span class="va">MSE</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section><section id="sec-performance-builtin" class="level2" data-number="16.3"><h2 data-number="16.3" class="anchored" data-anchor-id="sec-performance-builtin">
+<span class="header-section-number">16.3</span> Built-In Metrics</h2>
+<p>The tables below list the built-in metrics by type. A metric with an objective in the last column is a probability; the others are statistics. See <a href="https://msetool.openmse.com/reference/PM.html" target="_blank" rel="noopener"><code>?PM</code></a> for the arguments of each function, and <a href="https://msetool.openmse.com/reference/PM-equations.html" target="_blank" rel="noopener"><code>?PM-equations</code></a> for the mathematical definition of each metric.</p>
+<p><strong>Stock status</strong></p>
+<table class="caption-top table">
+<thead><tr class="header">
+<th>Function</th>
+<th>Statistic</th>
+<th>Objective</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>
+<a href="https://msetool.openmse.com/reference/PM.html" target="_blank" rel="noopener"><code>PM_SBSBMSY()</code></a>, <a href="https://msetool.openmse.com/reference/PM.html" target="_blank" rel="noopener"><code>PM_SPSPMSY()</code></a>
+</td>
+<td>
+<span class="math inline">\(SB/SB_\text{MSY}\)</span>, <span class="math inline">\(SP/SP_\text{MSY}\)</span>
+</td>
+<td>ratio &gt; <code>Ref</code> (default 1)</td>
+</tr>
+<tr class="even">
+<td><a href="https://msetool.openmse.com/reference/PM.html" target="_blank" rel="noopener"><code>PM_FFMSY()</code></a></td>
+<td><span class="math inline">\(F/F_\text{MSY}\)</span></td>
+<td>ratio &lt; <code>Ref</code> (default 1)</td>
+</tr>
+<tr class="odd">
+<td>
+<a href="https://msetool.openmse.com/reference/PM.html" target="_blank" rel="noopener"><code>PM_SBSB0()</code></a>, <a href="https://msetool.openmse.com/reference/PM.html" target="_blank" rel="noopener"><code>PM_SPSP0()</code></a>
+</td>
+<td>
+<span class="math inline">\(SB/SB_0\)</span>, <span class="math inline">\(SP/SP_0\)</span>
+</td>
+<td>ratio &gt; <code>Ref</code> (default 0.2)</td>
+</tr>
+<tr class="even">
+<td><a href="https://msetool.openmse.com/reference/PM.html" target="_blank" rel="noopener"><code>PM_Status()</code></a></td>
+<td></td>
+<td>
+<span class="math inline">\(SB &gt; SB_\text{MSY}\)</span> and <span class="math inline">\(F &lt; F_\text{MSY}\)</span> (Kobe green)</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msetool.openmse.com/reference/PM.html" target="_blank" rel="noopener"><code>PM_Red()</code></a></td>
+<td></td>
+<td>
+<span class="math inline">\(SB &lt; SB_\text{MSY}\)</span> and <span class="math inline">\(F &gt; F_\text{MSY}\)</span> (Kobe red)</td>
+</tr>
+<tr class="even">
+<td><a href="https://msetool.openmse.com/reference/PM.html" target="_blank" rel="noopener"><code>PM_Kobe()</code></a></td>
+<td></td>
+<td>in the Kobe quadrant given by <code>Quadrant</code>
+</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msetool.openmse.com/reference/PM.html" target="_blank" rel="noopener"><code>PM_MinStatus()</code></a></td>
+<td>lowest <span class="math inline">\(SB/SB_\text{MSY}\)</span> (or <span class="math inline">\(SB/SB_0\)</span>) over <code>Years</code>
+</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Limits and rebuilding</strong></p>
+<table class="caption-top table">
+<thead><tr class="header">
+<th>Function</th>
+<th>Statistic</th>
+<th>Objective</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>
+<a href="https://msetool.openmse.com/reference/PM.html" target="_blank" rel="noopener"><code>PM_SBSBlim()</code></a>, <a href="https://msetool.openmse.com/reference/PM.html" target="_blank" rel="noopener"><code>PM_SPSPlim()</code></a>
+</td>
+<td>
+<span class="math inline">\(SB/SB_\text{MSY}\)</span> relative to <code>Lim</code>
+</td>
+<td>
+<span class="math inline">\(SB &gt;\)</span> <code>Lim</code> <span class="math inline">\(SB_\text{MSY}\)</span> in each year</td>
+</tr>
+<tr class="even">
+<td><a href="https://msetool.openmse.com/reference/PM.html" target="_blank" rel="noopener"><code>PM_Safety()</code></a></td>
+<td></td>
+<td>
+<span class="math inline">\(SB &gt;\)</span> <code>Lim</code> <span class="math inline">\(SB_\text{MSY}\)</span> in every year of <code>Years</code>
+</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msetool.openmse.com/reference/PM.html" target="_blank" rel="noopener"><code>PM_Rebuild()</code></a></td>
+<td></td>
+<td>
+<span class="math inline">\(SB &gt;\)</span> <code>Target</code> <span class="math inline">\(SB_\text{MSY}\)</span> in <code>Year</code>, for stocks overfished at the end of the historical period</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Yield</strong></p>
+<table class="caption-top table">
+<thead><tr class="header">
+<th>Function</th>
+<th>Statistic</th>
+<th>Objective</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>
+<a href="https://msetool.openmse.com/reference/PM.html" target="_blank" rel="noopener"><code>PM_Yield()</code></a>, <a href="https://msetool.openmse.com/reference/PM.html" target="_blank" rel="noopener"><code>PM_Removals()</code></a>, <a href="https://msetool.openmse.com/reference/PM.html" target="_blank" rel="noopener"><code>PM_Landings()</code></a>
+</td>
+<td>mean catch (removals or landings)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><a href="https://msetool.openmse.com/reference/PM.html" target="_blank" rel="noopener"><code>PM_LogYield()</code></a></td>
+<td>mean log catch</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><a href="https://msetool.openmse.com/reference/PM.html" target="_blank" rel="noopener"><code>PM_RelYield()</code></a></td>
+<td>mean catch relative to MSY</td>
+<td>relative catch &gt; <code>Ref</code>, if <code>Ref</code> is given</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Variability and TAC</strong></p>
+<table class="caption-top table">
+<thead><tr class="header">
+<th>Function</th>
+<th>Statistic</th>
+<th>Objective</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://msetool.openmse.com/reference/PM.html" target="_blank" rel="noopener"><code>PM_AAVY()</code></a></td>
+<td>mean relative change in the TAC (or catch) between management cycles</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><a href="https://msetool.openmse.com/reference/PM.html" target="_blank" rel="noopener"><code>PM_AAVE()</code></a></td>
+<td>mean relative change in effort between management cycles</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><a href="https://msetool.openmse.com/reference/PM.html" target="_blank" rel="noopener"><code>PM_Stability()</code></a></td>
+<td></td>
+<td>relative change in the TAC (or catch) ≤ <code>Threshold</code>
+</td>
+</tr>
+<tr class="even">
+<td><a href="https://msetool.openmse.com/reference/PM.html" target="_blank" rel="noopener"><code>PM_TACLimited()</code></a></td>
+<td></td>
+<td>change in the TAC at the limit set by the MP</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msetool.openmse.com/reference/PM.html" target="_blank" rel="noopener"><code>PM_TACAttained()</code></a></td>
+<td>catch relative to the TAC</td>
+<td>catch ≥ TAC</td>
+</tr>
+</tbody>
+</table>
+<p>The metrics based on spawning biomass have a counterpart, or a <code>Definition</code> argument, for spawning production (<span class="math inline">\(SP\)</span>; see <a href="tech-historical.html#sec-tech-historical-spawn" class="quarto-xref"><span>Section 30.4</span></a>). The metrics relative to unfished spawning biomass use the equilibrium unfished level by default, and the dynamic unfished level with <code>type = "Dynamic"</code> (<a href="tech-unfished.html#sec-tech-unfished-eq-vs-dyn" class="quarto-xref"><span>Section 29.5</span></a>).</p>
+<section id="stocks-and-complexes" class="level3" data-number="16.3.1"><h3 data-number="16.3.1" class="anchored" data-anchor-id="stocks-and-complexes">
+<span class="header-section-number">16.3.1</span> Stocks and Complexes</h3>
+<p>The stock status metrics are calculated for each stock complex (<a href="concept-complexes.html" class="quarto-xref"><span>Chapter 23</span></a>), since <span class="math inline">\(F_\text{MSY}\)</span> is calculated jointly for the stocks in a complex. The catch metrics sum the catch over the stocks in each complex; use <code>Stocks</code> to select the stocks instead. In seasonal models, every metric uses annual values: catch summed over the seasons of each calendar year, and stock status in the reference season of each year (<a href="concept-ref-points.html#sec-concept-refpoints-seasonal" class="quarto-xref"><span>Section 25.8</span></a>).</p>
+</section></section><section id="sec-performance-years" class="level2" data-number="16.4"><h2 data-number="16.4" class="anchored" data-anchor-id="sec-performance-years">
+<span class="header-section-number">16.4</span> Choosing the Evaluation Years</h2>
+<p>By default, a metric is calculated over all projection years in which the MPs are active. Years before <code>OM@MPStartYear</code>, when the management advice is set by <code>OM@InterimAdvice</code> (<a href="concept-advice-implementation.html" class="quarto-xref"><span>Chapter 21</span></a>), are excluded.</p>
+<p><a href="https://msetool.openmse.com/reference/PMYears.html" target="_blank" rel="noopener"><code>PMYears()</code></a> returns the calendar years in which the MPs are active, or a window of them, for the <code>Years</code> argument. This is the usual way to define short-term and long-term metrics:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">PMYears</span><span class="op">(</span><span class="va">MSE</span><span class="op">)</span>                    <span class="co"># all years the MPs are active</span></span>
+<span><span class="fu">PMYears</span><span class="op">(</span><span class="va">MSE</span>, <span class="st">"first"</span>, n <span class="op">=</span> <span class="fl">10</span><span class="op">)</span>   <span class="co"># the first 10 years</span></span>
+<span><span class="fu">PMYears</span><span class="op">(</span><span class="va">MSE</span>, <span class="st">"last"</span>, n <span class="op">=</span> <span class="fl">10</span><span class="op">)</span>    <span class="co"># the last 10 years</span></span>
+<span><span class="fu">PMYears</span><span class="op">(</span><span class="va">MSE</span>, Skip <span class="op">=</span> <span class="fl">5</span><span class="op">)</span>          <span class="co"># all but the first 5 years</span></span>
+<span></span>
+<span><span class="fu">PM_Yield</span><span class="op">(</span><span class="va">MSE</span>, Years <span class="op">=</span> <span class="fu">PMYears</span><span class="op">(</span><span class="va">MSE</span>, <span class="st">"first"</span>, n <span class="op">=</span> <span class="fl">10</span><span class="op">)</span><span class="op">)</span>   <span class="co"># short-term yield</span></span>
+<span><span class="fu">PM_Yield</span><span class="op">(</span><span class="va">MSE</span>, Years <span class="op">=</span> <span class="fu">PMYears</span><span class="op">(</span><span class="va">MSE</span>, <span class="st">"last"</span>, n <span class="op">=</span> <span class="fl">10</span><span class="op">)</span><span class="op">)</span>    <span class="co"># long-term yield</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section><section id="sec-performance-multiple-oms" class="level2" data-number="16.5"><h2 data-number="16.5" class="anchored" data-anchor-id="sec-performance-multiple-oms">
+<span class="header-section-number">16.5</span> Several Operating Models</h2>
+<p>An MSE usually tests the MPs against a set of operating models that represent different hypotheses about the stock and fishery. Pass a <code>list</code> of <code>MSE</code> objects to a metric to calculate it across all of them: the simulations of every operating model are pooled and treated as one analysis (see <a href="https://msetool.openmse.com/reference/CombineMSE.html" target="_blank" rel="noopener"><code>CombineMSE()</code></a>). To compare performance between operating models, calculate the metric for each <code>MSE</code> object separately, or use Slick (<a href="results-slick.html#sec-slick-multiple-oms" class="quarto-xref"><span>Section 17.4</span></a>).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">MSEs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>Base <span class="op">=</span> <span class="va">MSE_Base</span>, LowM <span class="op">=</span> <span class="va">MSE_LowM</span>, HighM <span class="op">=</span> <span class="va">MSE_HighM</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">PM_Status</span><span class="op">(</span><span class="va">MSEs</span><span class="op">)</span>                 <span class="co"># pooled over the three OMs</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html">lapply</a></span><span class="op">(</span><span class="va">MSEs</span>, \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu">Mean</span><span class="op">(</span><span class="fu">PM_Status</span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>   <span class="co"># by OM</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section><section id="sec-performance-custom" class="level2" data-number="16.6"><h2 data-number="16.6" class="anchored" data-anchor-id="sec-performance-custom">
+<span class="header-section-number">16.6</span> Custom Performance Metrics</h2>
+<p>A custom performance metric can be written as a function that takes an <code>MSE</code> object and returns a <code>pm</code> object. <a href="https://msetool.openmse.com/reference/NewPM.html" target="_blank" rel="noopener"><code>NewPM()</code></a> builds the <code>pm</code> object from a data frame of values by simulation and year, so a custom metric works in the same way as the built-in metrics.</p>
+<p>The data frame passed to <code>NewPM()</code> has the columns <code>Sim</code>, <code>Stock</code>, <code>Year</code>, <code>MP</code>, and <code>Value</code>. The extractor functions (e.g.&nbsp;<a href="https://msetool.openmse.com/reference/catch_timeseries.html" target="_blank" rel="noopener"><code>Landings()</code></a>, <a href="https://msetool.openmse.com/reference/bio_timeseries.html" target="_blank" rel="noopener"><code>SBiomass()</code></a>, <a href="https://msetool.openmse.com/reference/relative_ref.html" target="_blank" rel="noopener"><code>SB_SBMSY()</code></a>; see <a href="start-example-mse.html" class="quarto-xref"><span>Chapter 5</span></a>) return data frames in this form, with a <code>Period</code> column; only the rows of the projection period are used.</p>
+<p>The other arguments of <code>NewPM()</code> define the summaries:</p>
+<ul>
+<li>
+<code>Name</code>, <code>Caption</code>: the short name and the description of the metric.</li>
+<li>
+<code>Ref</code> and <code>Op</code>: the reference value and the comparison of the objective, e.g.&nbsp;<code>Ref = 1000</code> and <code>Op = `&gt;`</code> for <span class="math inline">\(\text{Value} &gt; 1000\)</span>. <code>Prob</code> is, for each simulation, the proportion of years in which <code>Op(Value, Ref)</code> is <code>TRUE</code>, and <code>Mean</code> is <code>Prob</code> averaged over the simulations. Without <code>Ref</code> and <code>Op</code>, the metric is a statistic.</li>
+<li>
+<code>Years</code>: the years to include. Default all projection years.</li>
+<li>
+<code>OM</code>: the operating model, so that years before <code>OM@MPStartYear</code> are excluded.</li>
+</ul>
+<p>For example, the probability that the landings are above a threshold:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">PM_LandingsAbove</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">object</span>, <span class="va">Ref</span> <span class="op">=</span> <span class="fl">1000</span>, <span class="va">Years</span> <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">df</span> <span class="op">&lt;-</span> <span class="fu">Landings</span><span class="op">(</span><span class="va">object</span>, byFleet <span class="op">=</span> <span class="cn">FALSE</span>, Reduce <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span>  <span class="fu">NewPM</span><span class="op">(</span><span class="va">df</span>,</span>
+<span>        Name    <span class="op">=</span> <span class="st">"LandingsAbove"</span>,</span>
+<span>        Caption <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"P(Landings &gt; "</span>, <span class="va">Ref</span>, <span class="st">")"</span><span class="op">)</span>,</span>
+<span>        Ref     <span class="op">=</span> <span class="va">Ref</span>,</span>
+<span>        Op      <span class="op">=</span> <span class="va">`&gt;`</span>,</span>
+<span>        Years   <span class="op">=</span> <span class="va">Years</span>,</span>
+<span>        OM      <span class="op">=</span> <span class="va">object</span><span class="op">@</span><span class="va">OM</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/class.html">class</a></span><span class="op">(</span><span class="va">PM_LandingsAbove</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="st">"pm"</span></span>
+<span></span>
+<span><span class="fu">Mean</span><span class="op">(</span><span class="fu">PM_LandingsAbove</span><span class="op">(</span><span class="va">MSE</span>, Ref <span class="op">=</span> <span class="fl">1500</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Setting the class of the function to <code>"pm"</code> marks it as a performance metric function.</p>
+<p>A metric that summarises each simulation by a single value, instead of one value per year, returns one row per simulation, stock, and MP. For example, the probability that the lowest <span class="math inline">\(SB/SB_\text{MSY}\)</span> in the projection is above 0.5:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">PM_MinSB</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">object</span>, <span class="va">Years</span> <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">df</span> <span class="op">&lt;-</span> <span class="fu">SB_SBMSY</span><span class="op">(</span><span class="va">object</span>, df <span class="op">=</span> <span class="cn">TRUE</span>, Reduce <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span>  <span class="va">df</span> <span class="op">&lt;-</span> <span class="va">df</span><span class="op">[</span><span class="va">df</span><span class="op">$</span><span class="va">Period</span> <span class="op">==</span> <span class="st">"Projection"</span>, <span class="op">]</span></span>
+<span>  <span class="va">df</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarise</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">df</span>, <span class="va">Sim</span>, <span class="va">Stock</span>, <span class="va">MP</span><span class="op">)</span>,</span>
+<span>                         Value <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">min</a></span><span class="op">(</span><span class="va">Value</span><span class="op">)</span>, Year <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">Year</span><span class="op">)</span>, .groups <span class="op">=</span> <span class="st">"drop"</span><span class="op">)</span></span>
+<span>  <span class="fu">NewPM</span><span class="op">(</span><span class="va">df</span>, Name <span class="op">=</span> <span class="st">"MinSB"</span>, Caption <span class="op">=</span> <span class="st">"P(min SB/SBMSY &gt; 0.5)"</span>, Ref <span class="op">=</span> <span class="fl">0.5</span>, Op <span class="op">=</span> <span class="va">`&gt;`</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/class.html">class</a></span><span class="op">(</span><span class="va">PM_MinSB</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="st">"pm"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section><section id="see-also" class="level2" data-number="16.7"><h2 data-number="16.7" class="anchored" data-anchor-id="see-also">
+<span class="header-section-number">16.7</span> See Also</h2>
+<ul>
+<li>
+<a href="https://msetool.openmse.com/reference/PM.html" target="_blank" rel="noopener"><code>?PM</code></a>, <a href="https://msetool.openmse.com/reference/PM-equations.html" target="_blank" rel="noopener"><code>?PM-equations</code></a>, and <a href="https://msetool.openmse.com/reference/NewPM.html" target="_blank" rel="noopener"><code>?NewPM</code></a> for the performance metric functions.</li>
+<li>
+<a href="results-slick.html" class="quarto-xref"><span>Chapter 17</span></a> for visualising the performance metrics with Slick.</li>
+<li>
+<a href="start-example-mse.html" class="quarto-xref"><span>Chapter 5</span></a> for the extractor functions used to calculate custom metrics.</li>
+<li>
+<a href="concept-ref-points.html" class="quarto-xref"><span>Chapter 25</span></a> for the reference points used by the stock status metrics.</li>
+</ul>
 
 
-
-</main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+</section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
     const anchorJS = new window.AnchorJS();
@@ -840,13 +1185,13 @@ ul.task-list li input[type="checkbox"] {
     }
   });
   </script><nav class="page-navigation"><div class="nav-page nav-page-previous">
-      <a href="./index.html" class="pagination-link" aria-label="Introduction">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span>
+      <a href="./results-plotting.html" class="pagination-link" aria-label="Plotting Simulation Output">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Plotting Simulation Output</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./start-openmse.html" class="pagination-link" aria-label="Overview of `openMSE`">
-        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Overview of <code>openMSE</code></span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./results-slick.html" class="pagination-link" aria-label="Slick">
+        <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Slick</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -854,4 +1199,4 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions"><ul><li><a href="https://github.com/blue-matter/openMSETechGuide/edit/master/start-overview.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></div></div></footer></body></html>
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/blue-matter/openMSETechGuide/edit/master/results-performance-metrics.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></div></div></footer></body></html>

@@ -4,10 +4,8 @@
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.9.38">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<meta name="author" content="Adrian Hordyk, Quang Huynh, and Tom Carruthers">
-<meta name="dcterms.date" content="2026-12-08">
 <meta name="description" content="Management Strategy Evaluation with openMSE">
-<title>openMSE Technical Manual</title>
+<title>30&nbsp; Historical Population Dynamics – openMSE Technical Manual</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -23,41 +21,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -67,7 +30,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./start-overview.html" rel="next">
+<link href="./tech-observations.html" rel="next">
+<link href="./tech-unfished.html" rel="prev">
 <link href="./images/favicon.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -104,7 +68,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script>
+}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script><script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 </head>
 <body class="nav-sidebar floating quarto-light">
 
@@ -113,7 +102,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./tech-overview.html">Technical Details</a></li><li class="breadcrumb-item"><a href="./tech-historical.html"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Historical Population Dynamics</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -142,7 +131,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <ul class="list-unstyled mt-1">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./index.html" class="sidebar-item-text sidebar-link active">
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
   </div>
 </li>
@@ -349,11 +338,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div class="sidebar-item-container"> 
             <a href="./tech-overview.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Technical Details</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-populate-om.html" class="sidebar-item-text sidebar-link">
@@ -380,7 +369,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./tech-historical.html" class="sidebar-item-text sidebar-link">
+  <a href="./tech-historical.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Historical Population Dynamics</span></span></a>
   </div>
 </li>
@@ -453,164 +442,179 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">Table of contents</h2>
    
   <ul>
-<li>
-<a href="#sec-introduction" id="toc-sec-introduction" class="nav-link active" data-scroll-target="#sec-introduction"><span class="header-section-number">1</span> Introduction</a>
-  <ul class="collapse">
-<li><a href="#about-openmse" id="toc-about-openmse" class="nav-link" data-scroll-target="#about-openmse"><span class="header-section-number">1.1</span> About <code>openMSE</code></a></li>
-  <li><a href="#how-this-manual-is-organised" id="toc-how-this-manual-is-organised" class="nav-link" data-scroll-target="#how-this-manual-is-organised"><span class="header-section-number">1.2</span> How This Manual Is Organised</a></li>
+<li><a href="#sec-tech-historical-init" id="toc-sec-tech-historical-init" class="nav-link active" data-scroll-target="#sec-tech-historical-init"><span class="header-section-number">30.1</span> Initial Conditions</a></li>
   <li>
-<a href="#prerequisites" id="toc-prerequisites" class="nav-link" data-scroll-target="#prerequisites"><span class="header-section-number">1.3</span> Prerequisites</a>
+<a href="#sec-tech-historical-effort" id="toc-sec-tech-historical-effort" class="nav-link" data-scroll-target="#sec-tech-historical-effort"><span class="header-section-number">30.2</span> Spatial Distribution of Effort</a>
   <ul class="collapse">
-<li><a href="#installing-r" id="toc-installing-r" class="nav-link" data-scroll-target="#installing-r"><span class="header-section-number">1.3.1</span> Installing R</a></li>
-  <li><a href="#installing-rstudio" id="toc-installing-rstudio" class="nav-link" data-scroll-target="#installing-rstudio"><span class="header-section-number">1.3.2</span> Installing RStudio</a></li>
-  <li><a href="#installing-openmse" id="toc-installing-openmse" class="nav-link" data-scroll-target="#installing-openmse"><span class="header-section-number">1.3.3</span> Installing <code>openMSE</code></a></li>
+<li><a href="#effort-intensity-and-fishing-mortality" id="toc-effort-intensity-and-fishing-mortality" class="nav-link" data-scroll-target="#effort-intensity-and-fishing-mortality"><span class="header-section-number">30.2.1</span> Effort Intensity and Fishing Mortality</a></li>
+  <li><a href="#catch-rate" id="toc-catch-rate" class="nav-link" data-scroll-target="#catch-rate"><span class="header-section-number">30.2.2</span> Catch Rate</a></li>
+  <li><a href="#allocation" id="toc-allocation" class="nav-link" data-scroll-target="#allocation"><span class="header-section-number">30.2.3</span> Allocation</a></li>
   </ul>
 </li>
-  <li><a href="#about-version-2.0" id="toc-about-version-2.0" class="nav-link" data-scroll-target="#about-version-2.0"><span class="header-section-number">1.4</span> About Version 2.0</a></li>
+  <li><a href="#sec-tech-historical-f" id="toc-sec-tech-historical-f" class="nav-link" data-scroll-target="#sec-tech-historical-f"><span class="header-section-number">30.3</span> Fishing Mortality</a></li>
+  <li><a href="#sec-tech-historical-spawn" id="toc-sec-tech-historical-spawn" class="nav-link" data-scroll-target="#sec-tech-historical-spawn"><span class="header-section-number">30.4</span> Spawning Biomass and Production</a></li>
+  <li><a href="#sec-tech-historical-recruitment" id="toc-sec-tech-historical-recruitment" class="nav-link" data-scroll-target="#sec-tech-historical-recruitment"><span class="header-section-number">30.5</span> Recruitment</a></li>
+  <li><a href="#sec-tech-historical-number" id="toc-sec-tech-historical-number" class="nav-link" data-scroll-target="#sec-tech-historical-number"><span class="header-section-number">30.6</span> Survival, Ageing, and Movement</a></li>
+  <li>
+<a href="#sec-tech-movement-derivation" id="toc-sec-tech-movement-derivation" class="nav-link" data-scroll-target="#sec-tech-movement-derivation"><span class="header-section-number">30.7</span> Movement Matrix Derivation</a>
+  <ul class="collapse">
+<li><a href="#two-area-models" id="toc-two-area-models" class="nav-link" data-scroll-target="#two-area-models"><span class="header-section-number">30.7.1</span> Two-area models</a></li>
+  <li><a href="#multi-area-models" id="toc-multi-area-models" class="nav-link" data-scroll-target="#multi-area-models"><span class="header-section-number">30.7.2</span> Multi-area models</a></li>
   </ul>
 </li>
-  </ul><div class="toc-actions"><ul><li><a href="https://github.com/blue-matter/openMSETechGuide/edit/master/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></nav>
+  <li><a href="#sec-tech-historical-catch" id="toc-sec-tech-historical-catch" class="nav-link" data-scroll-target="#sec-tech-historical-catch"><span class="header-section-number">30.8</span> Catch</a></li>
+  <li><a href="#sec-tech-historical-projection" id="toc-sec-tech-historical-projection" class="nav-link" data-scroll-target="#sec-tech-historical-projection"><span class="header-section-number">30.9</span> Projection Period</a></li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/blue-matter/openMSETechGuide/edit/master/tech-historical.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
-<h1 class="title">openMSE Technical Manual</h1>
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./tech-overview.html">Technical Details</a></li><li class="breadcrumb-item"><a href="./tech-historical.html"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Historical Population Dynamics</span></a></li></ol></nav><div class="quarto-title">
+<h1 class="title"><span id="sec-tech-historical" class="quarto-section-identifier"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Historical Population Dynamics</span></span></h1>
 </div>
 
-<div>
-  <div class="description">
-    <p>Management Strategy Evaluation with openMSE</p>
-  </div>
-</div>
 
 
 <div class="quarto-title-meta">
 
-    <div>
-    <div class="quarto-title-meta-heading">Author</div>
-    <div class="quarto-title-meta-contents">
-             <p>Adrian Hordyk, Quang Huynh, and Tom Carruthers </p>
-          </div>
-  </div>
     
-    <div>
-    <div class="quarto-title-meta-heading">Published</div>
-    <div class="quarto-title-meta-contents">
-      <p class="date">December 8, 2026</p>
-    </div>
-  </div>
   
     
   </div>
   
 
 
-</header><section id="sec-introduction" class="level1" data-number="1"><h1 data-number="1">
-<span class="header-section-number">1</span> Introduction</h1>
-<p><code>openMSE</code> is an open source R framework for building operating models, analysing fishery data, and conducting Management Strategy Evaluation (MSE).</p>
-<div class="callout callout-style-default callout-tip callout-titled">
+</header><p>The historical period spans <code>OM@nYear</code> years divided into <code>OM@nYear × OM@Seasons</code> time steps, each of duration <span class="math inline">\(1/\text{Seasons}\)</span> years. For non-seasonal models (<code>OM@Seasons = 1</code>) each time step is one year. Mortality rates (M and F) are expressed in the same units as the time step.</p>
+<p>The simulation index is omitted from equations below; all calculations are performed independently per simulation.</p>
+<section id="sec-tech-historical-init" class="level2" data-number="30.1"><h2 data-number="30.1" class="anchored" data-anchor-id="sec-tech-historical-init">
+<span class="header-section-number">30.1</span> Initial Conditions</h2>
+<p>The population at the first historical time step is constructed from the equilibrium unfished numbers-at-age (see <a href="tech-unfished.html" class="quarto-xref"><span>Chapter 29</span></a>) scaled by recruitment deviations:</p>
+<p><span class="math display">\[N_{a,k,1} = N^0_{a,k,1} \cdot \delta_a\]</span></p>
+<p>where <span class="math inline">\(N^0_{a,k,1}\)</span> is the equilibrium unfished number in area <span class="math inline">\(k\)</span> at age <span class="math inline">\(a\)</span> (see <a href="tech-unfished.html#sec-tech-unfished-spatial" class="quarto-xref"><span>Section 29.4</span></a>), and <span class="math inline">\(\delta_a\)</span> is the recruitment deviation for the cohort that would have been age <span class="math inline">\(a\)</span> at time step 1. For all age classes except the first, <span class="math inline">\(\delta_a\)</span> is drawn from <code>SRR@RecDevInit</code>. The deviation for the first age class is taken from the first time step of <code>SRR@RecDevHist</code>, which contains log-normal recruitment deviations for all historical time steps.</p>
+<p>If the operating model specifies an initial depletion (<code>Depletion@Initial</code>), the initial numbers are rescaled so that total biomass or spawning biomass matches the target fraction of <span class="math inline">\(B_0\)</span> or <span class="math inline">\(\mathit{SB}_0\)</span>.</p>
+</section><section id="sec-tech-historical-effort" class="level2" data-number="30.2"><h2 data-number="30.2" class="anchored" data-anchor-id="sec-tech-historical-effort">
+<span class="header-section-number">30.2</span> Spatial Distribution of Effort</h2>
+<p>Each fleet distributes its total effort across areas according to where it expects the highest catch rates. Total effort for fleet <span class="math inline">\(f\)</span> in time step <span class="math inline">\(t\)</span> is given by <code>Effort@Effort[s,t]</code> for simulation <span class="math inline">\(s\)</span>, and <span class="math inline">\(D_{f,k,t}\)</span> is the fraction of that effort in area <span class="math inline">\(k\)</span>, with <span class="math inline">\(\sum_k D_{f,k,t} = 1\)</span>.</p>
+<section id="effort-intensity-and-fishing-mortality" class="level3" data-number="30.2.1"><h3 data-number="30.2.1" class="anchored" data-anchor-id="effort-intensity-and-fishing-mortality">
+<span class="header-section-number">30.2.1</span> Effort Intensity and Fishing Mortality</h3>
+<p>The base measure <span class="math inline">\(w_{f,k}\)</span> sets how effort in an area becomes fishing mortality. For <code>Effort@Mode = "Density"</code> (default), <span class="math inline">\(w_{f,k} = A_k\)</span>, the relative area size (<code>Spatial@RelativeSize</code>), and fishing mortality is proportional to effort per unit area, <span class="math inline">\(D_{f,k,t} / A_k\)</span> (<a href="#sec-tech-historical-f" class="quarto-xref"><span>Section 30.3</span></a>). Effort spread evenly over space (<span class="math inline">\(D_{f,k,t} = A_k\)</span>) gives the same fishing mortality in every area. For <code>Effort@Mode = "Biomass"</code>, <span class="math inline">\(w_{f,k} = 1\)</span>: each area is a discrete fishing ground and fishing mortality is proportional to <span class="math inline">\(D_{f,k,t}\)</span> regardless of area size.</p>
+</section><section id="catch-rate" class="level3" data-number="30.2.2"><h3 data-number="30.2.2" class="anchored" data-anchor-id="catch-rate">
+<span class="header-section-number">30.2.2</span> Catch Rate</h3>
+<p>The value of the exploitable biomass of stock <span class="math inline">\(\text{st}\)</span> to fleet <span class="math inline">\(f\)</span> in area <span class="math inline">\(k\)</span> is:</p>
+<p><span class="math display">\[b_{\text{st},f,k,t} = q_{\text{st},f,t} \sum_a N_{a,k,t}\, v_{a,f,k,t} \left[ r_{a,f,k,t}\, \bar{W}^{\text{ret}}_{a,f,t} + \nu_{f,t} \left(1 - r_{a,f,k,t}\right) \bar{W}^{\text{sel}}_{a,f,t} \right]\]</span></p>
+<p>where <span class="math inline">\(v_{a,f,k,t}\)</span> is selectivity, <span class="math inline">\(r_{a,f,k,t}\)</span> is retention, <span class="math inline">\(\bar{W}^{\text{ret}}\)</span> and <span class="math inline">\(\bar{W}^{\text{sel}}\)</span> are the fleet’s retained and selected weights-at-age, and <span class="math inline">\(\nu_{f,t}\)</span> is <code>Effort@ReleaseValue</code>, the value of released catch relative to retained catch (default 0). A fleet with <span class="math inline">\(b = 0\)</span> in every area, such as a catch-and-release fleet with <span class="math inline">\(\omega = 0\)</span>, uses <span class="math inline">\(\omega = 1\)</span>. Stock-fleet-area combinations with <code>Closure = 0</code> have <span class="math inline">\(b = 0\)</span>.</p>
+<p>Fishing progressively depletes local biomass within a time step. The mean fraction of biomass available over the time step under fishing mortality <span class="math inline">\(F\)</span> is:</p>
+<p><span class="math display">\[h(F) = \frac{1 - \exp(-F)}{F}\]</span></p>
+<p>The expected catch rate per unit of effort intensity is:</p>
+<p><span class="math display">\[u_{f,k,t} = \frac{1}{w_{f,k}} \sum_\text{st} b_{\text{st},f,k,t}\, h\!\left(F_{\text{st},k,t}\right)\]</span></p>
+<p>where <span class="math inline">\(F_{\text{st},k,t}\)</span> is the total apical fishing mortality on stock <span class="math inline">\(\text{st}\)</span> in area <span class="math inline">\(k\)</span> from all fleets in the same time step, capped at <span class="math inline">\(F_{\max}\)</span>:</p>
+<p><span class="math display">\[F_{\text{st},k,t} = \min\!\left( \sum_{f'} \frac{q_{\text{st},f',t}\, E_{f',t}\, \tau_{\text{st},f',t}\, D_{f',k,t}}{w_{f',k}},\; F_{\max} \right)\]</span></p>
+<p>with <span class="math inline">\(\tau\)</span> the stock-targeting multiplier (<a href="tech-stock-targeting.html" class="quarto-xref"><span>Chapter 36</span></a>).</p>
+</section><section id="allocation" class="level3" data-number="30.2.3"><h3 data-number="30.2.3" class="anchored" data-anchor-id="allocation">
+<span class="header-section-number">30.2.3</span> Allocation</h3>
+<p>Effort is allocated as:</p>
+<p><span class="math display">\[D_{f,k,t} = \frac{w_{f,k}\, u_{f,k,t}^{\lambda_{f,t}}}{\sum_{k'} w_{f,k'}\, u_{f,k',t}^{\lambda_{f,t}}}\]</span></p>
+<p>where <span class="math inline">\(\lambda_{f,t} \geq 0\)</span> is <code>Effort@Targeting</code>, the elasticity of effort intensity with respect to catch rate:</p>
+<ul>
+<li>
+<span class="math inline">\(\lambda = 0\)</span>: effort is spread evenly over the open areas in proportion to <span class="math inline">\(w_{f,k}\)</span>, regardless of where the fish are.</li>
+<li>
+<span class="math inline">\(\lambda = 1\)</span> (default): each area’s share of effort is proportional to its exploitable biomass, discounted for the depletion caused by fishing within the time step (<span class="math inline">\(D_{f,k,t} \propto \sum_\text{st} b_{\text{st},f,k,t}\, h(F_{\text{st},k,t})\)</span>); with light fishing this is its share of exploitable biomass. For <code>Effort@Mode = "Density"</code>, fishing mortality is then proportional to exploitable biomass density.</li>
+<li>As <span class="math inline">\(\lambda \to \infty\)</span>, effort moves to the areas with the highest catch rates until catch rates are equal across all fished areas (the ideal free distribution).</li>
+</ul>
+<p>Areas with <span class="math inline">\(u = 0\)</span> receive no effort when <span class="math inline">\(\lambda &gt; 0\)</span>. The allocation does not depend on the number of areas: splitting an area into identical parts leaves the effort and fishing mortality in it unchanged.</p>
+<p>Because <span class="math inline">\(F_{\text{st},k,t}\)</span> depends on the allocations of all fleets, the allocations are solved jointly in each time step by iteration until they no longer change. The final distribution is stored in <code>Hist@Distribution</code>.</p>
+<p>Users may bypass the allocation by supplying effort distributions directly in <code>Effort@Distribution</code>. Values provided for a given fleet, time step, and area are used as-is; the remaining effort is allocated over the other areas, and the fixed values contribute to <span class="math inline">\(F_{\text{st},k,t}\)</span> for all fleets.</p>
+<div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>General Information
+<span class="screen-reader-only">Note</span>Assumptions
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>This manual is the technical guide to using <code>openMSE</code>. For general information about <code>openMSE</code>, visit <a href="https://openmse.com">openMSE.com</a>.</p>
+<p>The catch rate signal is based on the exploitable biomass, which assumes that the value of the catch is proportional to its weight (the same price for every stock) and that the cost of fishing is the same in every area.</p>
 </div>
 </div>
-<p>MSE is a simulation approach for evaluating how well candidate management procedures are expected to meet a set of management objectives. A management procedure is a predefined rule that specifies how fishery data are used to generate management advice, such as a total allowable catch, an effort limit, or a size limit.</p>
-<p>Each candidate management procedure is tested in closed loop simulation. An operating model represents the fishery system, including the population dynamics of the stock and the dynamics of the fishing fleets. In each management cycle, the operating model generates fishery data with observation error, the management procedure uses those data to produce advice, and the advice is applied to the operating model with implementation error (<a href="#fig-mse-loop" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-mse-loop</span></a>). The cycle is repeated over the projection period and across many stochastic simulations.</p>
-<div id="fig-mse-loop" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-mse-loop-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="images/mse-loop.svg" class="img-fluid figure-img" style="width:90.0%">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mse-loop-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1.1: The closed loop simulation used to evaluate a management procedure. The loop is repeated each management cycle over the projection period, and performance metrics are calculated from the simulated fishery.
-</figcaption></figure>
-</div>
-<p><code>openMSE</code> provides tools for each stage of this process. This manual is intended for fisheries scientists and analysts who wish to use <code>openMSE</code> for:</p>
-<ul>
-<li>building and conditioning operating models;</li>
-<li>simulating historical fishery dynamics;</li>
-<li>developing and testing management procedures;</li>
-<li>conducting closed loop simulation testing;</li>
-<li>summarising and presenting results.</li>
-</ul>
-<section id="about-openmse" class="level2" data-number="1.1"><h2 data-number="1.1" class="anchored" data-anchor-id="about-openmse">
-<span class="header-section-number">1.1</span> About <code>openMSE</code>
-</h2>
-<p><code>openMSE</code> is an umbrella R package comprising three core packages:</p>
+</section></section><section id="sec-tech-historical-f" class="level2" data-number="30.3"><h2 data-number="30.3" class="anchored" data-anchor-id="sec-tech-historical-f">
+<span class="header-section-number">30.3</span> Fishing Mortality</h2>
+<p>Area-specific fishing mortality-at-age for each fleet is:</p>
+<p><span class="math display">\[F^{\text{int}}_{a,\text{st},f,k,t} = \frac{q_{\text{st},f,t}\, E_{f,t}\, \tau_{\text{st},f,t}\, D_{f,k,t}}{w_{f,k}}\, \kappa_{\text{st},k,t}\, v_{a,f,k,t}\]</span></p>
+<p>where <span class="math inline">\(w_{f,k} = A_k\)</span> for density-mode fleets (<code>Effort@Mode = "Density"</code>) and <span class="math inline">\(w_{f,k} = 1\)</span> for biomass-mode fleets (<code>Effort@Mode = "Biomass"</code>), and <span class="math inline">\(\tau\)</span> is the stock-targeting multiplier (<a href="tech-stock-targeting.html" class="quarto-xref"><span>Chapter 36</span></a>). <span class="math inline">\(F_{\max}\)</span> (<code>OM@maxF</code>) caps the total apical fishing mortality on each stock in each area: when the sum over fleets of <span class="math inline">\(q\,E\,\tau\,D/w\)</span> exceeds <span class="math inline">\(F_{\max}\)</span>, every fleet’s value in that area is scaled by <span class="math inline">\(\kappa_{\text{st},k,t} = F_{\max} / \sum_f q\,E\,\tau\,D/w\)</span>, and the realised effort is back-calculated; otherwise <span class="math inline">\(\kappa = 1\)</span>. Three mortality components are derived per fleet:</p>
 <ol type="1">
-<li><p><a href="https://MSEtool.openMSE.com">MSEtool</a>: the Management Strategy Evaluation toolkit. The core package in the collection, containing the primary functions for constructing operating models, simulating fishery dynamics, and running closed-loop MSE.</p></li>
-<li><p><a href="https://DLMtool.openMSE.com">DLMtool</a>: the Data-Limited Methods toolkit. A library of data-limited management procedures for use with <code>MSEtool</code>.</p></li>
-<li><p><a href="https://SAMtool.openMSE.com">SAMtool</a>: the Stock Assessment Methods toolkit. A library of model-based assessment methods and management procedures for data-intensive applications. Includes the Rapid Conditioning Model.</p></li>
+<li>
+<span class="math inline">\(F^{\text{ret}}_{a,f,k,t} = F^{\text{int}}_{a,f,k,t} \cdot r_{a,f,k,t}\)</span>: retained (landed) mortality</li>
+<li>
+<span class="math inline">\(F^{\text{dis}}_{a,f,k,t} = F^{\text{int}}_{a,f,k,t} \cdot (1 - r_{a,f,k,t}) \cdot m_{a,f,k,t}\)</span>: discarded and dead</li>
+<li>
+<span class="math inline">\(F^{\text{dead}}_{a,f,k,t} = F^{\text{ret}}_{a,f,k,t} + F^{\text{dis}}_{a,f,k,t}\)</span>: total fishing mortality</li>
 </ol>
-<p>Loading <code>openMSE</code> into an R session automatically loads all three packages. Each package has its own documentation page (linked above). This manual focuses on the overall framework. Function and class names in this manual link to their respective help pages.</p>
-<p><code>openMSE</code> was developed by Adrian Hordyk, Quang Huynh, and Tom Carruthers at <a href="https://www.bluematterscience.com/">Blue Matter Science</a>.</p>
-</section><section id="how-this-manual-is-organised" class="level2" data-number="1.2"><h2 data-number="1.2" class="anchored" data-anchor-id="how-this-manual-is-organised">
-<span class="header-section-number">1.2</span> How This Manual Is Organised</h2>
-<p>The manual is divided into six parts:</p>
+<p>where <span class="math inline">\(m_{a,f,k,t}\)</span> is discard mortality-at-age (see <a href="tech-fleet-schedules.html" class="quarto-xref"><span>Chapter 28</span></a>).</p>
+<p>Total mortality combining natural and fishing mortality is:</p>
+<p><span class="math display">\[Z_{a,k,t} = M_{a,t} + \sum_f F^{\text{dead}}_{a,f,k,t}\]</span></p>
+<p>The apical value for each fleet is computed by first taking the numbers-weighted average of F across areas at each age, then taking the maximum over ages:</p>
+<p><span class="math display">\[F^{\text{apical}}_{f,t} = \max_a \left( \sum_k \frac{N_{a,k,t}}{\sum_{k'} N_{a,k',t}} F^{\text{dead}}_{a,f,k,t} \right)\]</span></p>
+<p>Dead discard mortality is not stored directly as it can be derived as <code>FDead - FRetain</code>.</p>
+</section><section id="sec-tech-historical-spawn" class="level2" data-number="30.4"><h2 data-number="30.4" class="anchored" data-anchor-id="sec-tech-historical-spawn">
+<span class="header-section-number">30.4</span> Spawning Biomass and Production</h2>
+<p>Numbers at the time of spawning account for mortality up to fraction <span class="math inline">\(\omega\)</span> through the time step:</p>
+<p><span class="math display">\[N^{\text{SP}}_{a,k,t} = N_{a,k,t}\,\exp(-Z_{a,k,t}\,\omega)\]</span></p>
+<p>Spawning biomass and production are summed over ages and areas:</p>
+<p><span class="math display">\[\mathit{SB}_t = \sum_a \sum_k N^{\text{SP}}_{a,k,t}\,\bar{W}_{a,t}\,\text{mat}_{a,t}, \qquad \mathit{SP}_t = \sum_a \sum_k N^{\text{SP}}_{a,k,t}\,f_{a,t}\]</span></p>
+<p>where <span class="math inline">\(\text{mat}_{a,t}\)</span> is maturity-at-age and <span class="math inline">\(f_{a,t}\)</span> is fecundity-at-age. For multi-stock models with <code>SRR@SPFrom</code> set, a stock’s spawning production is replaced by that of the named source stock before recruitment is calculated.</p>
+</section><section id="sec-tech-historical-recruitment" class="level2" data-number="30.5"><h2 data-number="30.5" class="anchored" data-anchor-id="sec-tech-historical-recruitment">
+<span class="header-section-number">30.5</span> Recruitment</h2>
+<p>Expected recruitment is determined by the stock-recruitment relationship (see <a href="tech-life-history.html#sec-tech-srr" class="quarto-xref"><span>Section 27.7</span></a>) evaluated at <span class="math inline">\(\mathit{SP}_t\)</span>, then multiplied by a log-normal recruitment deviation <span class="math inline">\(\delta_t\)</span>:</p>
+<p><span class="math display">\[R_t = \text{SRR}(\mathit{SP}_t)\,\cdot\,\delta_t\]</span></p>
+<p>Recruits enter the model at the first age class (<code>Ages@Classes[1]</code>). If <code>Ages@Classes[1] == 0</code>, recruitment occurs in the same time step as spawning; otherwise recruits appear after a lag of <code>Ages@Classes[1] × OM@Seasons</code> time steps. Recruits are distributed across areas according to the unfished spatial distribution for the first age class (<code>Spatial@UnfishedDist</code>).</p>
+</section><section id="sec-tech-historical-number" class="level2" data-number="30.6"><h2 data-number="30.6" class="anchored" data-anchor-id="sec-tech-historical-number">
+<span class="header-section-number">30.6</span> Survival, Ageing, and Movement</h2>
+<p>Numbers at the next time step are computed by applying total mortality and semelparous post-spawn mortality, then ageing:</p>
+<p><span class="math display">\[N_{a+1,k,t+1} = N_{a,k,t}\,\exp(-Z_{a,k,t})\,(1 - \xi_{a,t}), \quad a &lt; n_\text{age}\]</span></p>
+<p>where <span class="math inline">\(\xi_{a,t}\)</span> is semelparous mortality (zero for iteroparous species). The plus group accumulates survivors:</p>
+<p><span class="math display">\[N_{n_\text{age},k,t+1} \mathrel{+}= N_{n_\text{age},k,t}\,\exp(-Z_{n_\text{age},k,t})\,(1 - \xi_{n_\text{age},t})\]</span></p>
+<p>After survival and ageing, fish move among areas according to the movement matrix <span class="math inline">\(\mathbf{X}_{a,t}\)</span>, where <span class="math inline">\(X_{k,k',a,t}\)</span> is the probability of moving from area <span class="math inline">\(k\)</span> to area <span class="math inline">\(k'\)</span>:</p>
+<p><span class="math display">\[N_{a,k',t+1} = \sum_k N_{a,k,t+1}\, X_{k,k',a,t}\]</span></p>
+</section><section id="sec-tech-movement-derivation" class="level2" data-number="30.7"><h2 data-number="30.7" class="anchored" data-anchor-id="sec-tech-movement-derivation">
+<span class="header-section-number">30.7</span> Movement Matrix Derivation</h2>
+<p>The movement matrix <span class="math inline">\(\mathbf{X}_{a,t}\)</span> is derived from user-supplied targets for the unfished spatial distribution (<span class="math inline">\(d_k\)</span>, <code>UnfishedDist</code>) and the probability of remaining in each area (<span class="math inline">\(p_k\)</span>, <code>ProbStaying</code>). The matrix is fitted so that its stationary distribution reproduces <span class="math inline">\(d_k\)</span> and its diagonal elements equal <span class="math inline">\(p_k\)</span>.</p>
+<section id="two-area-models" class="level3" data-number="30.7.1"><h3 data-number="30.7.1" class="anchored" data-anchor-id="two-area-models">
+<span class="header-section-number">30.7.1</span> Two-area models</h3>
+<p>For a two-area model with staying probabilities <span class="math inline">\(p_1\)</span> and <span class="math inline">\(p_2\)</span> on the diagonal, the off-diagonal elements are <span class="math inline">\(1 - p_1\)</span> and <span class="math inline">\(1 - p_2\)</span>. The staying probability for area 2 is solved analytically from the target <span class="math inline">\(d_1\)</span> and the supplied <span class="math inline">\(p_1\)</span>:</p>
+<p><span class="math display">\[p_2 = 1 - \frac{d_1 (1 - p_1)}{1 - d_1}\]</span></p>
+</section><section id="multi-area-models" class="level3" data-number="30.7.2"><h3 data-number="30.7.2" class="anchored" data-anchor-id="multi-area-models">
+<span class="header-section-number">30.7.2</span> Multi-area models</h3>
+<p>For three or more areas, a closed-form solution does not generally exist. The matrix is instead fitted by minimising a penalty function that penalises deviations from both targets. Off-diagonal movement probabilities are parameterised using the user-supplied relative movement weights (<code>FracOther</code>), normalised within each row, and scaled by <span class="math inline">\(1 - p_k\)</span>. The penalty function is:</p>
+<p><span class="math display">\[\mathcal{L} = \sum_k \left[\frac{\log(\hat{d}_k / d_k)^2}{2\,\sigma_d^2}\right] + \sum_k \left[\frac{(\text{logit}(\hat{p}_k) - \text{logit}(p_k))^2}{2\,\sigma_p^2}\right]\]</span></p>
+<p>where <span class="math inline">\(\hat{d}_k\)</span> is the asymptotic distribution implied by the optimised matrix, <span class="math inline">\(\hat{p}_k\)</span> is the optimised diagonal element, and <span class="math inline">\(\sigma_d\)</span> (<code>CVDist</code>, default 0.1) and <span class="math inline">\(\sigma_p\)</span> (<code>CVStay</code>, default 1) control the relative weight on each target. Smaller <span class="math inline">\(\sigma_d\)</span> enforces a tighter fit to the distribution target; smaller <span class="math inline">\(\sigma_p\)</span> enforces a tighter fit to the staying probability target. When <code>FracOther</code> strongly constrains the direction of movement it may be impossible to satisfy both targets simultaneously, and these parameters determine which takes priority.</p>
+<p>The optimisation is performed independently for each simulation, age class, and year (or seasonal time step).</p>
+</section></section><section id="sec-tech-historical-catch" class="level2" data-number="30.8"><h2 data-number="30.8" class="anchored" data-anchor-id="sec-tech-historical-catch">
+<span class="header-section-number">30.8</span> Catch</h2>
+<p>Catch-at-age (in numbers) is calculated using the Baranov catch equation, apportioning total deaths among fleets:</p>
+<p><span class="math display">\[C^{\text{ret}}_{a,f,k,t} = N_{a,k,t}\,(1 - \exp(-Z_{a,k,t}))\cdot\frac{F^{\text{ret}}_{a,f,k,t}}{Z_{a,k,t}}\]</span></p>
+<p><span class="math display">\[C^{\text{dis}}_{a,f,k,t} = N_{a,k,t}\,(1 - \exp(-Z_{a,k,t}))\cdot\frac{F^{\text{dis}}_{a,f,k,t}}{Z_{a,k,t}}\]</span></p>
+<p>Discards are always dead discards: fish released alive are not included in <span class="math inline">\(C^{\text{dis}}\)</span>, because <span class="math inline">\(F^{\text{dis}}\)</span> includes discard mortality. Biomass landings and discards are obtained by multiplying by fleet-specific weight-at-age and summing over ages and areas:</p>
+<p><span class="math display">\[\text{Landings}_{f,t} = \sum_a \sum_k C^{\text{ret}}_{a,f,k,t}\,\bar{W}_{a,f,t}\]</span></p>
+<p><span class="math display">\[\text{Discards}_{f,t} = \sum_a \sum_k C^{\text{dis}}_{a,f,k,t}\,\bar{W}_{a,f,t}\]</span></p>
+<p>Landings-at-length and discards-at-length (in numbers) are also computed for each fleet. Let <span class="math inline">\(K_{a,l,f,t}\)</span> be the conditional age-length key: the population age-length key reweighted within each age class by size-specific selectivity for fleet <span class="math inline">\(f\)</span>, so that <span class="math inline">\(K_{a,l,f,t}\)</span> gives the probability of a fish of age <span class="math inline">\(a\)</span> being of length <span class="math inline">\(l\)</span> given that it was captured by fleet <span class="math inline">\(f\)</span>. Landings-at-length and discards-at-length are then:</p>
+<p><span class="math display">\[L_{l,f,t} = \sum_a \sum_k K_{a,l,f,t}\, C^{\text{ret}}_{a,f,k,t}\]</span></p>
+<p><span class="math display">\[D_{l,f,t} = \sum_a \sum_k K_{a,l,f,t}\, C^{\text{dis}}_{a,f,k,t}\]</span></p>
+<p>If an age-weight key is available instead of an age-length key, the same approach is applied to give catch-at-weight. Results are stored in <code>Hist@LandingsAtSize</code> and <code>Hist@DiscardsAtSize</code> as nested lists (by stock, then fleet), each array with dimensions <code>Sim × Class × Year × Area</code>.</p>
+</section><section id="sec-tech-historical-projection" class="level2" data-number="30.9"><h2 data-number="30.9" class="anchored" data-anchor-id="sec-tech-historical-projection">
+<span class="header-section-number">30.9</span> Projection Period</h2>
+<p><a href="https://msetool.openmse.com/reference/Project.html" target="_blank" rel="noopener"><code>Project()</code></a> advances the population with the same equations as the historical period: initial conditions are the numbers-at-age at the end of the historical period, and recruitment, mortality, movement, and catch are calculated as above for every projection time step. The biological and fleet parameters for the projection years are the projection years of the parameter arrays built by <a href="https://msetool.openmse.com/reference/Populate.html" target="_blank" rel="noopener"><code>Populate()</code></a> (<a href="tech-populate-om.html" class="quarto-xref"><span>Chapter 26</span></a>), so any time variation specified in the operating model continues into the projection.</p>
+<p>Three things differ from the historical period:</p>
 <ul>
 <li>
-<a href="#sec-gettingstarted">Getting Started</a>: the main objects and functions, and a complete MSE using a built-in operating model. Start here if you are new to <code>openMSE</code>.</li>
+<strong>Recruitment deviations</strong> are taken from <code>SRR@RecDevProj</code>. These are generated before the projection starts, so every management procedure is tested against the same recruitment deviations.</li>
 <li>
-<a href="#sec-mpsdataadvice">Data and Management Procedures</a>: the <code>Data</code> and <code>Advice</code> objects, how fishery data are conditioned and simulated, and how to write management procedures.</li>
+<strong>Fishing effort</strong> is set by the advice of the management procedure: the effort that catches the TAC, or the advised effort, as described in <a href="tech-advice-implementation.html" class="quarto-xref"><span>Chapter 33</span></a>. Advice stays in effect until the management procedure changes it, and a fleet that has not received TAC or effort advice keeps its effort from the last historical year.</li>
 <li>
-<a href="#sec-developOMs">Developing Operating Models</a>: building an operating model from scratch or importing one from a stock assessment.</li>
-<li>
-<a href="#sec-evaluating-performance">Results and Performance</a>: plotting operating models, simulated dynamics, and fishery data, calculating performance metrics, and exploring results with Slick.</li>
-<li>
-<a href="#sec-om-concepts">Conceptual Details</a>: how the operating model works, described without equations.</li>
-<li>
-<a href="#sec-techdetails">Technical Details</a>: the full mathematical specification of the operating model, the observation model, reference points, and the implementation of management advice.</li>
+<strong>Gear and spatial regulations</strong> returned by the management procedure (selectivity, retention, discard mortality, and closures) replace the corresponding schedules from the time step they are applied.</li>
 </ul>
-<p>New users should work through Getting Started first, then follow the parts that match their application.</p>
-</section><section id="prerequisites" class="level2" data-number="1.3"><h2 data-number="1.3" class="anchored" data-anchor-id="prerequisites">
-<span class="header-section-number">1.3</span> Prerequisites</h2>
-<p>To use <code>openMSE</code> or any of its component packages you must have:</p>
-<ol type="1">
-<li>A recent version of the R software installed on your machine;</li>
-<li>While not essential, we highly recommend using an integrated development environment (IDE) such as RStudio;</li>
-<li>The latest version of <code>openMSE</code> and the individual component packages installed.</li>
-</ol>
-<section id="installing-r" class="level3" data-number="1.3.1"><h3 data-number="1.3.1" class="anchored" data-anchor-id="installing-r">
-<span class="header-section-number">1.3.1</span> Installing R</h3>
-<p>The R statistical language and environment can be freely downloaded from the <a href="https://cran.r-project.org/">CRAN website</a> and is available for all operating systems. Updated versions of R are released frequently, and it is recommended that you have the latest version installed.</p>
-<p>Head to the <a href="https://cran.r-project.org/">CRAN website</a> to download the latest version of R.</p>
-<p>You can check your version of R by typing <code>version</code> into the R console.</p>
-</section><section id="installing-rstudio" class="level3" data-number="1.3.2"><h3 data-number="1.3.2" class="anchored" data-anchor-id="installing-rstudio">
-<span class="header-section-number">1.3.2</span> Installing RStudio</h3>
-<p><a href="https://posit.co/download/rstudio-desktop/">RStudio</a> is a freely available integrated development environment (IDE) for R. It is not essential that you use RStudio, but it can make things a lot easier, especially if you are new to R.</p>
-<p>We assume throughout the <code>openMSE</code> documentation that you are using RStudio.</p>
-<p>It is important to be aware that RStudio and R are two different pieces of software that must be installed separately. We recommend installing the R software before downloading and installing RStudio.</p>
-</section><section id="installing-openmse" class="level3" data-number="1.3.3"><h3 data-number="1.3.3" class="anchored" data-anchor-id="installing-openmse">
-<span class="header-section-number">1.3.3</span> Installing <code>openMSE</code>
-</h3>
-<p>We recommend installing <code>openMSE</code> using <a href="https://pak.r-lib.org/reference/pak.html"><code>pak</code></a>, which automatically checks that all dependency packages meet the minimum version requirements:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Install pak if required</span></span>
-<span><span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html">requireNamespace</a></span><span class="op">(</span><span class="st">"pak"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="st">"pak"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Install openMSE and dependencies</span></span>
-<span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html">pak</a></span><span class="op">(</span><span class="st">"openMSE"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>To upgrade all packages to the latest versions:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html">pak</a></span><span class="op">(</span><span class="st">"openMSE"</span>, upgrade <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Then load <code>openMSE</code> into your R session:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://openmse.com/">openMSE</a></span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section></section><section id="about-version-2.0" class="level2" data-number="1.4"><h2 data-number="1.4" class="anchored" data-anchor-id="about-version-2.0">
-<span class="header-section-number">1.4</span> About Version 2.0</h2>
-<p><code>openMSE 2.0</code> is a major update featuring a complete redesign of the core S4 object classes and a full refactoring of the source code. It is backwards compatible; code written for earlier versions should continue to work without modification, though for new work we recommend following the methods described in this manual. For a full description of changes see <a href="#sec-changes" class="quarto-xref"><span class="quarto-unresolved-ref">sec-changes</span></a>.</p>
 
 
-</section></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+</section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
     const anchorJS = new window.AnchorJS();
@@ -1010,10 +1014,13 @@ Figure&nbsp;1.1: The closed loop simulation used to evaluate a management proced
     }
   });
   </script><nav class="page-navigation"><div class="nav-page nav-page-previous">
+      <a href="./tech-unfished.html" class="pagination-link" aria-label="Unfished Conditions">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Unfished Conditions</span></span>
+      </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./start-overview.html" class="pagination-link" aria-label="Getting Started">
-        <span class="nav-page-text">Getting Started</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./tech-observations.html" class="pagination-link" aria-label="Fishery Data and Observations">
+        <span class="nav-page-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Fishery Data and Observations</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1021,4 +1028,4 @@ Figure&nbsp;1.1: The closed loop simulation used to evaluate a management proced
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/blue-matter/openMSETechGuide/edit/master/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></div></div></footer></body></html>
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/blue-matter/openMSETechGuide/edit/master/tech-historical.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></div></div></footer></body></html>

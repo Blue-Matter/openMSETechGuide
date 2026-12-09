@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="description" content="Management Strategy Evaluation with openMSE">
+<title>25&nbsp; Reference Points – openMSE Technical Manual</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./tech-overview.html" rel="next">
+<link href="./concept-spatial.html" rel="prev">
+<link href="./images/favicon.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-4775a9570f386f3b3969406b2cfb22c9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script><script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+</head>
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./concept-overview.html">Conceptual Details</a></li><li class="breadcrumb-item"><a href="./concept-ref-points.html"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Reference Points</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto"><div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./images/openMSE_hex.svg" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none"><img src="./images/openMSE_hex.svg" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none"></a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Technical Manual</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://openMSE.com" title="openMSE" class="quarto-navigation-tool px-1" aria-label="openMSE"><i class="bi bi-globe"></i></a>
+    <a href="https://github.com/blue-matter/openMSETechGuide/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./start-overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Getting Started</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./start-openmse.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Overview of <code>openMSE</code></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./start-objects.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The Operating Model: Classes and Components</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./start-example-objects.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Overview of Example Objects</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./start-example-mse.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">An Example MSE</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./mp-overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data and Management Procedures</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mp-data-object.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The <code>Data</code> Object</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mp-conditioning-obs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Conditioning <code>Obs</code> Object</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mp-generate-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Generating Data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mp-advice-object.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">The <code>Advice</code> Object</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mp-management-procedures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Management Procedures</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mp-example-mps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Example Management Procedures</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./om-overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developing Operating Models</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./om-built-in.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Built-In Examples</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./om-import.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Import OM from a Stock Assessment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./om-condition-rcm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Condition OM with RCM</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./results-overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Results and Performance</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./results-plotting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Plotting Simulation Output</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./results-performance-metrics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Performance Metrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./results-slick.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Slick</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./concept-overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Conceptual Details</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./concept-schedules.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Specifying Biological and Fleet Schedules</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./concept-populate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Populating an Operating Model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./concept-simulate-project.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Running the Simulation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./concept-advice-implementation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Implementing Management Advice</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./concept-diagnostics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Checking Simulations and MSE Results</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./concept-complexes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Stock Complexes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./concept-spatial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Spatial Structure</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./concept-ref-points.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Reference Points</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./tech-overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Technical Details</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tech-populate-om.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Populating the Operating Model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tech-life-history.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Life History Schedules</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tech-fleet-schedules.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Fleet Schedules</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tech-unfished.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Unfished Conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tech-historical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Historical Population Dynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tech-observations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Fishery Data and Observations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tech-reference-points.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Reference Points</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tech-advice-implementation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Implementing Management Advice</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tech-advice-singlestock.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Implementing Advice: One Complex, One Fleet</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tech-advice-multifleet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Implementing Advice: One Complex, Multiple Fleets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tech-stock-targeting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Stock Targeting</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./app-acknowledgements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Acknowledgements</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./app-changes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Overview of Major Changes</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+<li>
+<a href="#msy-reference-points" id="toc-msy-reference-points" class="nav-link active" data-scroll-target="#msy-reference-points"><span class="header-section-number">25.1</span> MSY Reference Points</a>
+  <ul class="collapse">
+<li><a href="#removals-vs-landings" id="toc-removals-vs-landings" class="nav-link" data-scroll-target="#removals-vs-landings"><span class="header-section-number">25.1.1</span> Removals vs Landings</a></li>
+  <li><a href="#multi-stock-complexes" id="toc-multi-stock-complexes" class="nav-link" data-scroll-target="#multi-stock-complexes"><span class="header-section-number">25.1.2</span> Multi-Stock Complexes</a></li>
+  </ul>
+</li>
+  <li><a href="#per-recruit-and-replacement-line-reference-points" id="toc-per-recruit-and-replacement-line-reference-points" class="nav-link" data-scroll-target="#per-recruit-and-replacement-line-reference-points"><span class="header-section-number">25.2</span> Per-Recruit and Replacement-Line Reference Points</a></li>
+  <li><a href="#reference-yield" id="toc-reference-yield" class="nav-link" data-scroll-target="#reference-yield"><span class="header-section-number">25.3</span> Reference Yield</a></li>
+  <li><a href="#mean-generation-time" id="toc-mean-generation-time" class="nav-link" data-scroll-target="#mean-generation-time"><span class="header-section-number">25.4</span> Mean Generation Time</a></li>
+  <li><a href="#blow" id="toc-blow" class="nav-link" data-scroll-target="#blow"><span class="header-section-number">25.5</span> B<sub>Low</sub></a></li>
+  <li><a href="#per-recruit-curves" id="toc-per-recruit-curves" class="nav-link" data-scroll-target="#per-recruit-curves"><span class="header-section-number">25.6</span> Per-Recruit Curves</a></li>
+  <li><a href="#depletion-and-stock-status" id="toc-depletion-and-stock-status" class="nav-link" data-scroll-target="#depletion-and-stock-status"><span class="header-section-number">25.7</span> Depletion and Stock Status</a></li>
+  <li>
+<a href="#sec-concept-refpoints-seasonal" id="toc-sec-concept-refpoints-seasonal" class="nav-link" data-scroll-target="#sec-concept-refpoints-seasonal"><span class="header-section-number">25.8</span> Seasonal Models</a>
+  <ul class="collapse">
+<li><a href="#annual-reference-points-from-seasonal-dynamics" id="toc-annual-reference-points-from-seasonal-dynamics" class="nav-link" data-scroll-target="#annual-reference-points-from-seasonal-dynamics"><span class="header-section-number">25.8.1</span> Annual Reference Points from Seasonal Dynamics</a></li>
+  <li><a href="#cohorts-and-birth-seasons" id="toc-cohorts-and-birth-seasons" class="nav-link" data-scroll-target="#cohorts-and-birth-seasons"><span class="header-section-number">25.8.2</span> Cohorts and Birth Seasons</a></li>
+  <li><a href="#fecundity-and-spawning-production" id="toc-fecundity-and-spawning-production" class="nav-link" data-scroll-target="#fecundity-and-spawning-production"><span class="header-section-number">25.8.3</span> Fecundity and Spawning Production</a></li>
+  <li><a href="#interpretation-of-f_textmsy" id="toc-interpretation-of-f_textmsy" class="nav-link" data-scroll-target="#interpretation-of-f_textmsy"><span class="header-section-number">25.8.4</span> Interpretation of <span class="math inline">\(F_\text{MSY}\)</span></a></li>
+  </ul>
+</li>
+  <li><a href="#sec-concept-refpoints-spatial" id="toc-sec-concept-refpoints-spatial" class="nav-link" data-scroll-target="#sec-concept-refpoints-spatial"><span class="header-section-number">25.9</span> Spatial Models</a></li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/blue-matter/openMSETechGuide/edit/master/concept-ref-points.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./concept-overview.html">Conceptual Details</a></li><li class="breadcrumb-item"><a href="./concept-ref-points.html"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Reference Points</span></a></li></ol></nav><div class="quarto-title">
+<h1 class="title"><span id="sec-refpoints" class="quarto-section-identifier"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Reference Points</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><p>Reference points are calculated from the operating model during <a href="https://msetool.openmse.com/reference/Simulate.html" target="_blank" rel="noopener"><code>Simulate()</code></a>, are stored in <code>Hist@Reference</code>, and can be accessed with <code>Reference(Hist)</code>.</p>
+<p>Three broad categories of reference points are used:</p>
+<p><strong>1. Unfished reference points:</strong> quantities under no fishing, including unfished biomass (<span class="math inline">\(B_0\)</span>), unfished spawning biomass (<span class="math inline">\(SB_0\)</span>), unfished spawning production (<span class="math inline">\(SP_0\)</span>), and unfished recruitment (<span class="math inline">\(R_0\)</span>). These describe the baseline state of the stock and are calculated as part of the unfished equilibrium (see <a href="tech-unfished.html" class="quarto-xref"><span>Chapter 29</span></a>).</p>
+<p><strong>2. MSY-based reference points:</strong> quantities at or derived from maximum sustainable yield, including <span class="math inline">\(F_\text{MSY}\)</span>, <span class="math inline">\(B_\text{MSY}\)</span>, <span class="math inline">\(SB_\text{MSY}\)</span>, and <span class="math inline">\(SP_\text{MSY}\)</span> (see <a href="tech-reference-points.html#sec-tech-refpoints-msy" class="quarto-xref"><span>Section 32.4</span></a>).</p>
+<p><strong>3. Per-recruit and replacement-line reference points:</strong> further <span class="math inline">\(F\)</span>-based benchmarks derived from the yield-per-recruit curve and the stock-recruitment replacement line, including <span class="math inline">\(F_{0.1}\)</span>, <span class="math inline">\(F_\text{Max}\)</span>, <span class="math inline">\(F_{x\%\text{SPR}}\)</span>, and <span class="math inline">\(F_\text{Med}\)</span> (see <a href="tech-reference-points.html#sec-tech-refpoints-ypr" class="quarto-xref"><span>Section 32.5</span></a>), and <span class="math inline">\(F_\text{crash}\)</span> and <span class="math inline">\(\text{SPR}_\text{crash}\)</span> (see <a href="tech-reference-points.html#sec-tech-refpoints-spr" class="quarto-xref"><span>Section 32.6</span></a>).</p>
+<p>Additional reference points include the mean generation time (MGT), the reference yield under a fixed <span class="math inline">\(F\)</span> policy, and <span class="math inline">\(B_\text{Low}\)</span> (a rebuilding-based limit reference point used in DFO Canada’s Precautionary Approach framework).</p>
+<section id="msy-reference-points" class="level2" data-number="25.1"><h2 data-number="25.1" class="anchored" data-anchor-id="msy-reference-points">
+<span class="header-section-number">25.1</span> MSY Reference Points</h2>
+<p>MSY reference points are calculated automatically by <a href="https://msetool.openmse.com/reference/Simulate.html" target="_blank" rel="noopener"><code>Simulate()</code></a> and stored in <code>Hist@Reference@MSY</code>. They can also be recalculated at any time using <a href="https://msetool.openmse.com/reference/CalcMSY.html" target="_blank" rel="noopener"><code>CalcMSY()</code></a>, which takes a <code>Hist</code> or <code>OM</code> object and returns a <code>refpointsMSY</code> object.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">Hist</span> <span class="op">&lt;-</span> <span class="fu">Simulate</span><span class="op">(</span><span class="va">SingleStockOM</span>, silent <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Full reference object</span></span>
+<span><span class="fu">Reference</span><span class="op">(</span><span class="va">Hist</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Full refpointsMSY object</span></span>
+<span><span class="fu">MSYRefs</span><span class="op">(</span><span class="va">Hist</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Individual quantities</span></span>
+<span><span class="fu">FMSY</span><span class="op">(</span><span class="va">Hist</span><span class="op">)</span></span>
+<span><span class="fu">BMSY</span><span class="op">(</span><span class="va">Hist</span><span class="op">)</span></span>
+<span><span class="fu">SBMSY</span><span class="op">(</span><span class="va">Hist</span><span class="op">)</span></span>
+<span><span class="fu">MSYLandings</span><span class="op">(</span><span class="va">Hist</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>By default, reference points are evaluated using parameters from the last historical year. Alternative years can be specified via the <code>Years</code> argument:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Reference points at a specific year</span></span>
+<span><span class="fu">CalcMSY</span><span class="op">(</span><span class="va">Hist</span>, Years <span class="op">=</span> <span class="fl">2010</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Reference points at multiple years (evaluated independently)</span></span>
+<span><span class="fu">CalcMSY</span><span class="op">(</span><span class="va">Hist</span>, Years <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2005</span>, <span class="fl">2010</span>, <span class="fl">2020</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Evaluating reference points at multiple years can be useful for examining how <span class="math inline">\(F_\text{MSY}\)</span> or <span class="math inline">\(B_\text{MSY}\)</span> shift as biological or fishery parameters change over time.</p>
+<p><code>CalcMSY()</code> returns a <code>refpointsMSY</code> object with the following slots, all with dimensions <code>Sim × Stock × Year</code>:</p>
+<table class="caption-top table">
+<thead><tr class="header">
+<th>Slot</th>
+<th>Description</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>FMSY</code></td>
+<td>Apical fishing mortality at MSY</td>
+</tr>
+<tr class="even">
+<td><code>BMSY</code></td>
+<td>Total biomass at MSY</td>
+</tr>
+<tr class="odd">
+<td><code>SBMSY</code></td>
+<td>Spawning biomass at MSY</td>
+</tr>
+<tr class="even">
+<td><code>SPMSY</code></td>
+<td>Spawning production at MSY</td>
+</tr>
+<tr class="odd">
+<td><code>SPRMSY</code></td>
+<td>Spawning potential ratio at MSY</td>
+</tr>
+<tr class="even">
+<td><code>MSYLandings</code></td>
+<td>Landed catch at MSY</td>
+</tr>
+<tr class="odd">
+<td><code>MSYDiscards</code></td>
+<td>Dead discards at MSY</td>
+</tr>
+</tbody>
+</table>
+<section id="removals-vs-landings" class="level3" data-number="25.1.1"><h3 data-number="25.1.1" class="anchored" data-anchor-id="removals-vs-landings">
+<span class="header-section-number">25.1.1</span> Removals vs Landings</h3>
+<p><code>CalcMSY()</code> can maximise either total removals (landings plus dead discards) or landings alone, controlled by the <code>type</code> argument:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">CalcMSY</span><span class="op">(</span><span class="va">Hist</span>, type <span class="op">=</span> <span class="st">"Removals"</span><span class="op">)</span>  <span class="co"># default</span></span>
+<span><span class="fu">CalcMSY</span><span class="op">(</span><span class="va">Hist</span>, type <span class="op">=</span> <span class="st">"Landings"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Removals-based MSY finds the <span class="math inline">\(F\)</span> that maximises total fish removed from the population while landings-based MSY finds the <span class="math inline">\(F\)</span> that maximises retained catch.</p>
+</section><section id="multi-stock-complexes" class="level3" data-number="25.1.2"><h3 data-number="25.1.2" class="anchored" data-anchor-id="multi-stock-complexes">
+<span class="header-section-number">25.1.2</span> Multi-Stock Complexes</h3>
+<p>When a stock complex contains more than one stock, <code>CalcMSY()</code> finds the single <span class="math inline">\(F_\text{MSY}\)</span> maximising total yield across all stocks. Stock-level quantities (BMSY, SBMSY, etc.) are then evaluated at this complex-level <span class="math inline">\(F_\text{MSY}\)</span>. See <a href="tech-reference-points.html" class="quarto-xref"><span>Chapter 32</span></a> for details.</p>
+</section></section><section id="per-recruit-and-replacement-line-reference-points" class="level2" data-number="25.2"><h2 data-number="25.2" class="anchored" data-anchor-id="per-recruit-and-replacement-line-reference-points">
+<span class="header-section-number">25.2</span> Per-Recruit and Replacement-Line Reference Points</h2>
+<p>Six further <span class="math inline">\(F\)</span>-based reference points are calculated automatically by <a href="https://msetool.openmse.com/reference/Simulate.html" target="_blank" rel="noopener"><code>Simulate()</code></a> and stored in <code>Hist@Reference</code>. They can also be recalculated at any time using <a href="https://msetool.openmse.com/reference/CalcRefPoints.html" target="_blank" rel="noopener"><code>CalcRefPoints()</code></a>, which takes a <code>Hist</code> or <code>OM</code> object:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">Hist</span> <span class="op">&lt;-</span> <span class="fu">CalcRefPoints</span><span class="op">(</span><span class="va">Hist</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Individual quantities</span></span>
+<span><span class="fu">F01</span><span class="op">(</span><span class="va">Hist</span><span class="op">)</span></span>
+<span><span class="fu">FMax</span><span class="op">(</span><span class="va">Hist</span><span class="op">)</span></span>
+<span><span class="fu">FSPR</span><span class="op">(</span><span class="va">Hist</span><span class="op">)</span></span>
+<span><span class="fu">FMed</span><span class="op">(</span><span class="va">Hist</span><span class="op">)</span></span>
+<span><span class="fu">FCrash</span><span class="op">(</span><span class="va">Hist</span><span class="op">)</span></span>
+<span><span class="fu">SPRcrash</span><span class="op">(</span><span class="va">Hist</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 31%">
+<col style="width: 68%">
+</colgroup>
+<thead><tr class="header">
+<th>Quantity</th>
+<th>Description</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>F01</code></td>
+<td>Apical <span class="math inline">\(F\)</span> at which the slope of the yield-per-recruit (YPR) curve is 10% of its slope at the origin</td>
+</tr>
+<tr class="even">
+<td><code>FMax</code></td>
+<td>Apical <span class="math inline">\(F\)</span> maximising YPR.</td>
+</tr>
+<tr class="odd">
+<td><code>FSPR</code></td>
+<td>Apical <span class="math inline">\(F\)</span> at which spawning-per-recruit relative to unfished equals a user-specified target (<code>SPRTarget</code>, e.g.&nbsp;<code>0.4</code> for <span class="math inline">\(F_{40\%}\)</span>). Has an additional <code>Target</code> dimension for multiple targets, default <code>c(0.3, 0.4, 0.5)</code>
+</td>
+</tr>
+<tr class="even">
+<td><code>FMed</code></td>
+<td>Apical <span class="math inline">\(F\)</span> at which the per-recruit replacement line equals the median historical recruits-per-spawner ratio</td>
+</tr>
+<tr class="odd">
+<td><code>FCrash</code></td>
+<td>Apical <span class="math inline">\(F\)</span> at which the per-recruit replacement line crosses the compensation ratio implied by steepness, i.e.&nbsp;the <span class="math inline">\(F\)</span> beyond which the stock can no longer replace itself.</td>
+</tr>
+<tr class="even">
+<td><code>SPRcrash</code></td>
+<td>The spawning potential ratio at <code>FCrash</code>
+</td>
+</tr>
+</tbody>
+</table>
+<p><code>F01</code> and <code>FMax</code> are derived from the yield-per-recruit curve alone and do not require a stock-recruitment relationship. <code>FMed</code> and <code>FCrash</code>/<code>SPRcrash</code> compare the per-recruit replacement line against, respectively, the median historical recruits-per-spawner ratio and the compensation ratio implied by stock-recruitment steepness.</p>
+</section><section id="reference-yield" class="level2" data-number="25.3"><h2 data-number="25.3" class="anchored" data-anchor-id="reference-yield">
+<span class="header-section-number">25.3</span> Reference Yield</h2>
+<p>The reference yield provides a practical benchmark for comparing MP performance. It is the highest yield (landings or removals) achievable under a fixed <span class="math inline">\(F\)</span> policy over the projection period, accounting for the actual simulated population trajectory and recruitment variability.</p>
+<p>It is computed separately for landings and removals, stored in <code>Hist@Reference@Landings</code> and <code>Hist@Reference@Removals</code>. Neither is calculated by default; enable them via <code>SimControl(RefLandings = TRUE)</code> and/or <code>SimControl(RefRemovals = TRUE)</code> passed to <a href="https://msetool.openmse.com/reference/Simulate.html" target="_blank" rel="noopener"><code>Simulate()</code></a>.</p>
+<p>For seasonal models, the effort pattern from the last complete historical year (all <span class="math inline">\(S\)</span> seasons) is extracted as the baseline. A single scalar multiplier is then optimised to scale all fleets and all seasons simultaneously, preserving the relative seasonal effort distribution while searching over the overall level of fishing pressure.</p>
+</section><section id="mean-generation-time" class="level2" data-number="25.4"><h2 data-number="25.4" class="anchored" data-anchor-id="mean-generation-time">
+<span class="header-section-number">25.4</span> Mean Generation Time</h2>
+<p>The mean generation time (MGT) is the mean age of a mature female in the population at unfished equilibrium:</p>
+<p><span class="math display">\[\text{MGT} = \frac{\sum_a a \cdot l_a \cdot m_a}{\sum_a l_a \cdot m_a}\]</span></p>
+<p>where <span class="math inline">\(l_a\)</span> is survivorship to age <span class="math inline">\(a\)</span> under natural mortality only and <span class="math inline">\(m_a\)</span> is maturity-at-age. MGT is used as the time unit for the <span class="math inline">\(B_\text{Low}\)</span> calculation below. It is calculated automatically during <a href="https://msetool.openmse.com/reference/Simulate.html" target="_blank" rel="noopener"><code>Simulate()</code></a>, and can be recalculated at any time using <a href="https://msetool.openmse.com/reference/CalcMGT.html" target="_blank" rel="noopener"><code>CalcMGT()</code></a>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">CalcMGT</span><span class="op">(</span><span class="va">Hist</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># At a specific year</span></span>
+<span><span class="fu">CalcMGT</span><span class="op">(</span><span class="va">Hist</span>, Years <span class="op">=</span> <span class="fl">2010</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>MGT is stored in <code>Hist@Reference@MGT</code> and has dimensions <code>Sim × Stock × Year</code>.</p>
+</section><section id="blow" class="level2" data-number="25.5"><h2 data-number="25.5" class="anchored" data-anchor-id="blow">
+<span class="header-section-number">25.5</span> B<sub>Low</sub>
+</h2>
+<p><span class="math inline">\(B_\text{Low}\)</span> is a rebuilding-based limit reference point used in DFO Canada’s Precautionary Approach framework. It is defined as the current spawning biomass below which a population, if it were to recover with zero fishing, could not rebuild to <span class="math inline">\(B_\text{frac} \times SB_\text{MSY}\)</span> within <span class="math inline">\(\text{HZN} \times \text{MGT}\)</span> years. The default values are <span class="math inline">\(B_\text{frac} = 0.5\)</span> and <span class="math inline">\(\text{HZN} = 2\)</span>.</p>
+<p>Conceptually, if current spawning biomass falls below <span class="math inline">\(B_\text{Low}\)</span>, then even with immediate cessation of fishing the stock would require more than two mean generation times to recover to half of <span class="math inline">\(SB_\text{MSY}\)</span>.</p>
+<p><span class="math inline">\(B_\text{Low}\)</span> is stored in <code>Hist@Reference@BLow</code>. For each simulation and stock, numbers-at-age in the last historical year are scaled by a factor found by numerical search so that projecting forward under zero fishing effort for <span class="math inline">\(\text{HZN} \times \text{MGT}\)</span> years reaches exactly <span class="math inline">\(B_\text{frac} \times SB_\text{MSY}\)</span>; this scaling factor applied to the current spawning biomass gives <span class="math inline">\(B_\text{Low}\)</span>.</p>
+<p><span class="math inline">\(B_\text{Low}\)</span> is not calculated by default due to its computational cost. Enable it via <code>SimControl(BLow = TRUE)</code> passed to <a href="https://msetool.openmse.com/reference/Simulate.html" target="_blank" rel="noopener"><code>Simulate()</code></a>, or compute it directly with <a href="https://msetool.openmse.com/reference/CalcBLow.html" target="_blank" rel="noopener"><code>CalcBLow()</code></a>.</p>
+</section><section id="per-recruit-curves" class="level2" data-number="25.6"><h2 data-number="25.6" class="anchored" data-anchor-id="per-recruit-curves">
+<span class="header-section-number">25.6</span> Per-Recruit Curves</h2>
+<p>The underlying per-recruit calculations used to derive <span class="math inline">\(F_\text{MSY}\)</span>, <span class="math inline">\(F_{0.1}\)</span>, <span class="math inline">\(F_\text{Max}\)</span>, and <span class="math inline">\(F_\text{crash}\)</span> can be examined directly using <a href="https://msetool.openmse.com/reference/CalcPerRecruit.html" target="_blank" rel="noopener"><code>CalcPerRecruit()</code></a> and <a href="https://msetool.openmse.com/reference/CalcEquilibrium.html" target="_blank" rel="noopener"><code>CalcEquilibrium()</code></a>. These are useful for understanding yield curves, plotting SPR against <span class="math inline">\(F\)</span>, and diagnosing model behaviour.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">PR</span> <span class="op">&lt;-</span> <span class="fu">CalcPerRecruit</span><span class="op">(</span><span class="va">Hist</span>, apicalF <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span>, by <span class="op">=</span> <span class="fl">0.05</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">Eq</span> <span class="op">&lt;-</span> <span class="fu">CalcEquilibrium</span><span class="op">(</span><span class="va">Hist</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Both functions accept a <code>Years</code> argument and a <code>Complex</code> argument.</p>
+</section><section id="depletion-and-stock-status" class="level2" data-number="25.7"><h2 data-number="25.7" class="anchored" data-anchor-id="depletion-and-stock-status">
+<span class="header-section-number">25.7</span> Depletion and Stock Status</h2>
+<p>Current stock status is typically expressed as depletion, the ratio of current biomass to a reference level:</p>
+<ul>
+<li>
+<span class="math inline">\(B/B_0\)</span>: current total biomass relative to unfished biomass</li>
+<li>
+<span class="math inline">\(SB/SB_0\)</span>: current spawning biomass relative to unfished spawning biomass</li>
+<li>
+<span class="math inline">\(SP/SP_0\)</span>: current spawning production relative to unfished spawning production</li>
+<li>
+<span class="math inline">\(B/B_\text{MSY}\)</span>: current biomass relative to <span class="math inline">\(B_\text{MSY}\)</span>
+</li>
+<li>
+<span class="math inline">\(F/F_\text{MSY}\)</span>: current fishing mortality relative to <span class="math inline">\(F_\text{MSY}\)</span>
+</li>
+</ul>
+<p>Helper functions for extracting these quantities from a <code>Hist</code> or <code>MSE</code> object:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Relative to unfished</span></span>
+<span><span class="fu">B_B0</span><span class="op">(</span><span class="va">Hist</span><span class="op">)</span>       <span class="co"># total biomass / B0</span></span>
+<span><span class="fu">SB_SB0</span><span class="op">(</span><span class="va">Hist</span><span class="op">)</span>     <span class="co"># spawning biomass / SB0</span></span>
+<span><span class="fu">SP_SP0</span><span class="op">(</span><span class="va">Hist</span><span class="op">)</span>     <span class="co"># spawning production / SP0</span></span>
+<span></span>
+<span><span class="co"># Relative to MSY</span></span>
+<span><span class="fu">B_BMSY</span><span class="op">(</span><span class="va">Hist</span><span class="op">)</span>     <span class="co"># total biomass / BMSY</span></span>
+<span><span class="fu">SB_SBMSY</span><span class="op">(</span><span class="va">Hist</span><span class="op">)</span>   <span class="co"># spawning biomass / SBMSY</span></span>
+<span><span class="fu">SP_SPMSY</span><span class="op">(</span><span class="va">Hist</span><span class="op">)</span>   <span class="co"># spawning production / SPMSY</span></span>
+<span><span class="fu">F_FMSY</span><span class="op">(</span><span class="va">Hist</span><span class="op">)</span>     <span class="co"># total apical F (summed over fleets) / FMSY</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section><section id="sec-concept-refpoints-seasonal" class="level2" data-number="25.8"><h2 data-number="25.8" class="anchored" data-anchor-id="sec-concept-refpoints-seasonal">
+<span class="header-section-number">25.8</span> Seasonal Models</h2>
+<p>Seasonal operating models subdivide each calendar year into <span class="math inline">\(S\)</span> seasons with season-specific biology, mortality, and recruitment. Reference points for seasonal models are expressed on an annual scale and follow the same logic as annual models. The <code>Years</code> argument to <a href="https://msetool.openmse.com/reference/CalcMSY.html" target="_blank" rel="noopener"><code>CalcMSY()</code></a>, <a href="https://msetool.openmse.com/reference/CalcRefPoints.html" target="_blank" rel="noopener"><code>CalcRefPoints()</code></a>, <a href="https://msetool.openmse.com/reference/CalcPerRecruit.html" target="_blank" rel="noopener"><code>CalcPerRecruit()</code></a>, and <a href="https://msetool.openmse.com/reference/CalcEquilibrium.html" target="_blank" rel="noopener"><code>CalcEquilibrium()</code></a> should specify complete calendar years (integers); all seasons within each requested year are used automatically.</p>
+<section id="annual-reference-points-from-seasonal-dynamics" class="level3" data-number="25.8.1"><h3 data-number="25.8.1" class="anchored" data-anchor-id="annual-reference-points-from-seasonal-dynamics">
+<span class="header-section-number">25.8.1</span> Annual Reference Points from Seasonal Dynamics</h3>
+<p>All reference point quantities are reported as annual values. <span class="math inline">\(B_\text{MSY}\)</span>, <span class="math inline">\(SB_\text{MSY}\)</span>, and <span class="math inline">\(SP_\text{MSY}\)</span> represent equilibrium population state at <span class="math inline">\(F_\text{MSY}\)</span>; MSY is total annual catch across all seasons. The same applies to the per-recruit and replacement-line reference points (<span class="math inline">\(F_{0.1}\)</span>, <span class="math inline">\(F_\text{Max}\)</span>, <span class="math inline">\(F_{x\%\text{SPR}}\)</span>, <span class="math inline">\(F_\text{crash}\)</span>, <span class="math inline">\(\text{SPR}_\text{crash}\)</span>), since they are all derived from the same annually-aggregated per-recruit curve as <span class="math inline">\(F_\text{MSY}\)</span>.</p>
+<p>In a seasonal model, biomass fluctuates within the year as seasonal mortality and recruitment pulses occur and due to growth within the year. The per-recruit framework accounts for this by computing each quantity as a recruitment-weighted average over birth-season cohorts (see <a href="tech-reference-points.html#sec-tech-refpoints-seasonal" class="quarto-xref"><span>Section 32.11</span></a> for the full equations).</p>
+</section><section id="cohorts-and-birth-seasons" class="level3" data-number="25.8.2"><h3 data-number="25.8.2" class="anchored" data-anchor-id="cohorts-and-birth-seasons">
+<span class="header-section-number">25.8.2</span> Cohorts and Birth Seasons</h3>
+<p>The seasonal recruitment pattern is controlled by <code>R0</code> in the <code>SRR</code> object: the proportion of annual recruitment entering in season <span class="math inline">\(s_0\)</span> is <span class="math inline">\(\pi_{s_0} = R_{0,s_0} / R_{0,\text{annual}}\)</span>. Per-recruit quantities (spawning production, biomass, yield) are computed for each birth season separately and combined using these <span class="math inline">\(\pi_{s_0}\)</span> weights. Full equations are given in <a href="tech-reference-points.html#sec-tech-refpoints-seasonal" class="quarto-xref"><span>Section 32.11</span></a>.</p>
+</section><section id="fecundity-and-spawning-production" class="level3" data-number="25.8.3"><h3 data-number="25.8.3" class="anchored" data-anchor-id="fecundity-and-spawning-production">
+<span class="header-section-number">25.8.3</span> Fecundity and Spawning Production</h3>
+<p><a href="https://msetool.openmse.com/reference/AdjustSeasonalFecundity.html" target="_blank" rel="noopener"><code>AdjustSeasonalFecundity()</code></a> (called automatically during <a href="https://msetool.openmse.com/reference/Simulate.html" target="_blank" rel="noopener"><code>Simulate()</code></a>) scales fecundity-at-age by season in proportion to the seasonal recruitment pattern. This means <span class="math inline">\(\Phi_0\)</span> (unfished spawning production per recruit, the sum of fecundity-weighted survival over all ages and seasons) reflects the actual timing and magnitude of spawning across the year, consistent with whatever recruitment seasonality is specified. SPR <span class="math inline">\(= \Phi_F / \Phi_0\)</span> retains its standard interpretation: the fraction of unfished spawning production per recruit remaining at fishing mortality <span class="math inline">\(F\)</span>, regardless of whether spawning is concentrated in one season or distributed across several.</p>
+</section><section id="interpretation-of-f_textmsy" class="level3" data-number="25.8.4"><h3 data-number="25.8.4" class="anchored" data-anchor-id="interpretation-of-f_textmsy">
+<span class="header-section-number">25.8.4</span> Interpretation of <span class="math inline">\(F_\text{MSY}\)</span>
+</h3>
+<p><span class="math inline">\(F_\text{MSY}\)</span> is the annual apical fishing mortality, the sum of instantaneous rates experienced by the most heavily fished age class across all seasons in a year. This is directly comparable to <span class="math inline">\(F_\text{MSY}\)</span> from an annual model.</p>
+<p>The optimisation scales a peak-season effort scalar, with all other seasons proportional to it via the historical effort pattern; <span class="math inline">\(F_\text{MSY}\)</span> is reported as the corresponding annual total. <span class="math inline">\(F_{0.1}\)</span>, <span class="math inline">\(F_\text{Max}\)</span>, <span class="math inline">\(F_{x\%\text{SPR}}\)</span>, and <span class="math inline">\(F_\text{crash}\)</span> are all reported on this same annual apical-<span class="math inline">\(F\)</span> scale, since they are evaluated over the same grid of annual apical <span class="math inline">\(F\)</span> values.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><a href="https://msetool.openmse.com/reference/RefPoint-accessors.html" target="_blank" rel="noopener"><code>FMed()</code></a> is not reliable for seasonal models. It compares the per-recruit replacement line (an annually-aggregated quantity) against the median of the raw historical ratio of recruits to spawning biomass at each season-step, rather than an equivalent annual ratio; the two are on different scales, and <code>FMed</code> typically comes out <code>NA</code>.</p>
+</div>
+</div>
+</section></section><section id="sec-concept-refpoints-spatial" class="level2" data-number="25.9"><h2 data-number="25.9" class="anchored" data-anchor-id="sec-concept-refpoints-spatial">
+<span class="header-section-number">25.9</span> Spatial Models</h2>
+<p>For spatially structured models, reference points are calculated using spatially aggregated parameters and should be interpreted as spatial averages.</p>
+<p>For full technical details of all reference point calculations, see <a href="tech-reference-points.html" class="quarto-xref"><span>Chapter 32</span></a>.</p>
+
+
+</section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/docs\.openMSE\.com\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><nav class="page-navigation"><div class="nav-page nav-page-previous">
+      <a href="./concept-spatial.html" class="pagination-link" aria-label="Spatial Structure">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Spatial Structure</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./tech-overview.html" class="pagination-link" aria-label="Technical Details">
+        <span class="nav-page-text">Technical Details</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/blue-matter/openMSETechGuide/edit/master/concept-ref-points.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></div></div></footer></body></html>

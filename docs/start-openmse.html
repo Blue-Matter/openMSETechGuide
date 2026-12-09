@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="description" content="Management Strategy Evaluation with openMSE">
+<title>2&nbsp; Overview of openMSE – openMSE Technical Manual</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./start-objects.html" rel="next">
+<link href="./start-overview.html" rel="prev">
+<link href="./images/favicon.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-4775a9570f386f3b3969406b2cfb22c9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+</head>
+<body class="nav-sidebar floating slimcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./start-overview.html">Getting Started</a></li><li class="breadcrumb-item"><a href="./start-openmse.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Overview of <code>openMSE</code></span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto"><div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./images/openMSE_hex.svg" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none"><img src="./images/openMSE_hex.svg" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none"></a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Technical Manual</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://openMSE.com" title="openMSE" class="quarto-navigation-tool px-1" aria-label="openMSE"><i class="bi bi-globe"></i></a>
+    <a href="https://github.com/blue-matter/openMSETechGuide/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./start-overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Getting Started</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./start-openmse.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Overview of <code>openMSE</code></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./start-objects.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The Operating Model: Classes and Components</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./start-example-objects.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Overview of Example Objects</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./start-example-mse.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">An Example MSE</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./mp-overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data and Management Procedures</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mp-data-object.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The <code>Data</code> Object</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mp-conditioning-obs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Conditioning <code>Obs</code> Object</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mp-generate-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Generating Data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mp-advice-object.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">The <code>Advice</code> Object</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mp-management-procedures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Management Procedures</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mp-example-mps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Example Management Procedures</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./om-overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developing Operating Models</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./om-built-in.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Built-In Examples</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./om-import.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Import OM from a Stock Assessment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./om-condition-rcm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Condition OM with RCM</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./results-overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Results and Performance</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./results-plotting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Plotting Simulation Output</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./results-performance-metrics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Performance Metrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./results-slick.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Slick</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./concept-overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Conceptual Details</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./concept-schedules.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Specifying Biological and Fleet Schedules</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./concept-populate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Populating an Operating Model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./concept-simulate-project.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Running the Simulation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./concept-advice-implementation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Implementing Management Advice</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./concept-diagnostics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Checking Simulations and MSE Results</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./concept-complexes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Stock Complexes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./concept-spatial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Spatial Structure</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./concept-ref-points.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Reference Points</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./tech-overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Technical Details</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tech-populate-om.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Populating the Operating Model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tech-life-history.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Life History Schedules</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tech-fleet-schedules.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Fleet Schedules</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tech-unfished.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Unfished Conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tech-historical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Historical Population Dynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tech-observations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Fishery Data and Observations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tech-reference-points.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Reference Points</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tech-advice-implementation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Implementing Management Advice</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tech-advice-singlestock.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Implementing Advice: One Complex, One Fleet</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tech-advice-multifleet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Implementing Advice: One Complex, Multiple Fleets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tech-stock-targeting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Stock Targeting</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./app-acknowledgements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Acknowledgements</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./app-changes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Overview of Major Changes</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+<li>
+<a href="#primary-objects-and-functions" id="toc-primary-objects-and-functions" class="nav-link active" data-scroll-target="#primary-objects-and-functions"><span class="header-section-number">2.1</span> Primary Objects and Functions</a>
+  <ul class="collapse">
+<li><a href="#historical-and-projection-periods" id="toc-historical-and-projection-periods" class="nav-link" data-scroll-target="#historical-and-projection-periods"><span class="header-section-number">2.1.1</span> Historical and Projection Periods</a></li>
+  <li><a href="#sec-overview-om" id="toc-sec-overview-om" class="nav-link" data-scroll-target="#sec-overview-om"><span class="header-section-number">2.1.2</span> The <code>OM</code> Object</a></li>
+  <li><a href="#sec-overview-hist" id="toc-sec-overview-hist" class="nav-link" data-scroll-target="#sec-overview-hist"><span class="header-section-number">2.1.3</span> <code>Simulate()</code> and the <code>Hist</code> Object</a></li>
+  <li><a href="#sec-overview-data" id="toc-sec-overview-data" class="nav-link" data-scroll-target="#sec-overview-data"><span class="header-section-number">2.1.4</span> The <code>Data</code> Object</a></li>
+  <li><a href="#sec-overview-mp" id="toc-sec-overview-mp" class="nav-link" data-scroll-target="#sec-overview-mp"><span class="header-section-number">2.1.5</span> Management Procedures and the <code>Advice</code> Object</a></li>
+  <li><a href="#sec-overview-mse" id="toc-sec-overview-mse" class="nav-link" data-scroll-target="#sec-overview-mse"><span class="header-section-number">2.1.6</span> <code>Project()</code> and the <code>MSE</code> Object</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#sec-assignmentfunctions" id="toc-sec-assignmentfunctions" class="nav-link" data-scroll-target="#sec-assignmentfunctions"><span class="header-section-number">2.2</span> Constructors, Accessors, and Assignment Functions</a>
+  <ul class="collapse">
+<li><a href="#constructors" id="toc-constructors" class="nav-link" data-scroll-target="#constructors"><span class="header-section-number">2.2.1</span> Constructors</a></li>
+  <li><a href="#accessors" id="toc-accessors" class="nav-link" data-scroll-target="#accessors"><span class="header-section-number">2.2.2</span> Accessors</a></li>
+  <li><a href="#assignment-functions" id="toc-assignment-functions" class="nav-link" data-scroll-target="#assignment-functions"><span class="header-section-number">2.2.3</span> Assignment Functions</a></li>
+  </ul>
+</li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/blue-matter/openMSETechGuide/edit/master/start-openmse.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./start-overview.html">Getting Started</a></li><li class="breadcrumb-item"><a href="./start-openmse.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Overview of <code>openMSE</code></span></a></li></ol></nav><div class="quarto-title">
+<h1 class="title"><span id="sec-overview" class="quarto-section-identifier"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Overview of <code>openMSE</code></span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><p>This chapter introduces the terminology and primary objects and functions used in <code>openMSE</code>. Later chapters provide technical details and worked examples for each component.</p>
+<section id="primary-objects-and-functions" class="level2" data-number="2.1"><h2 data-number="2.1" class="anchored" data-anchor-id="primary-objects-and-functions">
+<span class="header-section-number">2.1</span> Primary Objects and Functions</h2>
+<p><code>openMSE</code> organises its inputs, outputs, and intermediate results into objects: structured containers that hold all the data and parameters relevant to a particular component of the model. Each object type has a defined set of slots and is automatically validated whenever it is created or modified, so objects are always internally consistent.</p>
+<p>In practice, users rarely need to interact with the underlying object structure directly. Accessor and assignment functions (described in <a href="#sec-assignmentfunctions" class="quarto-xref"><span>Section 2.2</span></a>) provide a consistent interface for reading and modifying objects, and constructor functions handle the details of creating them correctly. The technical machinery behind this is R’s S4 object oriented programming system; see the S4 chapter in <a href="https://adv-r.hadley.nz/s4.html">Advanced R</a> for more details, though familiarity with S4 is not required to use <code>openMSE</code>.</p>
+<p>The primary objects and functions, and how they fit together, are shown in <a href="#fig-flowchart" class="quarto-xref">Figure&nbsp;<span>2.1</span></a>. The sections below describe them in the order they appear in the figure, from top to bottom, and each box in the figure links to the section that describes it.</p>
+<div id="fig-flowchart" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-flowchart-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 780 520" role="img" aria-label="Flowchart of the primary openMSE objects and functions" style="max-width:780px;width:100%;height:auto;font-family:'Source Sans Pro','Segoe UI',Helvetica,Arial,sans-serif"><style>
+.obj rect { fill: #04608F; }
+.obj text { fill: #ffffff; }
+.fun rect { fill: #ffffff; stroke: #EC8E26; stroke-width: 2.5; }
+.fun text { fill: #1b3a4b; }
+.node text { font-size: 15px; font-weight: 600; text-anchor: middle; dominant-baseline: middle; }
+.node .sub { font-size: 11px; font-weight: 400; }
+a .node rect { transition: opacity 0.15s; }
+a:hover .node rect { opacity: 0.75; }
+a { cursor: pointer; text-decoration: none !important; }
+a text { text-decoration: none !important; }
+.edge { stroke: #04608F; stroke-width: 1.8; fill: none; }
+.dash { stroke-dasharray: 6,4; }
+.lab { font-size: 12px; font-style: italic; fill: #04608F; }
+.clab { font-size: 12px; fill: #04608F; }
+</style>
+<defs><marker id="fc-arrow" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#04608F"></path></marker></defs><!-- clusters --><rect x="20" y="14" width="740" height="62" rx="10" fill="#DFEAF4"></rect><text x="30" y="96" class="clab">OM components</text><rect x="495" y="262" width="265" height="160" rx="10" fill="#DFEAF4"></rect><text x="750" y="440" class="clab" text-anchor="end">Closed loop, each management interval</text><!-- edges: components to OM --><line class="edge" x1="95" y1="66" x2="330" y2="128" marker-end="url(#fc-arrow)"></line><line class="edge" x1="235" y1="66" x2="350" y2="126" marker-end="url(#fc-arrow)"></line><line class="edge" x1="375" y1="66" x2="375" y2="124" marker-end="url(#fc-arrow)"></line><line class="edge dash" x1="515" y1="66" x2="400" y2="126" marker-end="url(#fc-arrow)"></line><line class="edge dash" x1="655" y1="66" x2="420" y2="128" marker-end="url(#fc-arrow)"></line><!-- main spine --><line class="edge" x1="375" y1="170" x2="375" y2="200" marker-end="url(#fc-arrow)"></line><line class="edge" x1="375" y1="244" x2="375" y2="276" marker-end="url(#fc-arrow)"></line><line class="edge" x1="375" y1="320" x2="375" y2="352" marker-end="url(#fc-arrow)"></line><line class="edge" x1="375" y1="396" x2="375" y2="428" marker-end="url(#fc-arrow)"></line><!-- closed loop --><line class="edge" x1="435" y1="364" x2="508" y2="314" marker-end="url(#fc-arrow)"></line><line class="edge" x1="620" y1="298" x2="638" y2="298" marker-end="url(#fc-arrow)"></line><line class="edge" x1="690" y1="320" x2="660" y2="356" marker-end="url(#fc-arrow)"></line><line class="edge" x1="565" y1="380" x2="437" y2="380" marker-end="url(#fc-arrow)"></line><!-- observed data to MP --><path class="edge dash" d="M 700 66 C 740 150, 740 220, 705 274" marker-end="url(#fc-arrow)"></path><!-- OM components --><a href="#sec-overview-om"><g class="node obj"><rect x="40" y="24" width="110" height="42" rx="6"></rect><text x="95" y="45">Stock</text></g></a>
+<a href="#sec-overview-om"><g class="node obj"><rect x="180" y="24" width="110" height="42" rx="6"></rect><text x="235" y="45">Fleet</text></g></a>
+<a href="#sec-overview-om"><g class="node obj"><rect x="320" y="24" width="110" height="42" rx="6"></rect><text x="375" y="45">Obs</text></g></a>
+<a href="#sec-overview-om"><g class="node obj"><rect x="460" y="24" width="110" height="42" rx="6"></rect><text x="515" y="45">Imp</text></g></a>
+<a href="#sec-overview-data"><g class="node obj"><rect x="600" y="24" width="110" height="42" rx="6"></rect><text x="655" y="39">Data</text><text class="sub" x="655" y="56">observed</text></g></a>
+
+<!-- spine nodes -->
+<a href="#sec-overview-om"><g class="node obj"><rect x="315" y="126" width="120" height="44" rx="6"></rect><text x="375" y="148">OM</text></g></a>
+<a href="#sec-overview-hist"><g class="node fun"><rect x="315" y="202" width="120" height="42" rx="21"></rect><text x="375" y="223">Simulate()</text></g></a>
+<a href="#sec-overview-hist"><g class="node obj"><rect x="315" y="278" width="120" height="42" rx="6"></rect><text x="375" y="299">Hist</text></g></a>
+<a href="#sec-overview-mse"><g class="node fun"><rect x="315" y="354" width="120" height="42" rx="21"></rect><text x="375" y="375">Project()</text></g></a>
+<a href="#sec-overview-mse"><g class="node obj"><rect x="315" y="430" width="120" height="44" rx="6"></rect><text x="375" y="452">MSE</text></g></a>
+
+<!-- closed loop nodes -->
+<a href="#sec-overview-data"><g class="node obj"><rect x="510" y="276" width="110" height="44" rx="6"></rect><text x="565" y="291">Data</text><text class="sub" x="565" y="309">simulated</text></g></a>
+<a href="#sec-overview-mp"><g class="node fun"><rect x="640" y="277" width="105" height="42" rx="21"></rect><text x="692" y="298">MP</text></g></a>
+<a href="#sec-overview-mp"><g class="node obj"><rect x="565" y="358" width="110" height="44" rx="6"></rect><text x="620" y="380">Advice</text></g></a>
+
+<!-- legend -->
+<rect x="30" y="456" width="22" height="16" rx="3" fill="#04608F"></rect><text x="60" y="469" font-size="13" fill="#1b3a4b">Object</text><rect x="120" y="456" width="22" height="16" rx="8" fill="#ffffff" stroke="#EC8E26" stroke-width="2.5"></rect><text x="150" y="469" font-size="13" fill="#1b3a4b">Function</text><line x1="30" y1="494" x2="52" y2="494" class="edge"></line><text x="60" y="498" font-size="13" fill="#1b3a4b">Main workflow</text><line x1="160" y1="494" x2="182" y2="494" class="edge dash"></line><text x="190" y="498" font-size="13" fill="#1b3a4b">Optional input</text></svg>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-flowchart-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.1: An overview of the primary objects and functions used in the MSE process. Solid arrows show the main workflow, and dashed arrows show optional inputs. <code>Data</code> appears twice: as an optional input to the <code>OM</code>, containing observed historical data, and within the closed loop, containing the data generated by the <code>Obs</code> model for the <code>MP</code> functions. Select a box to go to its description.
+</figcaption></figure>
+</div>
+<section id="historical-and-projection-periods" class="level3" data-number="2.1.1"><h3 data-number="2.1.1" class="anchored" data-anchor-id="historical-and-projection-periods">
+<span class="header-section-number">2.1.1</span> Historical and Projection Periods</h3>
+<p>The MSE process is divided into two periods:</p>
+<ol type="1">
+<li><p>The <strong>Historical</strong> period spans from the start of the modelling period (often the beginning of the fishing activity) to the present day (or the most recent year of available data). <a href="https://msetool.openmse.com/reference/Simulate.html" target="_blank" rel="noopener"><code>Simulate()</code></a> reconstructs the population and fishery dynamics over this period, conditioning the model on any observed data, and produces the <code>Hist</code> object that serves as the starting point for forward projections.</p></li>
+<li><p>The <strong>Projection</strong> period begins from the terminal historical year and extends forward over the number of projection years set in the operating model (<code>pYear(OM)</code>). <a href="https://msetool.openmse.com/reference/Project.html" target="_blank" rel="noopener"><code>Project()</code></a> runs the closed loop simulation over this period, applying each MP in turn and recording the resulting population and fishery dynamics in the <code>MSE</code> object.</p></li>
+</ol></section><section id="sec-overview-om" class="level3" data-number="2.1.2"><h3 data-number="2.1.2" class="anchored" data-anchor-id="sec-overview-om">
+<span class="header-section-number">2.1.2</span> The <code>OM</code> Object</h3>
+<p>An Operating Model (<code>OM</code>) represents one hypothesis of the stock and fishery system. It is the central object in <code>openMSE</code> and is constructed from two required subcomponents and three optional ones:</p>
+<ol type="1">
+<li>
+<code>Stock</code>: biological and demographic characteristics of the stock(s).</li>
+<li>
+<code>Fleet</code>: exploitation characteristics of the fishing fleet(s).</li>
+<li>
+<code>Obs</code> <em>(optional; see note below)</em>: the observation error model, describing how fishery data are collected and how much error and bias they contain.</li>
+<li>
+<code>Imp</code> <em>(optional)</em>: the implementation error model, describing how management advice is imperfectly applied. When omitted, 100% compliance is assumed.</li>
+<li>
+<code>Data</code> <em>(optional)</em>: real observed historical data from the fishery. When provided, it is used as the historical fishery data and to condition the <code>Obs</code> model so that simulated observations in the projection period match the statistical properties of the historical data.</li>
+</ol>
+<p>Each subcomponent is created with a constructor function of the same name (<a href="https://msetool.openmse.com/reference/Stock.html" target="_blank" rel="noopener"><code>Stock()</code></a>, <a href="https://msetool.openmse.com/reference/Fleet.html" target="_blank" rel="noopener"><code>Fleet()</code></a>, <a href="https://msetool.openmse.com/reference/Obs.html" target="_blank" rel="noopener"><code>Obs()</code></a>, <a href="https://msetool.openmse.com/reference/Imp.html" target="_blank" rel="noopener"><code>Imp()</code></a>, and <a href="https://msetool.openmse.com/reference/Data.html" target="_blank" rel="noopener"><code>Data()</code></a>) and stored in a slot of the <code>OM</code> object. See <a href="https://msetool.openmse.com/reference/OM.html" target="_blank" rel="noopener"><code>OM()</code></a> for the help documentation. In the text of this manual, <code>OM@Data</code> refers to the <code>Data</code> slot of an <code>OM</code> object. In code, the slot is read with <code>Data(OM)</code> and changed with <code>Data(OM) &lt;- ...</code> (<a href="#sec-assignmentfunctions" class="quarto-xref"><span>Section 2.2</span></a>).</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>Obs</code> is technically optional, but some source of observation error is needed to generate the data that MPs rely on. Either:</p>
+<ul>
+<li>condition <code>Obs</code> from <code>OM@Data</code>: in which case only the slots present in <code>Data</code> are conditioned, and data are simulated for the projection period accordingly; or</li>
+<li>specify <code>Obs</code> directly: any slots specified here that are <em>not</em> present in <code>OM@Data</code> will have data simulated for both the historical and projection periods.</li>
+</ul>
+<p>If both <code>OM@Data</code> and <code>Obs</code> are empty, the model will still run, but no data will be available to MPs.</p>
+</div>
+</div>
+<p>See <a href="start-objects.html" class="quarto-xref"><span>Chapter 3</span></a> for full details on the <code>OM</code> object and its subcomponents.</p>
+</section><section id="sec-overview-hist" class="level3" data-number="2.1.3"><h3 data-number="2.1.3" class="anchored" data-anchor-id="sec-overview-hist">
+<span class="header-section-number">2.1.3</span> <code>Simulate()</code> and the <code>Hist</code> Object</h3>
+<p><code>Simulate()</code> takes an <code>OM</code> object, runs the historical fishery simulation, and returns a <code>Hist</code> object. Beyond simulating population and fleet dynamics, <code>Simulate()</code> also:</p>
+<ul>
+<li>calculates unfished and MSY biological reference points;</li>
+<li>optimises catchability (or initial depletion) to match depletion levels specified in the <code>OM</code> (if applicable);</li>
+<li>conditions the <code>Obs</code> model on any historical <code>Data</code> provided in the <code>OM</code>, estimating observation error variance and bias from the residuals between simulated and observed data;</li>
+<li>generates simulated fishery data for the historical period using the (conditioned) <code>Obs</code> model.</li>
+</ul>
+<p>The resulting <code>Hist</code> object contains the complete historical simulation output, including population dynamics, fishery dynamics, reference points, and the historical <code>Data</code> object ready to be passed to MP functions. See <a href="https://msetool.openmse.com/reference/Simulate.html" target="_blank" rel="noopener"><code>Simulate()</code></a> and <a href="https://msetool.openmse.com/reference/hist-class.html" target="_blank" rel="noopener"><code>hist-class</code></a> for the help documentation, and <a href="concept-simulate-project.html" class="quarto-xref"><span>Chapter 20</span></a> for a description of the historical simulation.</p>
+</section><section id="sec-overview-data" class="level3" data-number="2.1.4"><h3 data-number="2.1.4" class="anchored" data-anchor-id="sec-overview-data">
+<span class="header-section-number">2.1.4</span> The <code>Data</code> Object</h3>
+<p><code>Data</code> objects serve two distinct roles in <code>openMSE</code>:</p>
+<ol type="1">
+<li><p><strong>An input to the <code>OM</code></strong>: one or more optional <code>Data</code> objects containing real observed historical data can be attached to the <code>OM</code>. This data is used directly as the historical fishery data and to condition the observation model (see above).</p></li>
+<li><p><strong>The primary input to MP functions</strong>: during the projection period, a <code>Data</code> object is updated at each management interval with the latest simulated observations generated by the <code>OM</code> and the <code>Obs</code> model. This is the object that MP functions receive and use to generate advice. It contains both the historical observations (either real or simulated) and the observations generated by the model over the projection period to date.</p></li>
+</ol>
+<p>See <a href="https://msetool.openmse.com/reference/Data.html" target="_blank" rel="noopener"><code>Data()</code></a> and <a href="https://msetool.openmse.com/reference/data-class.html" target="_blank" rel="noopener"><code>data-class</code></a> for the help documentation, and <a href="mp-data-object.html" class="quarto-xref"><span>Chapter 6</span></a> for a full description of the <code>Data</code> object.</p>
+</section><section id="sec-overview-mp" class="level3" data-number="2.1.5"><h3 data-number="2.1.5" class="anchored" data-anchor-id="sec-overview-mp">
+<span class="header-section-number">2.1.5</span> Management Procedures and the <code>Advice</code> Object</h3>
+<p>A Management Procedure (MP) is a set of rules that takes fishery data as input and returns management advice.</p>
+<p>In <code>openMSE</code>, MPs are R functions of class <code>"mp"</code> that accept a <code>Data</code> object and return an <code>Advice</code> object. The <code>Advice</code> object can specify any combination of:</p>
+<ol type="1">
+<li>catch limits (TAC), expressed as total removals or landings only in either biomass or numbers;</li>
+<li>effort controls, as absolute or relative effort by fleet;</li>
+<li>changes to selectivity and retention, by age or size;</li>
+<li>discard mortality rates;</li>
+<li>spatial closures;</li>
+<li>bag limits.</li>
+</ol>
+<p>Regulations can be specified for a stock or a stock complex, and either applied uniformly across all fleets or set individually by fleet.</p>
+<p>At each management interval in the projection period, the <code>Data</code> object is updated with new simulated observations, passed to the MP function, and the returned <code>Advice</code> is applied to the population. This cycle (simulate observations, generate advice, implement regulations, advance the population and fishery dynamics) repeats at every management interval for every MP being evaluated.</p>
+<p>See <a href="https://msetool.openmse.com/reference/Advice.html" target="_blank" rel="noopener"><code>Advice()</code></a> for the help documentation. <a href="mp-management-procedures.html" class="quarto-xref"><span>Chapter 10</span></a> describes how to write an MP, and <a href="mp-advice-object.html" class="quarto-xref"><span>Chapter 9</span></a> describes the <code>Advice</code> object in full.</p>
+</section><section id="sec-overview-mse" class="level3" data-number="2.1.6"><h3 data-number="2.1.6" class="anchored" data-anchor-id="sec-overview-mse">
+<span class="header-section-number">2.1.6</span> <code>Project()</code> and the <code>MSE</code> Object</h3>
+<p><code>Project()</code> runs the closed loop simulation across the projection period for all specified MPs and returns an <code>MSE</code> object. It repeatedly generates simulated observations, applies each MP to those observations, implements the resulting advice in the operating model, and advances the population forward, for every management interval and every simulation replicate.</p>
+<p>The <code>MSE</code> object contains the full fishery dynamics from both the historical period (carried over from <code>Hist</code>) and the projection period, indexed by MP.</p>
+<p>Quantities extracted from the <code>MSE</code> object can be used to calculate performance metrics, and results can be compared across MPs, simulations, stocks, fleets, and time. See <a href="https://msetool.openmse.com/reference/Project.html" target="_blank" rel="noopener"><code>Project()</code></a> and <a href="https://msetool.openmse.com/reference/mse-class.html" target="_blank" rel="noopener"><code>mse-class</code></a> for the help documentation, <a href="start-example-mse.html" class="quarto-xref"><span>Chapter 5</span></a> for a complete example, and <a href="results-overview.html">Results and Performance</a> for plotting and evaluating the results.</p>
+</section></section><section id="sec-assignmentfunctions" class="level2 page-columns page-full" data-number="2.2"><h2 data-number="2.2" class="anchored" data-anchor-id="sec-assignmentfunctions">
+<span class="header-section-number">2.2</span> Constructors, Accessors, and Assignment Functions</h2>
+<p><code>openMSE</code> provides three families of functions for working with S4 objects.</p>
+<section id="constructors" class="level3 page-columns page-full" data-number="2.2.1"><h3 data-number="2.2.1" class="anchored" data-anchor-id="constructors">
+<span class="header-section-number">2.2.1</span> Constructors</h3>
+<p>Constructor functions create new objects of a given class. Each primary class has a matching constructor of the same name:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">myOM</span>    <span class="op">&lt;-</span> <span class="fu">OM</span><span class="op">(</span>Name <span class="op">=</span> <span class="st">'My Operating Model'</span><span class="op">)</span></span>
+<span><span class="va">myStock</span> <span class="op">&lt;-</span> <span class="fu">Stock</span><span class="op">(</span>Name <span class="op">=</span> <span class="st">'My Stock'</span><span class="op">)</span></span>
+<span><span class="va">myFleet</span> <span class="op">&lt;-</span> <span class="fu">Fleet</span><span class="op">(</span>Name <span class="op">=</span> <span class="st">'My Fleet'</span><span class="op">)</span></span>
+<span><span class="va">myObs</span>   <span class="op">&lt;-</span> <span class="fu">Obs</span><span class="op">(</span>Name <span class="op">=</span> <span class="st">'My Observation Model'</span><span class="op">)</span></span>
+<span><span class="va">myImp</span>   <span class="op">&lt;-</span> <span class="fu">Imp</span><span class="op">(</span>Name <span class="op">=</span> <span class="st">'My Implementation Model'</span><span class="op">)</span></span>
+<span><span class="va">myData</span>  <span class="op">&lt;-</span> <span class="fu">Data</span><span class="op">(</span>Name <span class="op">=</span> <span class="st">'My Data'</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>The <code>openMSE</code> S4 class names are lowercase (<code>om</code>, <code>stock</code>, <code>fleet</code>, etc.), while the constructor functions that create them are uppercase (<a href="https://msetool.openmse.com/reference/OM.html" target="_blank" rel="noopener"><code>OM()</code></a>, <a href="https://msetool.openmse.com/reference/Stock.html" target="_blank" rel="noopener"><code>Stock()</code></a>, <a href="https://msetool.openmse.com/reference/Fleet.html" target="_blank" rel="noopener"><code>Fleet()</code></a>, etc.). The legacy uppercase classes (<code>OM</code>, <code>Hist</code>, <code>MSE</code>) still exist for backwards compatibility but are not covered in this manual. See <a href="app-changes.html" class="quarto-xref"><span>Appendix B</span></a> for details.</p>
+</div></div></section><section id="accessors" class="level3" data-number="2.2.2"><h3 data-number="2.2.2" class="anchored" data-anchor-id="accessors">
+<span class="header-section-number">2.2.2</span> Accessors</h3>
+<p>Accessor functions retrieve a slot from an object and share their name with that slot:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">Name</span><span class="op">(</span><span class="va">myOM</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "My Operating Model"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">nSim</span><span class="op">(</span><span class="va">myOM</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 48</code></pre>
+</div>
+</div>
+<p>Accessors also work on nested objects. For example, <a href="https://msetool.openmse.com/reference/SRR.html" target="_blank" rel="noopener"><code>SRR()</code></a> retrieves the stock-recruitment relationship from a <code>Stock</code> object, but it also accepts an <code>OM</code> object directly, automatically extracting the <code>Stock</code> first:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># SRR object for `Example Albacore Stock`</span></span>
+<span><span class="va">stocks</span> <span class="op">&lt;-</span> <span class="fu">Stock</span><span class="op">(</span><span class="va">SingleStockOM</span><span class="op">)</span>     </span>
+<span><span class="fu">SRR</span><span class="op">(</span><span class="va">stocks</span><span class="op">$</span><span class="va">`Example Albacore Stock`</span><span class="op">)</span> </span>
+<span></span>
+<span><span class="co"># list of SRR objects by stock (only one in this case)</span></span>
+<span><span class="fu">SRR</span><span class="op">(</span><span class="fu">Stock</span><span class="op">(</span><span class="va">SingleStockOM</span><span class="op">)</span><span class="op">)</span>         </span>
+<span><span class="va">SingleStockOM</span> <span class="op">|&gt;</span> <span class="fu">Stock</span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">SRR</span><span class="op">(</span><span class="op">)</span> </span>
+<span></span>
+<span><span class="co"># shorthand approach</span></span>
+<span><span class="fu">SRR</span><span class="op">(</span><span class="va">SingleStockOM</span><span class="op">)</span>               </span>
+<span><span class="va">SingleStockOM</span> <span class="op">|&gt;</span> <span class="fu">SRR</span><span class="op">(</span><span class="op">)</span>            </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section><section id="assignment-functions" class="level3" data-number="2.2.3"><h3 data-number="2.2.3" class="anchored" data-anchor-id="assignment-functions">
+<span class="header-section-number">2.2.3</span> Assignment Functions</h3>
+<p>Assignment functions update a slot using R’s standard replacement function syntax:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">Name</span><span class="op">(</span><span class="va">myOM</span><span class="op">)</span>  <span class="op">&lt;-</span> <span class="st">'Updated Operating Model'</span></span>
+<span><span class="fu">nSim</span><span class="op">(</span><span class="va">myOM</span><span class="op">)</span>  <span class="op">&lt;-</span> <span class="fl">100</span></span>
+<span><span class="fu">Stock</span><span class="op">(</span><span class="va">myOM</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">myStock</span></span>
+<span><span class="fu">Fleet</span><span class="op">(</span><span class="va">myOM</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">myFleet</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Always use assignment functions rather than writing directly to slots with <code>@</code>. Many slots in <code>openMSE</code> objects depend on or are derived from other slots, and assignment functions trigger the necessary validation and recalculation to keep the object internally consistent. Direct <code>@</code> assignment updates only the targeted slot and can leave the object in an incomplete or inconsistent state.</p>
+</div>
+</div>
+
+
+</section></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/docs\.openMSE\.com\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><nav class="page-navigation"><div class="nav-page nav-page-previous">
+      <a href="./start-overview.html" class="pagination-link" aria-label="Getting Started">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Getting Started</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./start-objects.html" class="pagination-link" aria-label="The Operating Model: Classes and Components">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The Operating Model: Classes and Components</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/blue-matter/openMSETechGuide/edit/master/start-openmse.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></div></div></footer></body></html>
