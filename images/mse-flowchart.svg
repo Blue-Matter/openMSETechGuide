@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 520" role="img" aria-label="Flowchart of the primary openMSE objects and functions" style="max-width:780px;width:100%;height:auto;font-family:'Source Sans Pro','Segoe UI',Helvetica,Arial,sans-serif">
+<style>
+.obj rect { fill: #04608F; }
+.obj text { fill: #ffffff; }
+.fun rect { fill: #ffffff; stroke: #EC8E26; stroke-width: 2.5; }
+.fun text { fill: #1b3a4b; }
+.node text { font-size: 15px; font-weight: 600; text-anchor: middle; dominant-baseline: middle; }
+.node .sub { font-size: 11px; font-weight: 400; }
+a .node rect { transition: opacity 0.15s; }
+a:hover .node rect { opacity: 0.75; }
+a { cursor: pointer; text-decoration: none !important; }
+a text { text-decoration: none !important; }
+.edge { stroke: #04608F; stroke-width: 1.8; fill: none; }
+.dash { stroke-dasharray: 6,4; }
+.lab { font-size: 12px; font-style: italic; fill: #04608F; }
+.clab { font-size: 12px; fill: #04608F; }
+</style>
+<defs>
+<marker id="fc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#04608F"/></marker>
+</defs>
+
+<!-- clusters -->
+<rect x="20" y="14" width="740" height="62" rx="10" fill="#DFEAF4"/>
+<text x="30" y="96" class="clab">OM components</text>
+<rect x="495" y="262" width="265" height="160" rx="10" fill="#DFEAF4"/>
+<text x="750" y="440" class="clab" text-anchor="end">Closed loop, each management interval</text>
+
+<!-- edges: components to OM -->
+<line class="edge" x1="95" y1="66" x2="330" y2="128" marker-end="url(#fc-arrow)"/>
+<line class="edge" x1="235" y1="66" x2="350" y2="126" marker-end="url(#fc-arrow)"/>
+<line class="edge" x1="375" y1="66" x2="375" y2="124" marker-end="url(#fc-arrow)"/>
+<line class="edge dash" x1="515" y1="66" x2="400" y2="126" marker-end="url(#fc-arrow)"/>
+<line class="edge dash" x1="655" y1="66" x2="420" y2="128" marker-end="url(#fc-arrow)"/>
+
+<!-- main spine -->
+<line class="edge" x1="375" y1="170" x2="375" y2="200" marker-end="url(#fc-arrow)"/>
+<line class="edge" x1="375" y1="244" x2="375" y2="276" marker-end="url(#fc-arrow)"/>
+<line class="edge" x1="375" y1="320" x2="375" y2="352" marker-end="url(#fc-arrow)"/>
+<line class="edge" x1="375" y1="396" x2="375" y2="428" marker-end="url(#fc-arrow)"/>
+
+<!-- closed loop -->
+<line class="edge" x1="435" y1="364" x2="508" y2="314" marker-end="url(#fc-arrow)"/>
+<line class="edge" x1="620" y1="298" x2="638" y2="298" marker-end="url(#fc-arrow)"/>
+<line class="edge" x1="690" y1="320" x2="660" y2="356" marker-end="url(#fc-arrow)"/>
+<line class="edge" x1="565" y1="380" x2="437" y2="380" marker-end="url(#fc-arrow)"/>
+<!-- observed data to MP -->
+<path class="edge dash" d="M 700 66 C 740 150, 740 220, 705 274" marker-end="url(#fc-arrow)"/>
+
+<!-- OM components -->
+<a href="#sec-overview-om"><g class="node obj"><rect x="40" y="24" width="110" height="42" rx="6"/><text x="95" y="45">Stock</text></g></a>
+<a href="#sec-overview-om"><g class="node obj"><rect x="180" y="24" width="110" height="42" rx="6"/><text x="235" y="45">Fleet</text></g></a>
+<a href="#sec-overview-om"><g class="node obj"><rect x="320" y="24" width="110" height="42" rx="6"/><text x="375" y="45">Obs</text></g></a>
+<a href="#sec-overview-om"><g class="node obj"><rect x="460" y="24" width="110" height="42" rx="6"/><text x="515" y="45">Imp</text></g></a>
+<a href="#sec-overview-data"><g class="node obj"><rect x="600" y="24" width="110" height="42" rx="6"/><text x="655" y="39">Data</text><text class="sub" x="655" y="56">observed</text></g></a>
+
+<!-- spine nodes -->
+<a href="#sec-overview-om"><g class="node obj"><rect x="315" y="126" width="120" height="44" rx="6"/><text x="375" y="148">OM</text></g></a>
+<a href="#sec-overview-hist"><g class="node fun"><rect x="315" y="202" width="120" height="42" rx="21"/><text x="375" y="223">Simulate()</text></g></a>
+<a href="#sec-overview-hist"><g class="node obj"><rect x="315" y="278" width="120" height="42" rx="6"/><text x="375" y="299">Hist</text></g></a>
+<a href="#sec-overview-mse"><g class="node fun"><rect x="315" y="354" width="120" height="42" rx="21"/><text x="375" y="375">Project()</text></g></a>
+<a href="#sec-overview-mse"><g class="node obj"><rect x="315" y="430" width="120" height="44" rx="6"/><text x="375" y="452">MSE</text></g></a>
+
+<!-- closed loop nodes -->
+<a href="#sec-overview-data"><g class="node obj"><rect x="510" y="276" width="110" height="44" rx="6"/><text x="565" y="291">Data</text><text class="sub" x="565" y="309">simulated</text></g></a>
+<a href="#sec-overview-mp"><g class="node fun"><rect x="640" y="277" width="105" height="42" rx="21"/><text x="692" y="298">MP</text></g></a>
+<a href="#sec-overview-mp"><g class="node obj"><rect x="565" y="358" width="110" height="44" rx="6"/><text x="620" y="380">Advice</text></g></a>
+
+<!-- legend -->
+<rect x="30" y="456" width="22" height="16" rx="3" fill="#04608F"/>
+<text x="60" y="469" font-size="13" fill="#1b3a4b">Object</text>
+<rect x="120" y="456" width="22" height="16" rx="8" fill="#ffffff" stroke="#EC8E26" stroke-width="2.5"/>
+<text x="150" y="469" font-size="13" fill="#1b3a4b">Function</text>
+<line x1="30" y1="494" x2="52" y2="494" class="edge"/>
+<text x="60" y="498" font-size="13" fill="#1b3a4b">Main workflow</text>
+<line x1="160" y1="494" x2="182" y2="494" class="edge dash"/>
+<text x="190" y="498" font-size="13" fill="#1b3a4b">Optional input</text>
+</svg>

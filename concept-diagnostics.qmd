@@ -1,0 +1,81 @@
+# Checking Simulations and MSE Results {#sec-diagnostics}
+
+```{r}
+#| warning: false
+#| message: false
+#| echo: false
+#| include: false
+library(openMSE)
+```
+
+An MSE combines an operating model, one or more management procedures, and the rules that turn each procedure's advice into fishing. A projection can produce results that look reasonable while an MP did not do what was intended: for example, a TAC that was never caught because the stock could not support it. `openMSE` checks its inputs before any calculation starts, and records anything unusual that happens while the model runs so it can be reviewed afterwards.
+
+## Input Checks
+
+Every input is checked before [`Simulate()`](https://msetool.openmse.com/reference/Simulate.html) or [`Project()`](https://msetool.openmse.com/reference/Project.html) calculate anything. An invalid or inconsistent input stops the run with a message that names the object, the slot, and the problem:
+
+- [`CheckOM()`](https://msetool.openmse.com/reference/CheckOM.html) reports any `Stock` or `Fleet` component that is missing and has no default.
+- Every object is checked against its class definition when it is created or modified, and the operating model is checked again as it is populated (@sec-populate): dimensions, value ranges, and the relationships between objects.
+- In the projection, the `Advice` object returned by each MP is checked against the structure of the operating model: the dimensions of the TAC and effort, and that closures and gear regulations match its fleets and areas.
+
+If an MP raises an error or returns an invalid `Advice` object in a simulation, the failure is recorded and the results for that simulation and MP are set to `NA`. The other simulations and MPs are not affected.
+
+## The Log
+
+Events that do not stop the run are written to the `Log` slot of the `Hist` or `MSE` object, and a one-line summary of the number of entries is printed at the end of [`Simulate()`](https://msetool.openmse.com/reference/Simulate.html) and [`Project()`](https://msetool.openmse.com/reference/Project.html). [`Log()`](https://msetool.openmse.com/reference/Log.html) prints the entries, grouped into three types:
+
+- **Assumptions**: something was inferred or set to a default, such as a selectivity schedule rescaled to a maximum of 1. No action is needed, but the assumption should be what was intended.
+- **Warnings**: something is likely wrong with the inputs or the results and should be checked.
+- **Errors**: something is wrong enough that results built from it should not be used, such as an MP that failed in a simulation.
+
+```r
+Log(Hist)
+Log(MSE, type = 'warning')
+```
+
+## Checking the Historical Simulation
+
+Before projecting, check that the historical simulation reproduces what was intended:
+
+- **Depletion**: where `Depletion@Final` is specified, the log reports simulations where the depletion at the end of the historical period is far from its target. `PlotDepletion(Hist)` shows the simulated depletion.
+- **$F_\text{MSY}$**: the log reports simulations where $F_\text{MSY}$ is at the upper bound of the search (`OM@maxF`), which means yield may still increase at higher fishing mortality.
+- **Imported models**: for an operating model imported from a stock assessment, [`CompareImport()`](https://msetool.openmse.com/reference/CompareImport.html) compares the historical dynamics with those of the assessment (@sec-om-import-compare).
+- **Observed data**: [`CheckCatch()`](https://msetool.openmse.com/reference/CheckCatch.html) checks that the catch data passed to the MPs are available and in consistent units.
+
+## Checking the Projection
+
+### Was the TAC Caught?
+
+A TAC is a catch target. Each fleet fishes until it has caught its share of the TAC, or until its effort reaches a ceiling: its maximum effort (`Effort@Maximum`) where one is set, the effort at which the fishing mortality cap (`OM@maxF`) is reached otherwise, and never more than any effort advice from the MP for that fleet (@sec-tech-advice-implementation).
+
+A TAC is therefore not caught when:
+
+- the fleet reached its effort ceiling, which is common where an MP advises a TAC larger than the stock can support;
+- the fishing mortality cap reduced the effort of all fleets in an area; or
+- in an operating model with several stock complexes, the fleet stopped because the TAC of another complex it catches was reached first (a choke; see @sec-tech-stock-targeting).
+
+[`TACAttainment()`](https://msetool.openmse.com/reference/TACAttainment.html) returns, for every simulation, time step, and fleet with a TAC, the advised TAC, the catch, and the reason the TAC was not caught. In seasonal operating models, each time step's TAC is that season's share of the annual TAC, and a share that is not caught in its season is not carried over to later seasons.
+
+### Was the Effort Advice Fished?
+
+Effort advice is fished in full unless the fleet's maximum effort, a bag limit, or the fishing mortality cap reduces it. [`EffortAttainment()`](https://msetool.openmse.com/reference/EffortAttainment.html) returns the advised and realised effort for every simulation, time step, and fleet whose effort was set by effort advice, and the limit that reduced it.
+
+### What Did the MP Advise?
+
+`Advice(MSE)` returns every regulation applied in every time step, for every MP, simulation, and fleet (@sec-objectadvice), and `TACs(MSE)` returns the TAC in effect in each year.
+
+## A Checklist After Each Projection
+
+```r
+MSE <- Project(Hist, MPs = MPs)
+
+Log(MSE)                     # warnings and errors, by MP
+Att <- TACAttainment(MSE)    # TACs not caught, and why
+Eff <- EffortAttainment(MSE) # effort advice not fished in full, and why
+```
+
+For each MP, check that:
+
+1. The MP did not fail in any simulation, or that the failures are understood.
+2. TACs that were not caught have a reason that is expected for the MP and operating model.
+3. Effort advice was fished in full, or was limited where intended.

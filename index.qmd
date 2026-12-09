@@ -1,14 +1,26 @@
 # Introduction {#sec-introduction}
 
-`openMSE` is a framework for building operating models, analyzing fishery data, and conducting Management Strategy Evaluation (MSE).
+`openMSE` is an open source R framework for building operating models, analysing fishery data, and conducting Management Strategy Evaluation (MSE).
 
-This manual is intended for fisheries scientists and analysts who wish to use `openMSE` for all stages of an MSE, including:
+::: callout-tip
+## General Information
+
+This manual is the technical guide to using `openMSE`. For general information about `openMSE`, visit [openMSE.com](https://openmse.com).
+:::
+
+MSE is a simulation approach for evaluating how well candidate management procedures are expected to meet a set of management objectives. A management procedure is a predefined rule that specifies how fishery data are used to generate management advice, such as a total allowable catch, an effort limit, or a size limit.
+
+Each candidate management procedure is tested in closed loop simulation. An operating model represents the fishery system, including the population dynamics of the stock and the dynamics of the fishing fleets. In each management cycle, the operating model generates fishery data with observation error, the management procedure uses those data to produce advice, and the advice is applied to the operating model with implementation error (@fig-mse-loop). The cycle is repeated over the projection period and across many stochastic simulations.
+
+![The closed loop simulation used to evaluate a management procedure. The loop is repeated each management cycle over the projection period, and performance metrics are calculated from the simulated fishery.](images/mse-loop.svg){#fig-mse-loop width="90%"}
+
+`openMSE` provides tools for each stage of this process. This manual is intended for fisheries scientists and analysts who wish to use `openMSE` for:
 
 - building and conditioning operating models;
 - simulating historical fishery dynamics;
 - developing and testing management procedures;
-- conducting closed-loop simulation testing;
-- summarizing and presenting results.
+- conducting closed loop simulation testing;
+- summarising and presenting results.
 
 ## About `openMSE`
 
@@ -20,9 +32,22 @@ This manual is intended for fisheries scientists and analysts who wish to use `o
 
 3. [SAMtool](https://SAMtool.openMSE.com): the Stock Assessment Methods toolkit. A library of model-based assessment methods and management procedures for data-intensive applications. Includes the Rapid Conditioning Model.
 
-Loading `openMSE` into an R session automatically loads all three packages. Each package has its own documentation page (linked above); this manual focuses on the overall framework.
+Loading `openMSE` into an R session automatically loads all three packages. Each package has its own documentation page (linked above). This manual focuses on the overall framework. Function and class names in this manual link to their respective help pages.
 
 `openMSE` was developed by Adrian Hordyk, Quang Huynh, and Tom Carruthers at [Blue Matter Science](https://www.bluematterscience.com/).
+
+## How This Manual Is Organised
+
+The manual is divided into six parts:
+
+- [Getting Started](#sec-gettingstarted): the main objects and functions, and a complete MSE using a built-in operating model. Start here if you are new to `openMSE`.
+- [Data and Management Procedures](#sec-mpsdataadvice): the `Data` and `Advice` objects, how fishery data are conditioned and simulated, and how to write management procedures.
+- [Developing Operating Models](#sec-developOMs): building an operating model from scratch or importing one from a stock assessment.
+- [Results and Performance](#sec-evaluating-performance): plotting operating models, simulated dynamics, and fishery data, calculating performance metrics, and exploring results with Slick.
+- [Conceptual Details](#sec-om-concepts): how the operating model works, described without equations.
+- [Technical Details](#sec-techdetails): the full mathematical specification of the operating model, the observation model, reference points, and the implementation of management advice.
+
+New users should work through Getting Started first, then follow the parts that match their application. 
 
 ## Prerequisites
 
@@ -40,7 +65,7 @@ Head to the [CRAN website](https://cran.r-project.org/) to download the latest v
 You can check your version of R by typing `version` into the R console.
 
 ### Installing RStudio  
-[RStudio](https://www.rstudio.com/products/RStudio/) is a freely available integrated development environment (IDE) for R.  It is not essential that you use RStudio, but it can make things a lot easier, especially if you are new to R. 
+[RStudio](https://posit.co/download/rstudio-desktop/) is a freely available integrated development environment (IDE) for R.  It is not essential that you use RStudio, but it can make things a lot easier, especially if you are new to R. 
 
 We assume throughout the `openMSE` documentation that you are using RStudio.  
 
@@ -73,19 +98,6 @@ Then load `openMSE` into your R session:
 #| eval: false
 library(openMSE)
 ```
-
-::: callout-important
-## Development Version
-
-`MSEtool v4.0` has not yet been released on CRAN and must be installed from GitHub:
-
-```{r}
-#| eval: false
-pak::pkg_install("blue-matter/MSEtool")
-```
-
-All code in this manual works with this development version. The existing CRAN versions of `openMSE`, `DLMtool`, and `SAMtool` are compatible. This note will be removed once `MSEtool v4.0` is released on CRAN.
-:::
 
 ## About Version 2.0
 

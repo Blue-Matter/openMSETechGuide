@@ -8,22 +8,23 @@ rnorm(5)
 ```
 
 This chapter describes the built-in example objects included with `openMSE` and walks through how each is constructed.
- 
-The objects are built manually here, with the parameters are specified directly by the user. This is the most transparent approach and the easiest way to understand the structure of each object and its subcomponents.
 
-However, this is not the only way to construct operating models. `openMSE` also supports importing parameter estimates directly from stock assessment output (e.g., Stock Synthesis), as well as conditioning an operating model on observed fishery data such as catch histories and abundance indices. These alternative approaches are covered in other chapters in this section.
+The objects are built manually here, with the parameters specified directly by the user. This is the most transparent approach and the easiest way to understand the structure of each object and its subcomponents.
+
+`openMSE` also supports importing parameter estimates directly from stock assessment output (e.g., Stock Synthesis), as well as conditioning an operating model on observed fishery data such as catch histories and abundance indices. These approaches are more likely to be used in practice and are covered in the other chapters in this part.
 
 ## Example `Stock` Objects {#sec-examplestocks}
 
 A `Stock` object defines the biological and demographic characteristics of a fish population in the operating model. It is composed of a set of subcomponent objects including age structure, length, weight, natural mortality, and maturity schedules, the stock-recruitment relationship, and spatial dynamics.
 
-See `?Stock` for full documentation of the `Stock` object and its subcomponents.
+See [`?Stock`](https://msetool.openmse.com/reference/Stock.html) for full documentation of the `Stock` object and its subcomponents.
 
-Three example `Stock` objects are provided, representing species with contrasting life histories and model configurations:
+Five example `Stock` objects are provided, representing species with contrasting life histories and model configurations:
 
 - **`AlbacoreExStock`**: a relatively long-lived, slow-growing large pelagic species;
 - **`ButterfishExStock`**: a short-lived, fast-growing forage species;
-- **`SeasonalSpatialExStock`**: a short-lived reef fish with monthly time steps, seasonal recruitment, and age-based movement across three areas.
+- **`SeasonalSpatialExStock`**: a short-lived reef fish with monthly time steps, seasonal recruitment, and age-based movement across three areas;
+- **`GrouperFemaleExStock`** and **`GrouperMaleExStock`**: the female and male phases of a long-lived protogynous (female-to-male) hermaphroditic grouper, designed to be used together in `HermOM` (@sec-exampleOM).
 
 ### `AlbacoreExStock`  
 
@@ -34,7 +35,7 @@ knitr::read_chunk("../MSEtool/data-raw/ex-stock-albacore.R")
 
 `AlbacoreExStock` represents an Albacore tuna (*Thunnus alalunga*) stock, a relatively long-lived, slow-growing large pelagic species with low natural mortality, moderate steepness, and relatively low recruitment variability.
 
-#### Initialize the Stock
+#### Initialise the Stock
 
 The `Stock` object is created with a `Name`, which serves as a unique identifier, along with the optional `CommonName` and `Species` metadata fields for display and documentation purposes. The object acts as a container for the biological and demographic subcomponents assigned in the steps that follow.
 
@@ -45,9 +46,9 @@ The `Stock` object is created with a `Name`, which serves as a unique identifier
 
 The age structure of the stock is defined by setting the maximum age (assumed to be a plus-group by default).
 
-The `Ages` function is used to initialize an `ages-class` object and assign it to the `AlbacoreExStock` stock object created in the previous step.
+The `Ages` function is used to initialise an [`ages-class`](https://msetool.openmse.com/reference/ages-class.html) object and assign it to the `AlbacoreExStock` stock object created in the previous step.
 
-See `?Ages` for more information on the `Ages` object.
+See [`?Ages`](https://msetool.openmse.com/reference/Ages.html) for more information on the `Ages` object.
 
 ```{r albacore-create-ages}
 ```
@@ -58,11 +59,11 @@ Growth for this stock follows a von Bertalanffy model, with `Linf`, `K`, and `t0
 
 The `CVatAge` parameter captures individual variation in length at age around the mean growth trajectory.
 
-As with `Ages` above, the `Length` function is used to create the `length-class` object and assign it to the `AlbacoreExStock` stock object.
+As with `Ages` above, the `Length` function is used to create the [`length-class`](https://msetool.openmse.com/reference/length-class.html) object and assign it to the `AlbacoreExStock` stock object.
 
 The remaining subcomponents follow the same pattern: each is constructed using its corresponding constructor function and assigned to the `Stock` object via the matching slot-assignment operator (see @sec-assignmentfunctions).
 
-See `?Length` for more information on the `Length` object and `?LengthModels` for other length-at-age models included in `openMSE`.
+See [`?Length`](https://msetool.openmse.com/reference/Length.html) for more information on the `Length` object and [`?LengthModels`](https://msetool.openmse.com/reference/Length-at-Age-Models.html) for other length-at-age models included in `openMSE`.
 
 ```{r albacore-create-length}
 ```
@@ -73,7 +74,7 @@ An allometric length-weight relationship $W = \alpha L^\beta$ is used to convert
 
 In this example the parameters are specified as fixed point values rather than ranges.
 
-See `?Weight` for more details on the `Weight` object.
+See [`?Weight`](https://msetool.openmse.com/reference/Weight.html) for more details on the `Weight` object.
 
 ```{r albacore-create-weight}
 ```
@@ -84,33 +85,33 @@ Natural mortality $M$ is specified as a uniform prior range, reflecting uncertai
 
 In this example, $M$ is assumed age-invariant and constant across time.
 
-See `?NaturalMortality` and `?NaturalMortalityModels` for more details on the `NaturalMortality` object and supported models.
+See [`?NaturalMortality`](https://msetool.openmse.com/reference/NaturalMortality.html) and [`?NaturalMortalityModels`](https://msetool.openmse.com/reference/NaturalMortality-Models.html) for more details on the `NaturalMortality` object and supported models.
 
 ```{r albacore-create-natural-mortality}
 ```
 
 #### Maturity
 
-The maturity ogive is described by a logistic function parameterized by $L_{50}$ (length at 50% maturity) and $L_{50\_95}$ (the length increment from 50% to 95% maturity), each specified as ranges of a uniform distribution.
+The maturity ogive is described by a logistic function parameterised by $L_{50}$ (length at 50% maturity) and $L_{50\_95}$ (the length increment from 50% to 95% maturity), each specified as ranges of a uniform distribution.
 
 Spawning biomass is calculated by multiplying the maturity- and weight-at-age schedules. By default, spawning production is assumed proportional to spawning biomass.
 
 Users can optionally specify a `Fecundity` object that defines egg production at age explicitly; in this case, spawning production is calculated directly from the `Fecundity` schedule, and the `Maturity` object is used only to identify mature fish rather than to scale reproductive output.
 
-See `?Maturity`, `?MaturityModels`, and `?Fecundity` for full documentation.
+See [`?Maturity`](https://msetool.openmse.com/reference/Maturity.html), [`?MaturityModels`](https://msetool.openmse.com/reference/Maturity-Models.html), and [`?Fecundity`](https://msetool.openmse.com/reference/Fecundity.html) for full documentation.
 
 ```{r albacore-create-maturity}
 ```
 
 #### Stock-Recruitment Relationship
 
-A Beverton-Holt stock-recruitment relationship is used for this stock. It is parameterized by steepness $h$, which defines the fraction of unfished recruitment produced at 20% of unfished spawning biomass.
+A Beverton-Holt stock-recruitment relationship is used for this stock. It is parameterised by steepness $h$, which defines the fraction of unfished recruitment produced at 20% of unfished spawning biomass.
 
 `R0` sets the unfished equilibrium recruitment in numbers, establishing the scaling of the population. Process error in recruitment is modelled as log-normal deviations with standard deviation `SD` and first-order autocorrelation `AC`.
 
 In this example, all parameters except `R0` are defined as the bounds of a uniform distribution.
 
-See `?SRR` and `?SRRModels` for more details on the `SRR` object and supported models.
+See [`?SRR`](https://msetool.openmse.com/reference/SRR.html) and [`?SRRModels`](https://msetool.openmse.com/reference/SRRModels.html) for more details on the `SRR` object and supported models.
 
 ```{r albacore-create-srr}
 ```
@@ -121,7 +122,7 @@ The `Albacore` stock is distributed across two areas in this example.
 
 `UnfishedDist` sets the lower and upper bounds of a uniform distribution for the equilibrium proportion of unfished biomass in Area 1; `ProbStaying` is the annual probability that an individual remains in Area 1; and `RelativeSize` is the relative habitat size of Area 1. The complement of each quantity applies to Area 2.
 
-The `Spatial` subcomponent is optional. If omitted, the model assumes a single well-mixed area. When spatial structure is included, all stocks within an operating model must share the same spatial configuration (i.e., the same number of areas). `openMSE` supports an unlimited number of areas and additional features such as age-based movement rates. See `?Spatial` for full documentation.
+The `Spatial` subcomponent is optional. If omitted, the model assumes a single well-mixed area. When spatial structure is included, all stocks within an operating model must share the same spatial configuration (i.e., the same number of areas). `openMSE` supports an unlimited number of areas and additional features such as age-based movement rates. See [`?Spatial`](https://msetool.openmse.com/reference/Spatial.html) for full documentation.
 
 ```{r albacore-create-spatial}
 ```
@@ -132,15 +133,15 @@ The `Depletion` subcomponent is optional.
 
 When specified, it defines the stock's depletion level at the beginning and/or end of the historical period, expressed as a fraction of unfished biomass $\frac{B}{B_0}$ (other definitions of depletion can be specified using the `Reference` argument).
 
-In this example, terminal depletion is given a wide range of 5–60% of $B_0$, reflecting broad uncertainty in current stock status.
+In this example, terminal depletion ranges from 5 to 60% of $B_0$, reflecting broad uncertainty in current stock status.
 
 When `Final` is specified, the operating model adjusts each fleet's catchability so that the simulated terminal depletion matches the specified distribution (see @sec-examplefleets). This ensures that each `Stock` object remains compatible with any `Fleet` object, regardless of the effort history or catchability values the fleet specifies.
 
-In practice, users will typically parameterize fleets with an explicit effort time series and catchability values that reflect the history of the fishery as estimated by a stock assessment or conditioning model. In these cases, `Final` should be left unspecified and terminal depletion will be determined by the interaction between effort, catchability, and the population dynamics.
+In practice, users will typically parameterise fleets with an explicit effort time series and catchability values that reflect the history of the fishery as estimated by a stock assessment or conditioning model. In these cases, `Final` should be left unspecified and terminal depletion will be determined by the interaction between effort, catchability, and the population dynamics.
 
-Specifying `Final` alongside explicit catchability values is not recommended, as the optimization will override the user-specified catchability and may produce unexpected results.
+Specifying `Final` alongside explicit catchability values is not recommended, as the optimisation will override the user-specified catchability and may produce unexpected results.
 
-See `?Depletion` for full documentation.
+See [`?Depletion`](https://msetool.openmse.com/reference/Depletion.html) for full documentation.
 
 ```{r albacore-create-depletion}
 ```
@@ -154,7 +155,7 @@ knitr::read_chunk("../MSEtool/data-raw/ex-stock-butterfish.R")
 
 `ButterfishExStock` represents a Butterfish (*Peprilus triacanthus*) stock, a short-lived, fast-growing forage species with high natural mortality and wide uncertainty on recruitment and maturity.
 
-#### Initialize the Stock
+#### Initialise the Stock
 
 ```{r butterfish-create-stock}
 ```
@@ -168,7 +169,7 @@ A maximum age of 8 years is assumed for this stock. As with the Albacore example
 
 #### Length-at-Age
 
-Length-at-age is again modeled wit the `vonBert` model.
+Length-at-age is again modelled wit the `vonBert` model.
 
 ```{r butterfish-create-length}
 ```
@@ -182,28 +183,28 @@ The same allometric length-weight relationship is specified with fixed point val
 
 #### Natural Mortality
 
-Natural mortality is substantially higher than for Albacore (0.7–0.9), again assumed constant across ages and timesteps.
+Natural mortality is substantially higher than for Albacore (0.7 to 0.9), again assumed constant across ages and time steps.
 
 ```{r butterfish-create-natural-mortality}
 ```
 
 #### Maturity
 
-The same logistic parameterization is used as for Albacore, but with substantially wider prior ranges on both $L_{50}$ and $L_{50\_95}$, reflecting greater uncertainty in the maturity schedule of this species.
+The same logistic parameterisation is used as for Albacore, but with substantially wider prior ranges on both $L_{50}$ and $L_{50\_95}$, reflecting greater uncertainty in the maturity schedule of this species.
 
 ```{r butterfish-create-maturity}
 ```
 
 #### Stock-Recruitment Relationship
 
-Recruitment variability is considerably higher than for Albacore (`SD` of 0.7–1.1 versus 0.15–0.3), consistent with the volatile year-class dynamics typical of short-lived forage species.
+Recruitment variability is considerably higher than for Albacore (`SD` of 0.7 to 1.1 versus 0.15 to 0.3), consistent with the volatile year-class dynamics typical of short-lived forage species.
 
 ```{r butterfish-create-srr}
 ```
 
 #### Spatial Structure
 
-The lower `ProbStaying` values (0.4–0.6) relative to Albacore reflect greater mixing between areas.
+The lower `ProbStaying` values (0.4 to 0.6) relative to Albacore reflect greater mixing between areas.
 
 ```{r butterfish-create-spatial}
 ```
@@ -227,9 +228,9 @@ knitr::read_chunk("../MSEtool/data-raw/ex-stock-seasonalspatial.R")
 1. seasonal recruitment patterns;
 2. age-based movement across spatial areas. 
 
-Unlike the previous two examples, this stock is built in a single `Stock()` constructor call, with all subcomponents passed directly as arguments. This is an alternative to the step-by-step accessor assignment style used above; both approaches produce identical objects. 
+Unlike the previous two examples, this stock is built in a single [`Stock()`](https://msetool.openmse.com/reference/Stock.html) constructor call, with all subcomponents passed directly as arguments. This is an alternative to the step-by-step accessor assignment style used above; both approaches produce identical objects. 
 
-The only exception is the spatial distribution arrays, which in this example are constructed separately before being passed to `Spatial()`.
+The only exception is the spatial distribution arrays, which in this example are constructed separately before being passed to [`Spatial()`](https://msetool.openmse.com/reference/Spatial.html).
 
 All parameters are fixed single values rather than uniform prior ranges in this example, so the object produces identical dynamics across all simulations (with the exception of the stochastic recruitment deviations).
 
@@ -247,23 +248,111 @@ Three areas represent a linear inshore-to-offshore gradient. The unfished biomas
 With the spatial arrays already constructed, the complete `Stock` object is generated in a single call. The key features to note are:
 
 - `Ages(MaxAge = 36, Units = 'month')`: age classes run from 0 to 3 years in monthly steps. This stock must be paired with an `OM` with `Seasons = 12`.
-- `NaturalMortality(Pars = list(M = 0.09))`: $M$ is 0.09 *per month* , consistent with ≈1–5% survival to `MaxAge`. Because `Ages@Units = 'month'`, $M$ must be expressed on the same per-time-step basis (see @sec-populate).
-- `SetSeasonalR0()`: distributes annual unfished recruitment across months as a Gaussian pulse peaking in month 6, creating a sharp seasonal spawning pattern.
+- `NaturalMortality(Pars = list(M = 0.09))`: $M$ is 0.09 *per month* , consistent with ≈1 to 5% survival to `MaxAge`. Because `Ages@Units = 'month'`, $M$ must be expressed on the same per time step basis (see @sec-tech-m).
+- [`SetSeasonalR0()`](https://msetool.openmse.com/reference/SetSeasonalR0.html): distributes annual unfished recruitment across months as a Gaussian pulse peaking in month 6, creating a sharp seasonal spawning pattern.
 - `Spatial()`: the pre-computed `UnfishedDist` and `FracOther` arrays are passed directly, along with area-specific `ProbStaying` and `RelativeSize` values.
 
 ```{r seasonalspatial-create-stock}
 ```
 
+### `GrouperFemaleExStock` and `GrouperMaleExStock` {#sec-examplegrouper}
+
+```{r}
+#| include: false
+knitr::read_chunk("../MSEtool/data-raw/ex-stock-grouper-female.R")
+knitr::read_chunk("../MSEtool/data-raw/ex-stock-grouper-male.R")
+```
+
+`GrouperFemaleExStock` and `GrouperMaleExStock` are a pair of `Stock` objects that together represent a monandric protogynous grouper (*Epinephelus* spp.): every fish is born female, and males arise only when females change sex. The pair is not intended to represent any specific stock.
+
+Modelling the two sexes as separate `Stock` objects allows each to have its own biology and fleet interactions. The two stocks are linked by two mechanisms:
+
+1. the `SPFrom` argument of the male stock's `SRR` object, which makes the female stock the source of all recruitment (described below);
+2. a `Herm` stock transition, specified in the `OM` object, which moves individuals from the female stock into the male stock as they age (see `HermOM` in @sec-exampleOM).
+
+The female stock is built step by step in the same way as `AlbacoreExStock`. Only the features specific to this example are described here.
+
+#### Female Stock
+
+```{r grouper-female-create-stock}
+```
+
+Both stocks must have the same age structure, because the `Herm` transition moves individuals age-for-age between them. A maximum age of 30 years is used for both.
+
+```{r grouper-female-create-ages}
+```
+
+```{r grouper-female-create-length}
+```
+
+```{r grouper-female-create-weight}
+```
+
+```{r grouper-female-create-natural-mortality}
+```
+
+```{r grouper-female-create-maturity}
+```
+
+The female stock is self-recruiting, with a Beverton-Holt stock-recruitment relationship.
+
+```{r grouper-female-create-srr}
+```
+
+```{r grouper-female-create-spatial}
+```
+
+As with the other example stocks, terminal depletion is specified so that fleet catchability can be calculated (see @sec-exampledepletion). It is specified for the female stock only.
+
+```{r grouper-female-create-depletion}
+```
+
+#### Male Stock
+
+The male stock uses the same parameters as the female stock, except that males reach a larger asymptotic length (`Linf` 95 to 110 cm, compared to 85 to 100 cm for females).
+
+```{r grouper-male-create-stock}
+```
+
+```{r grouper-male-create-ages}
+```
+
+```{r grouper-male-create-length}
+```
+
+```{r grouper-male-create-weight}
+```
+
+```{r grouper-male-create-natural-mortality}
+```
+
+```{r grouper-male-create-maturity}
+```
+
+The male stock's `SRR` object has `R0 = 0`, so no fish are born male. `SPFrom` names the female stock as the source of spawning production. With `ShareSPFrom = TRUE` (the default), the male stock also uses the female stock's stock-recruitment parameters and recruitment deviations. Recruitment therefore depends only on female spawning production, not on the number of males.
+
+See [`?SRR`](https://msetool.openmse.com/reference/SRR.html) for more details on `SPFrom` and `ShareSPFrom`.
+
+```{r grouper-male-create-srr}
+```
+
+The male stock must have the same spatial structure as the female stock.
+
+```{r grouper-male-create-spatial}
+```
+
+No `Depletion` object is specified for the male stock. Its catchability follows that of the female stock.
+
 ## Example `Fleet` Objects {#sec-examplefleets}
 
 A `Fleet` object defines the exploitation characteristics of a fishing fleet in the operating model. It is composed of subcomponent objects including a historical effort trajectory, selectivity-at-age or -at-length, and optional components such as catchability, retention, and discard mortality.
 
-See `?Fleet` for full documentation of the `Fleet` object and its subcomponents.
+See [`?Fleet`](https://msetool.openmse.com/reference/Fleet.html) for full documentation of the `Fleet` object and its subcomponents.
 
 Two example `Fleet` objects are provided, representing gear types with contrasting selectivity patterns:
 
-- **`AsympExFleet`**: a fleet with asymptotic (logistic) selectivity, retaining all fish above the fully-selected length;
-- **`DomeExFleet`**: a fleet with dome-shaped selectivity, with reduced retention of the largest fish.
+- **`AsympExFleet`**: a fleet with asymptotic selectivity, which fully selects all fish above the length at full selectivity;
+- **`DomeExFleet`**: a fleet with dome shaped selectivity, which selects the largest fish less than fish of intermediate length.
 
 Both fleets use the same general effort trajectory, rising through the historical period and stabilising at the terminal year, but differ in both the rate of that rise and in their selectivity curves.
 
@@ -276,7 +365,7 @@ knitr::read_chunk("../MSEtool/data-raw/ex-fleet-asymp.R")
 
 `AsympExFleet` represents a fleet using gear with asymptotic selectivity.
 
-#### Initialize the Fleet
+#### Initialise the Fleet
 
 The `Fleet` object is created with a `Name` that serves as a unique identifier. As with `Stock`, it acts as a container for the subcomponent objects assigned below.
 
@@ -287,17 +376,17 @@ The `Fleet` object is created with a `Name` that serves as a unique identifier. 
 
 In this example, historical effort is specified as a data frame of control points, from which `nSim` stochastic effort trajectories are generated by the operating model.
 
-Each control point defines `Year` (as a normalized index from 0 to 1 spanning the historical period), and `Lower` and `Upper` bounds of a uniform distribution from which relative effort at that point is drawn independently for each simulation. The resulting trajectories are linearly interpolated between control points, with multiplicative lognormal process error with coefficient of variation `CV`, and normalized so that effort equals 1 in the terminal year.
+Each control point defines `Year` (as a normalised index from 0 to 1 spanning the historical period), and `Lower` and `Upper` bounds of a uniform distribution from which relative effort at that point is drawn independently for each simulation. The resulting trajectories are linearly interpolated between control points, with multiplicative lognormal process error with coefficient of variation `CV`, and normalised so that effort equals 1 in the terminal year.
 
-In this example, effort starts at zero, rises to a plateau between 40% and 60% of maximum by the midpoint of the historical period, and remains at full effort through to the terminal year.
+In this example, effort starts at zero, rises to between 40% and 60% of maximum 30% of the way through the historical period, reaches full effort 60% of the way through, and remains at full effort to the terminal year.
 
 This control-point approach is typical of data-limited settings where absolute effort records are unavailable. It allows users to sketch plausible trends in fishing pressure, e.g., a gradual build-up, a period of stability, then a decline, without requiring a precise time series. @fig-asymp-effort shows the resulting stochastic trajectories generated from the control points defined above.
 
-Because the resulting effort index is relative and normalized to 1 at the terminal year, it carries no absolute scale; catchability is then back-calculated from the value of `Final` in the `Depletion` component of the corresponding stock object (see @sec-exampledepletion).
+Because the resulting effort index is relative and normalised to 1 at the terminal year, it carries no absolute scale; catchability is then back-calculated from the value of `Final` in the `Depletion` component of the corresponding stock object (see @sec-exampledepletion).
 
 In practice, most users would instead supply an explicit effort time series derived from stock assessment output (often assumed proportional to fishing mortality), paired with a `Catchability` object, and leave `Depletion@Final` unspecified.
 
-See `?Effort` and `?GenHistEffort` for full documentation of the `Effort` object and the control-point data frame format.
+See [`?Effort`](https://msetool.openmse.com/reference/Effort.html) and [`?GenHistEffort`](https://msetool.openmse.com/reference/GenHistEffort.html) for full documentation of the `Effort` object and the control-point data frame format.
 
 ```{r asymp-stochastic-effort}
 ```
@@ -310,19 +399,19 @@ The following code block demonstrates the resulting effort trajectories specifie
 
 #### Selectivity
 
-Selectivity is specified using a double-normal length-based model parameterized by three quantities:
+Selectivity is specified using a double-normal length-based model parameterised by three quantities:
 
 - `L5`, the length at 5% selectivity;
 - `LFS`, the length at full (100%) selectivity; and
 - `Vmaxlen`, the selectivity of the longest fish in the population.
 
-Setting `Vmaxlen = 1` produces a purely asymptotic curve, selectivity rises from `L5` to `LFS` and remains at 1 for all larger fish (@fig-asymp-selectivity).
+Setting `Vmaxlen = 1` produces a purely asymptotic curve: selectivity rises from `L5` to `LFS` and remains at 1 for all larger fish (@fig-asymp-selectivity).
 
 With `isRel = TRUE`, the `L5` and `LFS` values are interpreted as multiples of $L_{50}$ (the length at 50% maturity) of the paired stock rather than as absolute lengths. This is used here so that example fleets can be combined with the example stocks without modification.
 
 In practice, users would typically specify selectivity in absolute length units tailored to the specific stock being modelled. The pairing between a fleet and a stock occurs when the fleet is added to an `OM` object; see @sec-exampleOM for details.
 
-See `?Selectivity` and `?SelectivityModels` for full documentation and available model families. 
+See [`?Selectivity`](https://msetool.openmse.com/reference/Selectivity.html) and [`?SelectivityModels`](https://msetool.openmse.com/reference/Selectivity-Models.html) for full documentation and available model families. 
 
 ```{r asymp-selectivity}
 
@@ -330,9 +419,9 @@ See `?Selectivity` and `?SelectivityModels` for full documentation and available
 
 The code block below demonstrates the resulting selectivity schedules when this `Selectivity` object is paired with the `AlbacoreExStock` stock object.
 
-It first builds a small `OM` combining `AlbacoreExStock` and `AsympExFleet` (with `nSim = 5` to keep the figure legible), then uses `PlotSelectivity()` and `PlotMaturity()` — part of `openMSE`'s built-in family of schedule-plotting functions, see `?plot_schedule` — to show the resulting curves at both length and age.
+It first builds a small `OM` combining `AlbacoreExStock` and `AsympExFleet` (with `nSim = 5` to keep the figure legible), then uses [`PlotSelectivity()`](https://msetool.openmse.com/reference/PlotSelectivity.html) and [`PlotMaturity()`](https://msetool.openmse.com/reference/PlotMaturity.html) (part of the `openMSE` family of schedule plotting functions; see [`?plot_schedule`](https://msetool.openmse.com/reference/plot_schedule.html)) to show the resulting curves at both length and age.
 
-In normal use, populating an `OM` happens automatically when `Populate()` is called; it is done explicitly here for illustration only. See @sec-populate for a full description of the population process.
+In normal use, an `OM` is populated automatically when [`Simulate()`](https://msetool.openmse.com/reference/Simulate.html) is called; it is done explicitly here for illustration only. See @sec-populate for a full description of the population process.
 
 ```{r fig-asymp-selectivity}
 #| fig-cap: "Selectivity (top row) and maturity (bottom row) schedules for `AsympExFleet` paired with `AlbacoreExStock`, shown at length (left) and age (right), produced by `PlotSelectivity()` and `PlotMaturity()`."
@@ -340,7 +429,7 @@ In normal use, populating an `OM` happens automatically when `Populate()` is cal
 
 #### Optional Subcomponents
 
-`Retention`, `DiscardMortality`, and `Catchability` are not specified for `AsympExFleet`. The first two are optional: when omitted, the model assumes all age and size classes are fully retained and that discarded fish have zero mortality. See `?Retention` and `?DiscardMortality` for full documentation.
+`Retention`, `DiscardMortality`, and `Catchability` are not specified for `AsympExFleet`. The first two are optional: when omitted, the model assumes all age and size classes are fully retained and that discarded fish have zero mortality. See [`?Retention`](https://msetool.openmse.com/reference/Retention.html) and [`?DiscardMortality`](https://msetool.openmse.com/reference/DiscardMortality.html) for full documentation.
 
 `Catchability` is a special case. It is left empty here because, as described above, the example stocks have `Depletion@Final` specified, which instructs the operating model to calculate the catchability required to achieve the target terminal depletion for each simulation (see the `Depletion` subsection under each example stock above).
 
@@ -355,25 +444,25 @@ knitr::read_chunk("../MSEtool/data-raw/ex-fleet-dome.R")
 
 `DomeExFleet` represents a fleet with dome-shaped selectivity. Selectivity rises through the ascending limb in the same way as `AsympExFleet`, but declines for the largest fish.
 
-#### Initialize the Fleet
+#### Initialise the Fleet
 
 ```{r dome-create-fleet}
 ```
 
 #### Effort
 
-The effort trajectory for `DomeExFleet` follows the same control-point structure as `AsympExFleet`, but the mid-period plateau is lower (0.4–0.6 of maximum), indicating a slower build-up of fishing pressure before the final ramp-up to full effort at the terminal year.
+The effort trajectory for `DomeExFleet` follows the same control-point structure as `AsympExFleet`, but effort stays between 0.4 and 0.6 of maximum from 30% to 60% of the way through the historical period, a slower build up of fishing pressure before effort rises to its maximum in the terminal year.
 
 ```{r dome-stochastic effort}
 ```
 
 #### Selectivity
 
-The dome-shaped curve is produced by setting the `Vmaxlen` parameter of the `DoubleNormal` model to a range of 0.5–1 rather than a fixed value of 1.
+The dome-shaped curve is produced by setting the `Vmaxlen` parameter of the `DoubleNormal` model to a range of 0.5 to 1 rather than a fixed value of 1.
 
 `Vmaxlen` is the selectivity at the largest length class (defined in `Classes`). Values below 1 reduce selectivity at the largest sizes, with `Vmaxlen = 0.5` meaning that fish in the largest length class are only half as likely to be caught as fish at the fully-selected length (@fig-dome-selectivity).
 
-See `?SelectivityModels` for more details on `DoubleNormal` and other supported selectivity models.
+See [`?SelectivityModels`](https://msetool.openmse.com/reference/Selectivity-Models.html) for more details on `DoubleNormal` and other supported selectivity models.
 
 ```{r dome-selectivity}
 ```
@@ -387,7 +476,7 @@ See `?SelectivityModels` for more details on `DoubleNormal` and other supported 
 
 An `Obs` object defines the observation model for a fleet and its corresponding stock or stock complex. It describes the structure of sampling error and systematic bias for each data type. Each fleet object has its own `Obs` object.
 
-See `?Obs` for full documentation. See `?CatchObs`, `?IndicesObs`, and `?CompObs` for documentation of the subcomponent constructors.
+See [`?Obs`](https://msetool.openmse.com/reference/Obs.html) for full documentation. See [`?CatchObs`](https://msetool.openmse.com/reference/CatchObs.html), [`?IndicesObs`](https://msetool.openmse.com/reference/IndicesObs.html), and [`?CompObs`](https://msetool.openmse.com/reference/CompObs.html) for documentation of the subcomponent constructors.
 
 The `Obs` object interacts closely with the corresponding `Data` object. See @sec-objectdata for the `Data` object's structure and @sec-obsdataconditioning for how the two interact.
 
@@ -419,7 +508,7 @@ The index is assumed proportional to abundance (i.e. a constant catchability coe
 ```{r comm-create-obs}
 ```
 
-Landings CV of 5–15% and a bias range of 1.0–1.15 reflect moderately reliable catch reporting with a tendency toward slight overestimation. Discard CV of 20–40% and a wide bias range of 0.8–1.2 reflect the greater uncertainty typical of discard estimation. The CPUE index has CV of 15–25% and moderate autocorrelation (AC 0–0.3).
+Landings CV of 5 to 15% and a bias range of 1.0 to 1.15 reflect moderately reliable catch reporting with a tendency toward slight overestimation. Discard CV of 20 to 40% and a wide bias range of 0.8 to 1.2 reflect the greater uncertainty typical of discard estimation. The CPUE index has CV of 15 to 25% and moderate autocorrelation (AC 0 to 0.3).
 
 ### `CatchAndSurveyObs`
 
@@ -433,7 +522,7 @@ knitr::read_chunk("../MSEtool/data-raw/ex-obs-catch-survey.R")
 ```{r catch-survey-create-obs}
 ```
 
-The survey uses `Selectivity = "Biomass"`, meaning it is treated as a total biomass index with flat selectivity across ages. Landings CV of 10–25% and a downward bias range of 0.8–1.0 reflect the possibility of underreporting.
+The survey uses `Selectivity = "Biomass"`, meaning it is treated as a total biomass index with flat selectivity across ages. Landings CV of 10 to 25% and a downward bias range of 0.8 to 1.0 reflect the possibility of underreporting.
 
 ### `AgeStructuredObs`
 
@@ -447,7 +536,7 @@ knitr::read_chunk("../MSEtool/data-raw/ex-obs-age-structured.R")
 ```{r age-structured-create-obs}
 ```
 
-The survey uses `Selectivity = "SBiomass"`, treating it as a spawning biomass index. Age compositions are sampled with `SampleSize` of 200–400 (landings) and 100–200 (discards), with effective sample sizes of 50–100 and 30–80 respectively. `Theta` values of 0.4–1.0 allow for additional Dirichlet-Multinomial overdispersion.
+The survey uses `Selectivity = "SBiomass"`, treating it as a spawning biomass index. Age compositions are sampled with `SampleSize` of 200 to 400 (landings) and 100 to 200 (discards), with effective sample sizes of 50 to 100 and 30 to 80 respectively. `Theta` values of 0.4 to 1.0 allow for additional Dirichlet-Multinomial overdispersion.
 
 ### `LengthStructuredObs`
 
@@ -461,7 +550,7 @@ knitr::read_chunk("../MSEtool/data-raw/ex-obs-length-structured.R")
 ```{r length-structured-create-obs}
 ```
 
-Length composition sample sizes are somewhat larger than the age-structured equivalents (300–600 for landings), consistent with the lower cost of length measurement relative to ageing.
+Length composition sample sizes are somewhat larger than the age-structured equivalents (300 to 600 for landings), consistent with the lower cost of length measurement relative to ageing.
 
 ### `DataRichObs`
 
@@ -475,20 +564,19 @@ knitr::read_chunk("../MSEtool/data-raw/ex-obs-data-rich.R")
 ```{r data-rich-create-obs}
 ```
 
-Observation errors throughout are tighter than in the other example objects: landings CV of 3–8%, effort CV of 2–5%, and survey CV of 8–15% with very low autocorrelation (AC 0–0.1). The survey uses `Selectivity = "SBiomass"` as an index of spawning biomass, while the CPUE index uses fleet selectivity automatically. Composition sample sizes are the largest of all example objects, with ESS values approaching the nominal sample sizes, reflecting high-quality age and length data.
+Observation errors throughout are tighter than in the other example objects: landings CV of 3 to 8%, effort CV of 2 to 5%, and survey CV of 8 to 15% with very low autocorrelation (AC 0 to 0.1). The survey uses `Selectivity = "SBiomass"` as an index of spawning biomass, while the CPUE index uses fleet selectivity automatically. Composition sample sizes are the largest of all example objects, with ESS values approaching the nominal sample sizes, reflecting high-quality age and length data.
 
 ## Example `Imp` Objects {#sec-exampleimp}
 
 An `Imp` object defines the implementation error model, controlling how management recommendations are imperfectly applied in the operating model.
 
-See `?Imp` for full documentation, and `?ImpSlot` for documentation of the underlying `TAC`/`Effort`/`Size` subcomponent.
+See [`?Imp`](https://msetool.openmse.com/reference/Imp.html) for full documentation, and [`?ImpSlot`](https://msetool.openmse.com/reference/ImpSlot.html) for documentation of the underlying `TAC`/`Effort`/`Size` subcomponent.
 
-Four example `Imp` objects are provided, representing different assumptions about how management advice is realised in practice:
+Three example `Imp` objects are provided, representing different assumptions about how management advice is realised in practice:
 
 - **`FullComplianceImp`**: TAC and effort advice are realised exactly, and size regulations are adopted immediately by the whole fleet.
 - **`OverageImp`**: TAC and effort are consistently realised above advice.
 - **`UnderageImp`**: TAC and effort are consistently realised below advice.
-- **`PartialSizeComplianceImp`**: TAC and effort are implemented perfectly, but only part of the fleet adopts a newly-advised size regulation.
 
 ### `FullComplianceImp`
 
@@ -502,7 +590,7 @@ knitr::read_chunk("../MSEtool/data-raw/ex-imp-full-compliance.R")
 ```{r full-compliance-create-imp}
 ```
 
-Because this is behaviourally identical to leaving `Imp` unspecified on an `OM` object, `FullComplianceImp` simply makes that default explicit. It is the `Imp` object assigned to every other built-in example `OM` (e.g., `SingleStockOM`, `TwoFleetOM`).
+Because this is behaviourally identical to leaving `Imp` unspecified on an `OM` object, `FullComplianceImp` makes that default explicit. It is the `Imp` object assigned to every other built-in example `OM` (e.g., `SingleStockOM`, `TwoFleetOM`).
 
 ### `OverageImp`
 
@@ -516,7 +604,7 @@ knitr::read_chunk("../MSEtool/data-raw/ex-imp-overage.R")
 ```{r overage-create-imp}
 ```
 
-TAC and effort are realised on average 5-25% above the advised level (`Mean` 1.05-1.25), with additional simulation-to-simulation and year-to-year stochastic variation (`SD` 0.05-0.15). `Size` is left empty: this example isolates TAC/effort overage.
+TAC and effort are realised on average 5 to 25% above the advised level (`Mean` 1.05 to 1.25), with additional simulation-to-simulation and year-to-year stochastic variation (`SD` 0.05 to 0.15). `Size` is left empty: this example isolates TAC/effort overage.
 
 ### `UnderageImp`
 
@@ -525,32 +613,18 @@ TAC and effort are realised on average 5-25% above the advised level (`Mean` 1.0
 knitr::read_chunk("../MSEtool/data-raw/ex-imp-underage.R")
 ```
 
-`UnderageImp` represents a fleet that consistently realises less catch and effort than advised, e.g. quota left unfilled because the fishery isn't profitable enough to fully prosecute, or an effort target that isn't reached due to weather, capacity, or market constraints.
+`UnderageImp` represents a fleet that consistently realises less catch and effort than advised, e.g. quota left unfilled because the fishery is not profitable enough to fully prosecute, or an effort target that is not reached because of weather, capacity, or market constraints.
 
 ```{r underage-create-imp}
 ```
 
-TAC and effort are realised on average 10-30% below the advised level (`Mean` 0.7-0.9), with the same `SD` range as `OverageImp`. `Size` is left empty.
-
-### `PartialSizeComplianceImp`
-
-```{r}
-#| include: false
-knitr::read_chunk("../MSEtool/data-raw/ex-imp-partial-size-compliance.R")
-```
-
-`PartialSizeComplianceImp` isolates partial fleet adoption of a size-based regulation, while TAC and effort advice are still implemented perfectly.
-
-```{r partial-size-compliance-create-imp}
-```
-
-`TAC` and `Effort` use `Mean = 1`, `SD = 0`, as in `FullComplianceImp`. Only 60% of the fleet adopts a newly-advised size regulation in the year it changes (`Compliance = 0.6`); the remaining 40% continues fishing under the previous Retention/Selectivity curve.
+TAC and effort are realised on average 10 to 30% below the advised level (`Mean` 0.7 to 0.9), with the same `SD` range as `OverageImp`. `Size` is left empty.
 
 ## Example `OM` Objects {#sec-exampleOM}
 
-Five example `OM` objects are provided, covering the most common configurations of stocks, fleets, and observation programmes. All use the example `Stock` and `Fleet` objects described in @sec-examplestocks and @sec-examplefleets, and the example `Obs` objects described in @sec-exampleobs.
+Six example `OM` objects are provided, covering the most common configurations of stocks, fleets, and observation programmes. All use the example `Stock` and `Fleet` objects described in @sec-examplestocks and @sec-examplefleets, and the example `Obs` objects described in @sec-exampleobs.
 
-Each object is initialised with 8 stochastic simulations (`nSim = 8)`, a 20-year historical period (`nYear = 20)`, and a 30-year projection period (`pYear = 30`).
+Each object is initialised with 8 stochastic simulations (`nSim = 8`), a 20 year historical period (`nYear = 20`), and a 30-year projection period (`pYear = 30`).
 
 ### `SingleStockOM`
 
@@ -587,7 +661,7 @@ or explictly as lists and nested lists that represent the final structure:
 knitr::read_chunk("../MSEtool/data-raw/ex-om-two-fleet.R")
 ```
 
-One stock fished by two fleets with different selectivity profiles and data collection programs.
+One stock fished by two fleets with different selectivity profiles and data collection programmes.
 
 `AlbacoreExStock` is fished by `AsympExFleet` (with `AgeStructuredObs`) and `DomeExFleet` (with `CatchAndSurveyObs`), representing a scenario where the dome-selected fleet has only catch and survey data available.
 
@@ -647,3 +721,38 @@ knitr::read_chunk("../MSEtool/data-raw/ex-om-seasonalspatial.R")
 ```{r seasonalspatial-create-om}
 ```
 
+### `HermOM`
+
+```{r}
+#| include: false
+knitr::read_chunk("../MSEtool/data-raw/ex-om-herm.R")
+```
+
+`HermOM` combines `GrouperFemaleExStock` and `GrouperMaleExStock` (@sec-examplegrouper) into an operating model for a protogynous hermaphroditic species. It demonstrates how sex change is modelled in `openMSE` with a `Herm` stock transition.
+
+#### Sex-Change Transition
+
+The [`Herm()`](https://msetool.openmse.com/reference/Herm.html) function creates a [`stocktransition-class`](https://msetool.openmse.com/reference/stocktransition-class.html) object that moves individuals from the `From` stock into the `To` stock as they age. The stocks are identified by their `Name`.
+
+`Frac` is the cumulative fraction of individuals that remain in the `From` stock at each age. It has dimensions `[sim, age]`, so the transition schedule can differ between simulations. Here a single schedule is used for all simulations (`Sim = 1`): a logistic curve centred on age 10, with sex change mostly complete by age 16 (@fig-herm-transition).
+
+Sex change depends on age only. Once an individual has changed sex, its weight, maturity, natural mortality, and selectivity are determined by the biology of the male stock.
+
+```{r herm-create-transition}
+```
+
+#### Build the OM
+
+Both stocks are fished by `AsympExFleet` and `DomeExFleet`, so `Fleet` is indexed `[[stock]][[fleet]]` as in `MultiStockOM`. The two stocks are grouped into a single complex (`Complexes = list(Grouper = 1:2)`), so fishery data are reported for both sexes combined, and `Obs` is indexed by complex rather than by stock (as in `ComplexOM`). The transition is passed to the `Herm` argument as a list, with one element for each transition.
+
+```{r herm-create-om}
+```
+
+The [`PlotHerm()`](https://msetool.openmse.com/reference/PlotHerm.html) function plots the transition schedule, either by age or by length:
+
+```{r fig-herm-transition}
+#| fig-cap: "Fraction of individuals remaining in the female stock by age in `HermOM`, produced by `PlotHerm()`."
+PlotHerm(HermOM)
+```
+
+Equilibrium and reference point calculations follow each cohort of female recruits through sex change, so male numbers and male catch are included in the MSY and yield per recruit reference points (see @sec-refpoints).

@@ -7,7 +7,7 @@ library(MSEtool)
 rnorm(5)
 ```
 
-Several subcomponent objects in `openMSE` share a common structure for specifying parameter schedules across simulations and years. This structure applies to the biological subcomponents of `Stock`:`Length`, `Weight`, `NaturalMortality`, `Maturity`, and `Fecundity`, and to the `Fleet` subcomponents `Selectivity` and `Retention`.
+Several subcomponent objects in `openMSE` share a common structure for specifying parameter schedules across simulations and years. This structure applies to the biological components of `Stock`: `Length`, `Weight`, `NaturalMortality`, `Maturity`, and `Fecundity`, and to the `Fleet` subcomponents `Selectivity` and `Retention`.
 
 Each of these objects has the same three core slots:
 
@@ -21,9 +21,9 @@ This chapter describes the two ways to populate a schedule, the accepted input f
 
 There are two approaches for specifying a biological or fleet schedule. They are mutually exclusive: if `Pars` contains valid parameter values that can be matched to a model, it takes precedence and any values already in `MeanAt*` slots will be overwritten.
 
-### Option 1: Model-based (recommended)
+### Option 1: Model Based (Recommended)
 
-Supply `Pars` as a named list whose element names match the arguments of a built-in model function. The model is resolved internally by scanning the candidate models for the object class (e.g., `LengthModels`) and finds the one whose formal argument names match the names in `Pars`. You may also set `Model` explicitly to a character string or a custom R function (see @sec-schedules-custom).
+Supply `Pars` as a named list whose element names match the arguments of a built-in model function. The model is resolved by scanning the candidate models for the object class (e.g., `LengthModels`) and selecting the one whose formal argument names match the names in `Pars`. You may also set `Model` explicitly to a character string or a custom R function (see @sec-schedules-custom).
 
 ```r
 # Length-at-age specified via von Bertalanffy parameters
@@ -33,9 +33,9 @@ Length(stock) <- Length(
 )
 ```
 
-When model-based, `Pars` are expanded to `Sim × Year` arrays by `Populate()`, the model function is called to produce `MeanAtAge` (or `MeanAtLength`/`MeanAtWeight` for size-based models), and any existing values in `MeanAt*` slots are overwritten. The mechanics of `Populate()` are covered in @sec-populate.
+When model-based, `Pars` are expanded to `Sim × Year` arrays by [`Populate()`](https://msetool.openmse.com/reference/Populate.html), the model function is called to produce `MeanAtAge` (or `MeanAtLength`/`MeanAtWeight` for size-based models), and any existing values in `MeanAt*` slots are overwritten. The mechanics of `Populate()` are covered in @sec-populate.
 
-### Option 2: Direct array
+### Option 2: Direct Array
 
 Leave `Pars = list()` (the default) and supply `MeanAtAge`, `MeanAtLength`, or `MeanAtWeight` directly as a numeric array. No model is inferred and no overwriting occurs.
 
@@ -52,7 +52,7 @@ NaturalMortality(stock) <- NaturalMortality(MeanAtAge = m_arr)
 
 ## Input Formats for `Pars`
 
-Each element of `Pars` may be supplied in any of the following forms. All are converted internally to `Sim × Year` arrays by `Populate()` before the model function is called.
+Each element of `Pars` may be supplied in any of the following forms. All are converted internally to `Sim × Year` arrays by [`Populate()`](https://msetool.openmse.com/reference/Populate.html) before the model function is called.
 
 ### Scalar
 
@@ -72,6 +72,8 @@ Pars = list(M = c(0.1, 0.3))   # draws nSim values from U(0.1, 0.3)
 
 This is a common format for reflecting parameter uncertainty in an operating model, and is used throughout the built-in example objects.
 
+When `nSim = 2`, a length-2 value is ambiguous between a bounds vector and one value per simulation. `Populate()` resolves this by treating it as one value per simulation, not as bounds, and warns once that it has done so. To sample two simulations from a uniform distribution, use a `Sim × Year` array instead.
+
 ### Length-`nSim` vector
 
 One value per simulation, held constant across all years. Used when simulation-specific values have already been determined (e.g., drawn from a posterior distribution):
@@ -82,7 +84,7 @@ Pars = list(M = c(0.15, 0.18, 0.22, 0.25))   # one value per simulation
 
 ### `Sim × Year` array with named dimensions
 
-A fully time-varying specification. Only the years at which the parameter *changes* need to be included; `Extend()` forward-fills all intermediate and future years automatically from the most recently supplied value:
+A fully time-varying specification. Only the years at which the parameter *changes* need to be included; [`Extend()`](https://msetool.openmse.com/reference/Extend.html) forward-fills all intermediate and future years automatically from the most recently supplied value:
 
 ```r
 m_arr <- array(
@@ -96,9 +98,9 @@ Pars = list(M = m_arr)
 
 A single-simulation array (`Sim` dimension of length 1) is replicated to all `nSim` simulations automatically.
 
-### Temporal random walk
+### Year to Year Variation
 
-Append a companion entry named `<ParName>SD` to `Pars`. A mean-preserving log-normal random walk is then applied to the base parameter value across years, generating inter-annual variation within each simulation. The `SD` entry is removed from `Pars` after use:
+Append a companion entry named `<ParName>SD` to `Pars`. Independent lognormal deviations, rescaled to a mean of 1 within each simulation, are then applied to the base parameter value in each year, generating inter-annual variation within each simulation. The `SD` entry is removed from `Pars` after use:
 
 ```r
 Pars = list(M = 0.2, MSD = 0.1)
@@ -117,7 +119,7 @@ All `MeanAt*` arrays use named dimensions. The expected dimension names depend o
 | `MeanAtLength` | `Sim × Class × Year` |
 | `MeanAtWeight` | `Sim × Class × Year` |
 
-As with `Pars`, only the years at which the schedule *changes* need to be supplied; `Extend()` forward-fills all other years. A single-simulation array is replicated to all `nSim` simulations automatically.
+As with `Pars`, only the years at which the schedule *changes* need to be supplied; [`Extend()`](https://msetool.openmse.com/reference/Extend.html) forward-fills all other years. A single-simulation array is replicated to all `nSim` simulations automatically.
 
 A plain numeric vector of length `nAge` is also accepted for `MeanAtAge` and is promoted to a `1 × nAge × 1` array automatically.
 
@@ -130,7 +132,7 @@ A plain numeric vector of length `nAge` is also accepted for `MeanAtAge` and is 
 
 The conversion rules are:
 
-- If `MeanAtLength` is populated and `MeanAtAge` is not, `Populate()` converts `MeanAtLength` → `MeanAtAge` via the `ALK`.
+- If `MeanAtLength` is populated and `MeanAtAge` is not, [`Populate()`](https://msetool.openmse.com/reference/Populate.html) converts `MeanAtLength` → `MeanAtAge` via the `ALK`.
 - If `MeanAtWeight` is populated and `MeanAtAge` is not, `Populate()` converts `MeanAtWeight` → `MeanAtAge` via the `AWK`.
 - If `MeanAtAge` is already populated it is **not** overwritten by this conversion.
 - If both `MeanAtLength` and `MeanAtAge` are populated, `MeanAtAge` takes precedence and `MeanAtLength` is used only for size-based outputs.
@@ -139,9 +141,9 @@ For model-based specifications, whether the model populates `MeanAtAge` directly
 
 ## Model Resolution
 
-When `Pars` is non-empty and `Model` is `NULL`, the model internally scans the candidate model functions for the object class (for example, all functions registered as class `"LengthModel"` for a `Length` object) and finds the one whose formal argument names match the names in `Pars` exactly (excluding auxiliary arguments such as `Ages`, `Length`, and `Weight`, and ignoring any `SD`-suffixed entries used for random walks).
+When `Pars` is non-empty and `Model` is `NULL`, `Populate()` scans the candidate model functions for the object class (for example, all functions registered as class `"LengthModel"` for a `Length` object) and selects the one whose formal argument names match the names in `Pars` exactly (excluding auxiliary arguments such as `Ages`, `Length`, and `Weight`, and ignoring any `SD` suffixed entries used for year to year variation).
 
-If no unique match is found, an informative error is thrown directing the user to the relevant `*Models()` function (e.g., `?LengthModels`, `?MaturityModels`).
+If no unique match is found, an informative error is thrown directing the user to the relevant `*Models()` function (e.g., [`?LengthModels`](https://msetool.openmse.com/reference/Length-at-Age-Models.html), [`?MaturityModels`](https://msetool.openmse.com/reference/Maturity-Models.html)).
 
 You may bypass automatic inference by setting `Model` explicitly:
 
@@ -171,6 +173,6 @@ NaturalMortality(stock) <- NaturalMortality(
 
 Here `M` is sampled from `U(0.3, 0.5)` across simulations, and `declining_M` maps each simulated value to an age-varying schedule that declines from `M` at the youngest age to `M/2` at the oldest.
 
-Custom models follow the same `Pars` input format rules described above, so `M` can be a scalar, a length-2 bounds vector, a length-`nSim` vector, or a `Sim × Year` array. The `Pars` expansion to `Sim × Year` arrays is handled by `Populate()` before the custom function is called, so the function receives a single numeric value for each parameter, not an array.
+Custom models follow the same `Pars` input format rules described above, so `M` can be a scalar, a length-2 bounds vector, a length-`nSim` vector, or a `Sim × Year` array. The `Pars` expansion to `Sim × Year` arrays is handled by [`Populate()`](https://msetool.openmse.com/reference/Populate.html) before the custom function is called, so the function receives a single numeric value for each parameter, not an array.
 
 

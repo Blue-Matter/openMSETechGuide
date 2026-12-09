@@ -1,0 +1,61 @@
+---
+aliases:
+  - generate-data.html
+---
+
+# Generating Data {#sec-generatedata}
+
+```{r}
+#| echo: false
+#| include: false
+library(MSEtool)
+rnorm(5)
+```
+
+This chapter covers what happens when `openMSE` generates simulated fishery data for the historical period inside [`Simulate()`](https://msetool.openmse.com/reference/Simulate.html), and for each time step of the projection period inside [`Project()`](https://msetool.openmse.com/reference/Project.html). 
+
+For how that data is first calibrated against any real data supplied (`OM@Data`), see @sec-obsdataconditioning. For the full mathematical specification of the generation process itself, see @sec-tech-observations-simulation.
+
+## The General Pattern
+
+Whatever the data type, a simulated observation is the true underlying quantity (true catch, true abundance, true composition) passed through the error structure configured in the relevant `Obs` sub-object: a multiplicative bias, plus a stochastic error term, drawn independently for each simulation. Historical-period values use error parameters fit by conditioning (if real data exists) or specified directly in `Obs`. In the Projection period, values are generated going forward using those same fitted or specified parameters, time step by time step as [`Project()`](https://msetool.openmse.com/reference/Project.html) runs.
+
+A fleet/data-type combination with no `Obs` sub-object configured and no real data in `OM@Data` has no data generated for it. The corresponding slot of the `Data` object stays empty, and an MP that expects that data type for that fleet will find nothing there.
+
+## Where Generated Data Ends Up
+
+### Historical Period: `Hist@Data`
+
+Generated historical data is stored in `Hist@Data` and read with `Data(Hist)`. As covered in @sec-objectdata, this is a list indexed by simulation, each element itself a named list of [`data-class`](https://msetool.openmse.com/reference/data-class.html) objects by stock complex:
+
+```{r}
+#| eval: true
+Hist <- Simulate(SingleStockOM, silent = TRUE)
+data_sim1 <- Data(Hist)[[1]][[1]]
+Landings(data_sim1) |> Value() |> tail(3)
+```
+
+### Projection Period: `MSE@PPD`
+
+During [`Project()`](https://msetool.openmse.com/reference/Project.html), each management procedure accumulates its own growing `Data` object one time step at a time. To avoid storing the (identical) historical data once per MP, only the *first* MP's entry in `MSE@PPD` holds the full historical-plus-projection time series; every other MP's entry holds projection years only. 
+
+`PPD(MSE)` reconstructs the full series for every MP, by prepending the first MP's historical portion onto each of the others. Always use `PPD(MSE)` instead of reading `MSE@PPD` directly, unless you specifically want the raw storage layout.
+
+```{r}
+#| eval: true
+MSE <- Project(Hist, MPs = c("CurrentEffort", "CurrentCatch"), silent = TRUE)
+
+ppd <- PPD(MSE)
+names(ppd)                                     # one entry per MP
+data_mp1_sim1 <- ppd[["CurrentEffort"]][[1]][[1]]   # MP, simulation, complex
+Landings(data_mp1_sim1) |> Value() |> tail(3)
+```
+
+Every MP's reconstructed `Data` object in `PPD(MSE)` shares the same historical period (since all MPs run against the same `Hist`); they only diverge from the first projection year onward, once each MP starts generating its own advice and the simulated fishery departs from the others.
+
+## See Also
+
+- @sec-tech-observations-simulation for the generation equations for each data type.
+- @sec-tech-observations-output for the complete `Hist@Data`/`MSE@PPD` slot and dimension reference.
+- @sec-objectdata for the `Data` object structure.
+- @sec-obsdataconditioning for how real data calibrates the generation parameters.

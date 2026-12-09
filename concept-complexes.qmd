@@ -8,7 +8,7 @@ library(openMSE)
 
 In `openMSE`, every stock belongs to a stock complex. When each stock is managed independently, no complex configuration is needed (i.e., each stock is its own complex). 
 
-Multi-stock complexes are used when two or more stocks cannot be distinguished in the data: for example, males and females modelled as separate stocks, or two species landed together in a mixed fishery where catch cannot be attributed to either species individually. In these cases the stocks share a single combined data object and receive a single joint management action such as a total allowable catch that applies to the complex as a whole.
+Multi-stock complexes are used when two or more stocks cannot be distinguished in the data. For example, males and females modelled as separate stocks, or two species landed together in a mixed fishery where catch cannot be attributed to either species individually. In these cases the stocks share a single combined data object and receive a single joint management action such as a total allowable catch that applies to the complex as a whole.
 
 The key consequences of grouping stocks into a complex are:
 
@@ -64,4 +64,4 @@ By default each stock's recruitment is driven by its own spawning production. Th
 
 ## Reference Points
 
-`CalcMSY()` finds the single apical $F$ that maximises total yield across all stocks in the complex. Stock-level reference points (BMSY, SBMSY, etc.) are then evaluated at this complex-level $F_\text{MSY}$, reflecting the reality that a single management action applies to all stocks simultaneously. See @sec-refpoints for details.
+[`CalcMSY()`](https://msetool.openmse.com/reference/CalcMSY.html) finds the single apical $F$ that maximises total yield across all stocks in the complex. Stock-level reference points (BMSY, SBMSY, etc.) are then evaluated at this complex-level $F_\text{MSY}$, because a single management action applies to all stocks in the complex. See @sec-refpoints for details.

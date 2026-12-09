@@ -15,7 +15,7 @@ This chapter describes the available approaches for specifying spatial structure
 
 ## Single-Area Models
 
-For a non-spatial model, simply omit the `Spatial` subcomponent entirely. `Populate()` will create a default single-area structure automatically:
+For a non-spatial model, omit the `Spatial` component. [`Populate()`](https://msetool.openmse.com/reference/Populate.html) will create a default single-area structure automatically:
 
 ```{r}
 # No Spatial subcomponent: single well-mixed area assumed
@@ -41,7 +41,7 @@ Spatial(stock) <- Spatial(
 ```
 
 ```{r}
-# Fixed — same across all simulations
+# Fixed: same across all simulations
 Spatial(stock) <- Spatial(
   UnfishedDist = 0.3,
   ProbStaying  = 0.7,
@@ -51,11 +51,11 @@ Spatial(stock) <- Spatial(
 
 ## Relative Area Size
 
-`RelativeSize` controls how biomass is converted to density for the purpose of spatial effort allocation. Fleets are attracted to areas with high biomass density (biomass per unit area), so `RelativeSize` affects where effort concentrates even when biomass is held constant.
+`RelativeSize` is the fraction of the total habitat in each area. For fleets with `Effort@Mode = "Density"` (default), fishing mortality in an area is proportional to effort per unit area, so a fleet that spreads its effort evenly over space fishes every area at the same rate.
 
 Three options are available:
 
-### Fixed proportion
+### Fixed Proportion
 
 For two-area models, a scalar or bounds vector gives the fraction of total habitat in Area 1, with Area 2 taken as `1 - RelativeSize`:
 
@@ -64,14 +64,14 @@ For two-area models, a scalar or bounds vector gives the fraction of total habit
 RelativeSize = 0.4   
 ```
 
-For models with three or more areas, this shortcut doesn't apply; `RelativeSize` must instead be supplied as a vector of length `nArea` giving every area's share directly, summing to 1:
+For models with three or more areas, this shortcut does not apply. Instead, `RelativeSize` must be supplied as a vector of length `nArea` giving every area's share directly, summing to 1:
 
 ```{r}
 # Areas 1-3 are 10%, 40%, 50% of total habitat
 RelativeSize = c(0.1, 0.4, 0.5)   
 ```
 
-### Equal density
+### Equal Density
 
 Setting `RelativeSize = "EqualDensity"` sets each area's relative size equal to its mean unfished biomass share across ages and years. This ensures that unfished biomass density is equal across areas, regardless of the number of areas:
 
@@ -83,13 +83,13 @@ Spatial(stock) <- Spatial(
 )
 ```
 
-### Equal size
+### Equal Size
 
 When `RelativeSize` is omitted (`NULL`), all areas are assumed equal in size (`1 / nArea` each), whatever the number of areas.
 
 ## How the Movement Matrix is Derived
 
-When `UnfishedDist` and `ProbStaying` are supplied, `Populate()` derives the movement probability matrix by numerical optimisation. For each simulation, age, and year, the matrix diagonal (staying probabilities) and off-diagonal elements (movement probabilities) are fitted to simultaneously satisfy:
+When `UnfishedDist` and `ProbStaying` are supplied, [`Populate()`](https://msetool.openmse.com/reference/Populate.html) derives the movement probability matrix by numerical optimisation. For each simulation, age, and year, the matrix diagonal (staying probabilities) and off-diagonal elements (movement probabilities) are fitted to simultaneously satisfy:
 
 1. The asymptotic distribution implied by the movement matrix matches the target `UnfishedDist`.
 2. The diagonal elements match the target `ProbStaying`.
@@ -100,7 +100,7 @@ The resulting `Movement` array has dimensions `Sim × FromArea × ToArea × Age 
 
 ## Age-Varying Movement
 
-Movement rates can vary by age by supplying `UnfishedDist` and/or `ProbStaying` as arrays with an `Age` dimension. A separate movement matrix is fitted for each age class: the matrix for age `a` is fit so that applying it to age `a`'s target unfished distribution reproduces age `a + 1`'s target distribution, chaining the age-specific matrices so the full age-specific distribution profile is realised as fish age through the model. The plus group, and any model where `UnfishedDist` doesn't vary by age, fits to the matrix's own asymptotic distribution instead, since the same matrix is reapplied every time step.
+Movement rates can vary by age by supplying `UnfishedDist` and/or `ProbStaying` as arrays with an `Age` dimension. A separate movement matrix is fitted for each age class: the matrix for age `a` is fit so that applying it to age `a`'s target unfished distribution reproduces age `a + 1`'s target distribution, chaining the age-specific matrices so the full age-specific distribution profile is realised as fish age through the model. The plus group, and any model where `UnfishedDist` does not vary by age, fits to the matrix's own asymptotic distribution instead, since the same matrix is reapplied every time step.
 
 An example application is ontogenetic habitat shift, where juveniles and adults occupy different areas:
 
@@ -156,7 +156,7 @@ See @sec-tech-movement-derivation for the technical details regarding how the mo
 
 ## Supplying a Movement Matrix Directly
 
-As an alternative to specifying `UnfishedDist` and `ProbStaying` and letting `Populate()` derive the movement matrix, the movement matrix can be supplied directly. This is useful when the matrix has been estimated externally (e.g., from a tagging study or a spatially-explicit model).
+As an alternative to specifying `UnfishedDist` and `ProbStaying` and letting [`Populate()`](https://msetool.openmse.com/reference/Populate.html) derive the movement matrix, the movement matrix can be supplied directly. This is useful when the matrix has been estimated externally (e.g., from a tagging study or a spatially-explicit model).
 
 The matrix must have dimensions `Sim × FromArea × ToArea`, optionally extended to `Sim × FromArea × ToArea × Age × Year`. When `Movement` is supplied, the asymptotic unfished distribution is back-calculated from the matrix and assigned to `UnfishedDist`, overwriting any values already present:
 
@@ -173,10 +173,96 @@ Spatial(stock) <- Spatial(Movement = mov)
 
 ## Spatial Effort Allocation {#sec-spatial-effort}
 
-Spatial structure in the `Stock` object defines where fish are. How fishing effort is distributed across areas is controlled by the `Effort` subcomponent of each `Fleet` object, specifically the `Distribution` and `Targeting` slots.
+Spatial structure in the `Stock` object defines where the fish are. Where each fleet fishes is controlled by the `Effort` subcomponent of its `Fleet` object, through the `Targeting`, `ReleaseValue`, `Mode`, and `Distribution` slots.
 
-When `Distribution` is not specified, effort is allocated dynamically each year based on relative exploitable biomass density across areas, with the degree of concentration controlled by the `Targeting` parameter. A value of 0 produces uniform effort allocation regardless of biomass distribution; larger values concentrate effort more strongly in the highest-density area. The default `Targeting` value is 0.8.
+In a model with more than one area, `openMSE` decides at every time step what share of each fleet's effort goes to each area, using a simple rule: *fishers go where they expect good catch rates, and `Targeting` controls how strongly they do so.* This section explains the rule in plain terms with a few worked examples. The equations are given in @sec-tech-historical-effort.
 
-Users can fix effort to a specific spatial allocation by supplying `Distribution` as a `Sim × Year × Area` array, bypassing the dynamic allocation algorithm entirely. Any cells set to a non-`NA` value are treated as fixed overrides and are not modified.
+If you already know where each fleet fished, you can skip the rule entirely by supplying the shares in `Effort@Distribution` as a `Sim × Year × Area` array. Any values you supply are used as they are.
 
-See `?Effort` for full documentation of `Distribution` and `Targeting`, and @sec-tech-historical-effort for the mathematical specification of the spatial effort allocation algorithm. 
+### What the Fleet Looks At
+
+Three things decide how attractive an area is to a fleet:
+
+1. **How many catchable fish are there.** This counts only the fish the fleet's gear catches (its selectivity) and, by default, only those it keeps (its retention). A trawl fleet is not attracted by fish too small for its mesh.
+2. **How big the area is.** The same number of fish spread over a large area gives lower catch rates than the same fish packed into a small area. What matters is the *density* of catchable fish.
+3. **How hard the area is already being fished.** Fish are removed as the time step goes on, so a heavily fished area gives lower catch rates than its starting density suggests. This counts the fishing by *every* fleet in that area, so fleets that share a stock compete for the same fish.
+
+Together these give the **expected catch rate** in each area.
+
+### A Worked Example
+
+Take a stock spread over two areas:
+
+- an **inshore bay** that makes up 20% of the fishing grounds but holds 50% of the fish, and
+- an **offshore area** that makes up the other 80% of the grounds and holds the other 50% of the fish.
+
+Fish in the bay are four times as dense as fish offshore. @fig-spatial-effort-targeting shows how a fleet splits its effort, and the fishing mortality that results, for three values of `Targeting`. Total effort is set so that the average fishing mortality across the grounds is 0.3.
+
+![Share of fishing effort (left) and fishing mortality (right) in the inshore bay and the offshore area, for three values of `Targeting`. The bay is 20% of the fishing grounds and holds 50% of the fish.](images/spatial-effort-targeting.png){#fig-spatial-effort-targeting width=100%}
+
+- **`Targeting = 0`: no targeting.** The fleet ignores where the fish are and spreads its effort evenly over the grounds: 20% in the bay, 80% offshore. Each area is fished at the same rate (F = 0.3 in both). This is what a fleet searching at random would do.
+- **`Targeting = 1` (default): effort follows the fish.** The fleet puts its effort roughly in proportion to where the fish are, so close to half goes to the bay. Because the bay is small, that effort is concentrated, and the bay is fished about three times as hard as offshore (F = 0.67 against 0.21).
+- **`Targeting = 3`: strong targeting.** The fleet crowds into the bay (79% of its effort) and fishes it very hard (F = 1.18), leaving the offshore area lightly fished.
+
+At `Targeting = 1` the bay receives slightly less than half the effort (45%) because fishing it hard thins out the fish there during the time step, which lowers the catch rate the fleet expects.
+
+### Fishing Down a Hot Spot
+
+The more fishing an area receives, the more its catch rate drops, so heavy fishing spreads effort out. @fig-spatial-effort-depletion shows the share of effort in the bay as `Targeting` increases, for a lightly fished and a heavily fished stock.
+
+![Share of fishing effort in the inshore bay as `Targeting` increases. With light fishing, effort moves almost entirely into the bay. With heavy fishing, the bay is fished down and part of the effort stays offshore. Dashed lines mark the bay's share of the fishing grounds (20%) and of the fish (50%).](images/spatial-effort-depletion.png){#fig-spatial-effort-depletion width=100%}
+
+With light fishing, there are plenty of fish in the bay and a fleet with strong targeting moves nearly all of its effort there. With heavy fishing, the bay is fished down quickly and it pays to keep fishing offshore as well. At `Targeting = 6`, a heavily fished bay holds about two-thirds of the effort.
+
+
+### Closed Areas
+
+An area closed to a fleet (`Closure = 0`) receives none of its effort, and that effort is spread over the open areas by the same rule. In the example with `Targeting = 1`, closing the inshore bay sends all of the fleet's effort offshore, and fishing mortality there rises from 0.21 to 0.38. Closing an area does not reduce the total effort, it moves the effort to the remaining open areas.
+
+An area that is open but holds no catchable fish also receives no effort when `Targeting` is above zero.
+
+### Catch-and-Release Fishing
+
+By default only the fish a fleet keeps attract it to an area. This suits commercial fleets, which avoid areas where most of their catch would have to be thrown back. Recreational fishers often value the experience of catching fish, whether they keep them or not.
+
+`ReleaseValue` sets how much a released fish counts compared with a kept one: 0 means released fish count for nothing (the default), and 1 means they count as much as kept fish. @fig-spatial-effort-release shows a recreational fleet with a marine park where every fish must be released. The park makes up 30% of the grounds and holds 30% of the fish.
+
+![Share of a recreational fleet's effort inside a catch-and-release marine park (30% of the grounds and of the fish) for four values of `ReleaseValue`. Outside the park, anglers keep 60% of the fish they catch.](images/spatial-effort-release.png){#fig-spatial-effort-release width=100%}
+
+With `ReleaseValue = 0`, no one fishes in the park, because nothing caught there can be kept. As `ReleaseValue` increases, more anglers fish in the park. At `ReleaseValue = 1`, the park receives 30% of the effort, the same as its share of the fish.
+
+A fleet that keeps nothing anywhere (a pure catch-and-release fleet) is always attracted by the fish it catches, whatever its `ReleaseValue`.
+
+### Large and Small Areas: `Mode`
+
+`Effort@Mode` sets how effort in an area turns into fishing mortality.
+
+- **`"Density"` (default).** Fishing mortality depends on how much effort there is *per unit of area*. Ten boats in a small bay fish it much harder than ten boats spread over a large offshore area. This is the right choice for most fisheries, where gear sweeps or soaks over the grounds.
+- **`"Biomass"`.** Each area is treated as a single fishing ground, such as a bank, a reef, or a set of fish aggregating devices, and fishing mortality depends only on how much effort is spent there, whatever its size. Use this when fish gather at known spots and fishers go straight to them.
+
+The relative size of each area is set in `Spatial@RelativeSize` (see Relative Area Size above).
+
+### Choosing a Value for `Targeting`
+
+| `Targeting` | Behaviour | When to use it |
+|---|---|---|
+| 0 | Effort spread evenly over the grounds | Fleets that search widely or have no information about where fish are |
+| 1 (default) | Effort in proportion to where the fish are | A reasonable starting point for most fleets |
+| 2 to 3 | Effort concentrated in the best areas | Fleets with good information, such as those using sonar or sharing catch reports |
+| 5 or more | Effort moves until catch rates are nearly equal everywhere | An upper limit for highly mobile, well-informed fleets |
+
+When historical effort or catch by area is available, compare the effort shares in `Hist@Distribution` with the observed shares and adjust `Targeting` until they agree. `Targeting` can be a single value, a range sampled for each simulation (for example `c(0.5, 2)`), or vary over time.
+
+### Setting It Up
+
+```{r}
+#| eval: false
+fleet_effort <- Effort(
+  Effort       = effort_df,
+  Targeting    = 1,          # effort follows the fish
+  ReleaseValue = 0,          # only kept fish attract effort
+  Mode         = "Density"   # fishing mortality depends on effort per unit area
+)
+```
+
+To fix the effort shares instead, supply `Distribution` as a `Sim × Year × Area` array. Cells left `NA` are still solved by the rule above; cells given a number are used as-is, and the solved cells are scaled to make up the remainder, so you can fix some areas and let the rest be allocated normally. For a fully fixed distribution, the supplied values should sum to 1 across areas. See [`?Effort`](https://msetool.openmse.com/reference/Effort.html) for the full details.

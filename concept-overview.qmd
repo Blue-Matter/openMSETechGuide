@@ -8,15 +8,17 @@ library(openMSE)
 rnorm(1)
 ```
 
-This part describes how the operating model works: the key concepts, objects, and workflows that sit between the worked examples in [Getting Started](#sec-gettingstarted) and the full mathematical specification in [Technical Details](#sec-techdetails).
+This part provides a conceptual overview of `openMSE`'s key objects and workflows. The full mathematical specifications are given in the next part: [Technical Details](#sec-techdetails).
 
 @sec-schedules describes the common structure used to specify biological and fleet schedules, including the two ways to populate a schedule, the accepted input formats for parameters, and how to supply custom model functions.
 
-@sec-populate describes the `Populate()` function, which expands the compact parameter inputs in an `OM` object into the full arrays used in the simulation.
+@sec-populate describes the [`Populate()`](https://msetool.openmse.com/reference/Populate.html) function, which expands the compact parameter inputs in an `OM` object into the full arrays used in the simulation.
 
-@sec-simulate-project describes how `Simulate()` reconstructs historical dynamics and how `Project()` runs the forward projections for the closed-loop simulation testing of the candidate management procedures.
+@sec-simulate-project describes how [`Simulate()`](https://msetool.openmse.com/reference/Simulate.html) reconstructs historical dynamics and how [`Project()`](https://msetool.openmse.com/reference/Project.html) runs the forward projections for the closed-loop simulation testing of the candidate management procedures.
 
 @sec-advice-implementation describes how an MP's advice is translated into simulated fishing effort and gear changes each management year, and the role of implementation error and compliance (`Imp`) in that process.
+
+@sec-diagnostics describes the checks run on the inputs and the information recorded during `Simulate()` and `Project()`, and how to confirm that each management procedure was implemented as intended.
 
 @sec-complexes explains the concept of stock complexes: the grouping of stocks that share a single observation model and management action, and when and why a complex differs from a single stock.
 

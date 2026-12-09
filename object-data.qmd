@@ -1,8 +1,0 @@
-# The `Data` Object {#sec-objectdata}
-
-```{r}
-#| echo: false
-#| include: false
-library(MSEtool)
-rnorm(5)
-```

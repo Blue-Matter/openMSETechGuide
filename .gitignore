@@ -11,3 +11,6 @@
 .positai
 
 /.luarc.json
+
+# internal-only material 
+/internal/

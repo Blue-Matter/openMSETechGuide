@@ -1,0 +1,159 @@
+---
+aliases:
+  - overview-objects.html
+---
+
+```{r}
+#| echo: false
+#| include: false
+library(MSEtool)
+```
+
+# The Operating Model: Classes and Components {#sec-primaryobjects}
+
+An `OM` object holds everything needed to simulate a fishery. It is built from a hierarchy of S4 objects: the `OM` contains `Stock`, `Fleet`, `Obs`, `Imp`, and `Data` objects, and each of these contains subcomponent objects that hold the parameter values (@fig-om-hierarchy).
+
+This chapter describes what each object represents, which parts are optional, and where to find additional details. Each box in the figure and each row in the tables below links to the help page for that object.
+
+::: {#fig-om-hierarchy}
+
+```{r}
+#| echo: false
+#| output: asis
+cat("```{=html}", readLines("images/om-hierarchy.svg"), "```", sep = "\n")
+```
+
+The objects that make up an `OM`. Solid arrows show required objects and dashed arrows show optional ones. Optional subcomponents of `Stock` and `Fleet` have dashed outlines. Every subcomponent of `Obs`, `Imp`, and `Data` is optional. Select a box to open its help page.
+
+:::
+
+## The `OM` Object
+
+The `OM` object holds the subcomponent objects and the settings that apply to the whole simulation: the number of simulations (`nSim`), historical years (`nYear`), projection years (`pYear`), the final historical year (`CurrentYear`), seasons per year (`Seasons`), the management interval (`Interval`), and any stock complexes (`Complexes`). See [`OM()`](https://msetool.openmse.com/reference/OM.html) for the help documentation.
+
+An `OM` can contain several stocks and several fleets. The subcomponents are stored as follows:
+
+| Slot | Contents |
+|:-----|:---------|
+| `Stock` | one `Stock` object, or a named list with one per stock |
+| `Fleet` | a named list indexed by stock, then by fleet; every stock has the same number of fleets |
+| `Obs` | a named list indexed by stock complex, then by fleet, with optional extra elements for survey indices |
+| `Imp` | a named list indexed by stock complex, then by fleet |
+| `Data` | one `Data` object, or a named list with one per stock complex |
+
+: Subcomponent slots of an `OM` object. {#tbl-om-slots tbl-colwidths="[15,85]"}
+
+@sec-complexes describes stock complexes, and @sec-om-built-in describes the example objects included in `MSEtool`.
+
+## Conventions Shared by All Objects
+
+Three conventions apply across the hierarchy:
+
+1. **Schedules use `Pars`, `Model`, and `MeanAt*` slots** 
+
+    Biological and fleet schedules (length, weight, natural mortality, maturity, fecundity, selectivity, retention) are specified in one of two ways: 
+    - i) supply model parameters in `Pars` (the `Model` is inferred from the parameter names), or
+    - ii) leave `Pars` empty and supply the `MeanAtAge` and/or `MeanAtLength` arrays directly. When only one of the two arrays is available, the other is calculated with the age-length key from the `Length` object. 
+    
+    @sec-schedules describes the input formats and how to write a custom model.
+
+2. **Arrays are indexed by simulation, then age or length class, then year** 
+
+    A schedule such as `MeanAtAge` is a `Sim × Age × Year` array. Only the years in which a value changes need to be supplied, and a single simulation is copied to all `nSim` simulations. @sec-tech-dimensions lists all the array dimensions used in the model.
+
+3. **Objects are populated before the simulation** 
+
+    Most parameters can be given as a single value, a range from which values are sampled for each simulation, or a full array. [`Populate()`](https://msetool.openmse.com/reference/Populate.html) expands them all to complete arrays, which [`Simulate()`](https://msetool.openmse.com/reference/Simulate.html) calls automatically. See @sec-populate.
+
+## `Stock`
+
+A `Stock` object describes the biology of one population. See [`Stock()`](https://msetool.openmse.com/reference/Stock.html) for the help documentation, and @sec-tech-life-history for the equations.
+
+| Subcomponent | Describes | When omitted |
+|:-----|:---------|:------|
+| [`Ages()`](https://msetool.openmse.com/reference/Ages.html) | age classes, time step units, and the plus group | required |
+| [`Length()`](https://msetool.openmse.com/reference/Length.html) | length at age and its variability, and the age-length key | see note below |
+| [`Weight()`](https://msetool.openmse.com/reference/Weight.html) | weight at age and at length | required |
+| [`NaturalMortality()`](https://msetool.openmse.com/reference/NaturalMortality.html) | natural mortality at age or length | required |
+| [`Maturity()`](https://msetool.openmse.com/reference/Maturity.html) | maturity at age or length, and post spawning mortality | required |
+| [`Fecundity()`](https://msetool.openmse.com/reference/Fecundity.html) | egg production at age or length | spawning production equals spawning biomass |
+| [`SRR()`](https://msetool.openmse.com/reference/SRR.html) | stock-recruitment relationship, unfished recruitment, and recruitment deviations | required |
+| [`Spatial()`](https://msetool.openmse.com/reference/Spatial.html) | areas, unfished distribution, and movement | one well mixed area |
+| [`Depletion()`](https://msetool.openmse.com/reference/Depletion.html) | stock depletion at the start or end of the historical period | the stock starts unfished, and final depletion follows from effort and catchability |
+
+: Subcomponents of a `Stock` object. {#tbl-stock-components tbl-colwidths="[24,46,30]"}
+
+`Length` is needed in most operating models. It can be left out only when every schedule is given at age, and when no length composition data are supplied in `OM@Data` or generated by `Obs`.
+
+@sec-spatial describes spatial structure, and @sec-tech-unfished describes how unfished conditions are calculated.
+
+## `Fleet`
+
+A `Fleet` object describes the exploitation of a stock by one fishing fleet. See [`Fleet()`](https://msetool.openmse.com/reference/Fleet.html) for the help documentation, and @sec-tech-fleet-schedules for the equations.
+
+| Subcomponent | Describes | When omitted |
+|:-----|:---------|:------|
+| [`Effort()`](https://msetool.openmse.com/reference/Effort.html) | historical effort, its distribution across areas, and spatial targeting | required |
+| [`Catchability()`](https://msetool.openmse.com/reference/Catchability.html) | gear efficiency, which converts effort to fishing mortality | calculated to match `Depletion@Final` |
+| [`Selectivity()`](https://msetool.openmse.com/reference/Selectivity.html) | probability of capture at age or length | required |
+| [`Retention()`](https://msetool.openmse.com/reference/Retention.html) | probability of retention given capture | all captured fish are retained |
+| [`DiscardMortality()`](https://msetool.openmse.com/reference/DiscardMortality.html) | proportion of discarded fish that die | all discarded fish survive |
+
+: Subcomponents of a `Fleet` object. {#tbl-fleet-components tbl-colwidths="[24,46,30]"}
+
+A `Fleet` object also has three optional array slots: `WeightFleetRetained` and `WeightFleetSelected`, for a fleet whose catch weight at age differs from the stock's, and `Closure`, for spatial closures in the historical period. When omitted, the weights are calculated from the stock and fleet schedules and all areas are open.
+
+@sec-spatial-effort describes how effort is allocated across areas.
+
+## `Obs`
+
+An `Obs` object describes how data are collected from one fleet: the error and bias in each data type. See [`Obs()`](https://msetool.openmse.com/reference/Obs.html) for the help documentation, and @sec-tech-observations for the equations.
+
+| Subcomponent | Used for | Error model |
+|:-----|:---------|:------|
+| [`LifeHistoryObs()`](https://msetool.openmse.com/reference/LifeHistoryObs.html) | `LifeHistory`: growth, weight, natural mortality, maturity, fecundity, and stock-recruitment parameters | bias and CV for each parameter |
+| [`ExploitationObs()`](https://msetool.openmse.com/reference/ExploitationObs.html) | `Exploitation`: selectivity, retention, and discard mortality | bias and CV for each parameter |
+| [`CatchObs()`](https://msetool.openmse.com/reference/CatchObs.html) | `Landings` and `Discards` | lognormal error and bias |
+| [`EffortObs()`](https://msetool.openmse.com/reference/EffortObs.html) | `Effort` | lognormal error and bias |
+| [`IndicesObs()`](https://msetool.openmse.com/reference/IndicesObs.html) | `CPUE` and `Survey` | autocorrelated lognormal error, and the selectivity that defines the index |
+| [`CompObs()`](https://msetool.openmse.com/reference/CompObs.html) | `LandingsAtAge`, `DiscardsAtAge`, `LandingsAtSize`, `DiscardsAtSize`, `SurveyAtAge`, and `SurveyAtSize` | Dirichlet multinomial sampling |
+
+: Subcomponents of an `Obs` object. {#tbl-obs-components tbl-colwidths="[24,46,30]"}
+
+Every subcomponent is optional, and data of a type are generated only when its subcomponent is populated. `Obs` and `OM@Data` work together:
+
+- a data type supplied in `OM@Data` is used as the historical data, and its `Obs` subcomponent is conditioned on it so that projected data have the same error properties (@sec-obsdataconditioning);
+- a data type that is only specified in `Obs` is simulated for both the historical and projection periods (@sec-generatedata).
+
+If both are empty, the model still runs, but MPs receive no data.
+
+## `Imp`
+
+An `Imp` object describes how management advice is applied in practice. When it is omitted, advice is implemented exactly. See [`Imp()`](https://msetool.openmse.com/reference/Imp.html) for the help documentation, and @sec-advice-implementation for how advice is applied.
+
+| Subcomponent | Applies to |
+|:-----|:---------|
+| `TAC` | catch limits: the mean and variability of the catch taken relative to the TAC |
+| `Effort` | effort controls: the mean and variability of the effort used relative to the advised effort |
+| `Size` | changes to selectivity or retention: the fraction of the fleet that adopts a new regulation in the year it changes, with the rest continuing under the previous regulation |
+
+: Subcomponents of an `Imp` object. Each is an [`impslot`](https://msetool.openmse.com/reference/impslot-class.html) object. {#tbl-imp-components tbl-colwidths="[15,85]"}
+
+## `Data` {#sec-primaryobjects-data}
+
+A `Data` object holds fishery data. It is used in two places: as optional observed data in `OM@Data`, and as the object passed to MP functions in the projection period, containing the data generated by the `Obs` model (@sec-overview-data). See [`Data()`](https://msetool.openmse.com/reference/Data.html) for the help documentation.
+
+| Slot | Contents | Generated by |
+|:-----|:---------|:------|
+| [`LifeHistory`](https://msetool.openmse.com/reference/lifehistorydata-class.html) | observed biological parameters, one set per stock | `LifeHistoryObs` |
+| [`Exploitation`](https://msetool.openmse.com/reference/exploitationdata-class.html) | observed selectivity, retention, and discard mortality, per stock and fleet | `ExploitationObs` |
+| [`Reference`](https://msetool.openmse.com/reference/referencedata-class.html) | MSY reference points | the operating model |
+| [`Effort`](https://msetool.openmse.com/reference/effortdata-class.html) | effort by fleet | `EffortObs` |
+| [`Landings`, `Discards`](https://msetool.openmse.com/reference/catchdata-class.html) | landings and dead discards by fleet | `CatchObs` |
+| [`CPUE`, `Survey`](https://msetool.openmse.com/reference/indicesdata-class.html) | abundance indices | `IndicesObs` |
+| [`LandingsAtAge`, `DiscardsAtAge`, `LandingsAtSize`, `DiscardsAtSize`](https://msetool.openmse.com/reference/compdata-class.html) | age and size compositions of landings and dead discards, by fleet | `CompObs` |
+| [`SurveyAtAge`, `SurveyAtSize`](https://msetool.openmse.com/reference/compdata-class.html) | age and size compositions of survey catches, by survey | `CompObs` |
+
+: Data slots of a `Data` object. {#tbl-data-components tbl-colwidths="[30,45,25]"}
+
+A `Data` object also holds metadata (stock name, species, region), the years covered, the last historical year, and a `Misc` list that MPs can use to store values between management intervals (@sec-objectadvice). @sec-objectdata describes the `Data` object in full.

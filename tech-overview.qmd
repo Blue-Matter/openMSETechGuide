@@ -1,8 +1,8 @@
 # Technical Details {#sec-techdetails}
 
-This part gives the full mathematical specification of the `openMSE` modeling framework. Each chapter derives the equations governing one component of the model, defines notation, and documents the assumptions. Cross-references to the relevant conceptual chapters in [Conceptual Details](#sec-om-concepts) are provided for readers who want the higher-level description first.
+This part gives the full mathematical specification of the `openMSE` modelling framework. Each chapter derives the equations governing one component of the model, defines notation, and documents the assumptions. Cross-references to the relevant conceptual chapters in [Conceptual Details](#sec-om-concepts) are provided for readers who want the higher-level description first.
 
-@sec-tech-populate-om describes how parameter arrays are constructed from the input objects, including how stochastic draws are taken and how conditioning data are incorporated.
+@sec-tech-populate-om describes how parameter arrays are constructed from the input objects, including how stochastic draws are taken and how time varying parameters are specified.
 
 @sec-tech-life-history derives growth, maturity, natural mortality, and fecundity-at-age, including the equations for time-varying schedules.
 
@@ -22,4 +22,4 @@ This part gives the full mathematical specification of the `openMSE` modeling fr
 
 @sec-tech-advice-multifleet covers the effort-solving mechanics for a single complex with multiple fleets, including TAC allocation across fleets.
 
-@sec-tech-stock-targeting covers the multi-complex case. **This chapter is a placeholder, to be completed in a future release.**
+@sec-tech-stock-targeting covers the multi-complex case: reconciling TAC/effort advice across complexes sharing a fleet, and resolving each fleet's stock-targeting mix.

@@ -1,0 +1,79 @@
+---
+aliases:
+  - management-procedures.html
+---
+
+# Management Procedures {#sec-managementprocedures}
+
+```{r}
+#| echo: false
+#| include: false
+library(MSEtool)
+rnorm(5)
+```
+
+A management procedure (MP) is an ordinary R function: it takes a `Data` object (@sec-objectdata) and returns an `Advice` object (@sec-objectadvice). The class attribute `mp` is required to allow `openMSE` to recognise the function as an MP:
+
+```{r}
+#| eval: true
+MyMP <- function(Data) {
+  Advice(TAC = mean(Landings(Data) |> Value(), na.rm = TRUE))
+}
+class(MyMP) <- "mp"
+```
+
+Apply `MyMP` to the historical data contained in the `Hist` object:
+
+```{r}
+#| eval: false
+Hist <- Simulate(SingleStockOM, silent = TRUE)
+MyMP(Data(Hist)[[1]][[1]]) # simulation 1, stock 1
+```
+
+## Single-Stock and Multi-Stock MPs (`mp` vs `mmp`) {#sec-mp-mmp}
+
+`openMSE` supports two calling conventions for management procedure functions, distinguished by the class assigned to the MP function object:
+
+| | `mp` (ordinary MP) | `mmp` (multi-stock MP) |
+|---|---|---|
+| Called | Once per stock/complex, per simulation | Once per simulation, across all stocks/complexes together |
+| Input | A single `Data` object | A named list of `Data` objects, one per stock/complex |
+| Output | A single `Advice` object | A named list of `Advice` objects (optionally with an aggregate bag limit) |
+
+## Attributes That Change How an MP Is Called {#sec-mp-attributes}
+
+Five optional function attributes change the default calling behaviour, set directly on the function object:
+
+- **`attr(MyMP, "EverySeason") <- TRUE`**: forces the framework to call the MP at every time step including time steps that are not management time steps under `Interval(OM)`. Needed whenever an MP's advice depends on *which* time step it is called in, not only on accumulated history. The clearest case is a seasonal model (`OM@Seasons > 1`), where an MP referencing a fixed historical baseline (e.g. "last year's Q1 catch") needs to be called every season to return the right season's value, not have one season's answer silently reapplied to the others.
+- **`attr(MyMP, "DataLag") <- value`**: overrides `OM@DataLag` for this MP specifically. Useful for an MP that always needs the complete historical period up to the true last observed year regardless of the OM's general data lag assumption (e.g. a fixed baseline MP like the built-in `CurrentCatch`, @sec-exampleMPs).
+- **`attr(MyMP, "Interval") <- value`**: sets the default management interval for this MP, in years. The built-in reference MPs `refFMSY`, `refMSY`, and `NoFishing` use `Interval = 1`, so they set advice every year whatever the interval in the OM. The interval used for each MP is resolved in this order:
+  1. an element of `Interval(OM)` named for the MP (e.g. `Interval(OM) <- c(2, MyMP = 4)`);
+  2. one time step (`1 / Seasons` years), if the MP has the `EverySeason` attribute;
+  3. the MP's `Interval` attribute;
+  4. the default `Interval(OM)`.
+
+  An MP's own attribute therefore takes precedence over the OM default, but not over an MP specific entry in `Interval(OM)`. See [`Interval()`](https://msetool.openmse.com/reference/Interval.html).
+- **`attr(MyMP, "ByArea") <- TRUE`**: passes data held by area to the MP with their `Area` dimension. By default, catch, effort, and fleet composition data held by area are summed over areas before they are passed to an MP. See the Data by area section of [`data-class`](https://msetool.openmse.com/reference/data-class.html).
+- **`attr(MyMP, "DataOM") <- value`**: requests true operating model quantities, which the MP receives in `Data@Misc$DataOM` (@sec-mp-dataom). For example, `attr(MyMP, "DataOM") <- list(Reference = TRUE)` requests the true reference points, and `attr(MyMP, "DataOM") <- c("Biomass", "Number")` requests the true biomass and numbers.
+
+## When an MP Fails
+
+When an MP raises an error or returns an invalid `Advice` object during [`Project()`](https://msetool.openmse.com/reference/Project.html), the run continues: the failure is recorded in the log of the `MSE` object, and the results for that simulation are set to `NA`. [`DebugMP()`](https://msetool.openmse.com/reference/DebugMP.html) returns the `Data` object the MP was given and the error message, so the failure can be reproduced by calling the MP directly on that `Data` object. See @sec-diagnostics for the other checks to run after a projection.
+
+## Reference and "Perfect Information" MPs {#sec-mp-dataom}
+
+An MP can be given selected *true* operating model quantities (e.g. true biomass, true selectivity, true reference points) in `Data@Misc$DataOM`, in addition to the simulated or observed data. This is how reference or "perfect information" MPs are built, which provide a performance ceiling for comparing more realistic MPs.
+
+The quantities are requested in two ways:
+
+- the `DataOM` attribute of the MP function (@sec-mp-attributes);
+- `OM@Control$DataOM`, which sets quantities for every MP run with that OM, or for named MPs.
+
+An MP receives its named entry in `OM@Control$DataOM` if there is one. Otherwise it receives the quantities in the OM wide setting and in its own attribute combined. See [`?OMControl`](https://msetool.openmse.com/reference/OMControl.html) for the full `DataOM` specification.
+
+## See Also
+
+- @sec-exampleMPs for worked example MPs, including the built-in reference MPs.
+- @sec-objectdata, @sec-objectadvice for the `Data`/`Advice` object references.
+- @sec-advice-implementation for how the returned `Advice` is applied.
+

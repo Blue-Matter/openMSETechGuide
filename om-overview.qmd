@@ -1,0 +1,23 @@
+---
+aliases:
+  - developing-oms.html
+---
+
+# Developing Operating Models {#sec-developOMs}
+
+```{r}
+#| warning: false
+#| message: false
+#| echo: false
+#| include: false
+library(openMSE)
+rnorm(5)
+```
+
+This part covers the practical methods for constructing and conditioning an OM in `openMSE`, depending on what information is available: starting from a built-in template, importing the output of an existing stock assessment, or conditioning directly on data.
+
+@sec-om-built-in describes the library of OMs included in `openMSE` and how to inspect and modify them.
+
+@sec-om-import describes how to import a fitted stock assessment (e.g. Stock Synthesis, BAM, WHAM) as an `openMSE` OM, and how to check that the OM reproduces the assessment.
+
+@sec-om-condition-rcm describes how to use the *Rapid Conditioning Model* (RCM) to condition an operating model directly on observed data. **This chapter is a placeholder until an updated RCM is released**.

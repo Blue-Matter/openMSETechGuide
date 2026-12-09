@@ -1,0 +1,56 @@
+/*-- scss:defaults --*/
+
+// openMSE color palette
+$openmse-navy: #04608F;
+$openmse-mid: #6BA9CB;
+$openmse-band: #A5CAE0;
+$openmse-orange: #EC8E26;
+$openmse-pale: #DFEAF4;
+
+$primary: $openmse-navy;
+$link-color: $openmse-navy;
+$body-color: #2b2b2b;
+
+$navbar-bg: $openmse-navy;
+$navbar-fg: #ffffff;
+$navbar-hl: $openmse-orange;
+
+$sidebar-bg: #ffffff;
+$sidebar-fg: #1b3a4b;
+$sidebar-hl: $openmse-orange;
+
+$code-color: $openmse-navy;
+$code-block-bg: #f6f9fb;
+
+/*-- scss:rules --*/
+
+.sidebar-title {
+  color: $openmse-navy;
+}
+
+h1, h2, h3, h4 {
+  color: $openmse-navy;
+}
+
+h2 {
+  border-bottom: 1px solid $openmse-band;
+  padding-bottom: 0.3em;
+}
+
+a {
+  color: $openmse-navy;
+}
+
+a:hover {
+  color: $openmse-orange;
+}
+
+.sidebar nav[role="doc-toc"] ul > li > a.active,
+.sidebar.sidebar-navigation .active {
+  color: $openmse-orange;
+  font-weight: 600;
+}
+
+div.callout {
+  border-left-color: $openmse-orange;
+}

@@ -6,11 +6,64 @@
 library(MSEtool)
 ```
 
-::: {.callout-note}
-This chapter is a placeholder for a future release covering multi-stock/multi-complex operating models, where more than one complex shares one or more fleets. It will cover:
+This chapter specifies the multi-complex case introduced in @sec-advice-implementation ("Multiple Complexes Sharing a Fleet"): more than one stock complex, each with its own TAC or effort advice, fished by one or more shared fleets. For a single complex, see @sec-tech-advice-singlestock and @sec-tech-advice-multifleet instead.
 
-- How historical stock targeting is estimated from data (`.FitStockTargeting()`) and used to generate stochastic historical/projection targeting trajectories (`.GenerateStockTargeting()`).
-- How fleet-specific targeting weights are jointly solved with effort during `Project()` when TAC or Effort advice is set for multiple complexes sharing a fleet, including cross-complex reconciliation and aggregate (pooled) bag limits.
+## Stock-Targeting Weight $\tau$
 
-For the current single-stock documentation of how management advice is implemented, see @sec-tech-advice-implementation, @sec-tech-advice-singlestock, and @sec-tech-advice-multifleet.
-:::
+A fleet catching several stocks splits its effort across them through a stock-targeting weight $\tau_{\text{st},f,t}$ (stock $\text{st}$, fleet $f$, time step $t$). This is the $\tau$ term in the fishing mortality equation (@sec-tech-historical-f): fishing mortality on stock $\text{st}$ by fleet $f$ is proportional to $q_{\text{st},f,t}\, E_{f,t}\, \tau_{\text{st},f,t}$. The same $\tau$ is used in the spatial allocation of effort (@sec-tech-historical-effort). For an operating model with a single complex, $\tau = 1$ throughout.
+
+## Historical Targeting
+
+In a multi-stock operating model where each stock's historical effort was estimated independently (for example, a two-sex model imported with [`ImportSS()`](https://msetool.openmse.com/reference/ImportSS.html), @sec-om-import-ss3), a fleet's effort must still be a single value in each time step. [`StandardizeEffort()`](https://msetool.openmse.com/reference/StandardizeEffort.html) sets the fleet's effort to the geometric mean of the stock-specific efforts across the active stocks (those with positive effort):
+
+$$E_{f,t} = \exp\!\left(\frac{1}{|\mathcal{A}_{f,t}|}\sum_{\text{st} \in \mathcal{A}_{f,t}} \log E_{\text{st},f,t}\right), \qquad \mathcal{A}_{f,t} = \{\text{st} : E_{\text{st},f,t} > 0\}$$
+
+and calculates the targeting weight that reproduces each stock's original fishing mortality under that effort:
+
+$$\tau_{\text{st},f,t} = \frac{E_{\text{st},f,t}}{E_{f,t}}$$
+
+so that $q_{\text{st},f}\, E_{f,t}\, \tau_{\text{st},f,t} = q_{\text{st},f}\, E_{\text{st},f,t}$ and the historical fishing mortality is unchanged. By construction, $\tau$ has a geometric mean of 1 across the active stocks in each time step, and an inactive stock has $\tau = 0$.
+
+[`FitStockTargeting()`](https://msetool.openmse.com/reference/FitStockTargeting.html) then estimates, from the historical $\tau$ series, the log-scale mean targeting weight of each stock, $\bar{w}_\text{st}$, and the covariance matrix $\Sigma_w$ of the year-to-year log-targeting deviations. These are stored in `OM@StockTargeting@Mean` and `OM@StockTargeting@Covariance`.
+
+## Projection Targeting
+
+In each projection time step where at least one complex sharing a fleet has an active TAC or effort control, the fleet's targeting weights are solved jointly with its effort, as described in the next two sections.
+
+In a time step where no complex sharing the fleet has an active TAC or effort control, the targeting weights in `OM@StockTargeting@Targeting` for that time step are used. Stochastic projection values can be generated with [`GenerateStockTargeting()`](https://msetool.openmse.com/reference/GenerateStockTargeting.html), which draws
+
+$$\boldsymbol{\delta}_t \sim \text{MVN}(\mathbf{0}, \Sigma_w), \qquad \tau_{\text{st},t} = \exp\!\left(\bar{w}_\text{st} - \tfrac{1}{2}\Sigma_{w,\text{st}\,\text{st}} + \delta_{\text{st},t}\right)$$
+
+where the $-\tfrac{1}{2}\Sigma_{w,\text{st}\,\text{st}}$ term is the lognormal bias correction. Deviations are truncated at `TruncSD` standard deviations (default 2), and a stock that was inactive throughout the most recent historical years has $\tau = 0$ for the whole projection.
+
+## Solving the Targeting Mix
+
+When more than one complex shares a fleet and at least one has an active TAC, the targeting mix $\Delta$ (one value per active stock and fleet) and the resulting fleet efforts are found by minimising:
+
+$$-\sum_{f,c} \log\!\left(1 + C_{f,c}(\Delta)\right) \;+\; \sum_{f,c} \lambda^{\text{pen}}_{f,c} \left(\log\tilde\Delta_{f,c} - \log\tilde\Delta^{\text{prev}}_{f,c}\right)^2$$
+
+where the sums are over active fleet and complex combinations, $\tilde\Delta_{f,c}$ is the mean-centred, log-scale targeting weight of fleet $f$ on complex $c$, $\tilde\Delta^{\text{prev}}_{f,c}$ is its value in the previous time step (the last historical value in the first projection time step), and $C_{f,c}(\Delta)$ is the catch fleet $f$ takes from complex $c$ once effort has been determined for the candidate $\Delta$ (see *Combining Efforts Across Complexes* below).
+
+The first term favours the mix that gives the largest catch within the TACs. The second term is a penalty that resists abrupt changes in the mix from one time step to the next. Log-deviations are truncated at `TruncSD` standard deviations of the fitted historical covariance.
+
+The penalty weight $\lambda^{\text{pen}}_{f,c}$ is calculated for each fleet from the variability of its targeting mix over the time series simulated so far, so fleets that historically changed their targeting a lot are allowed to change it more readily. It is scaled by `Effort@StockTargetingLambda`: a value of 0 removes the penalty, and larger values hold the mix closer to its previous value (see [`?Effort`](https://msetool.openmse.com/reference/Effort.html)).
+
+For a fleet whose effort is set directly by effort advice, effort is held at the advised value and only the targeting weights are optimised.
+
+## Combining Efforts Across Complexes
+
+For a given targeting mix, the effort $E_{f,c}$ that fleet $f$ would need to catch exactly the TAC of complex $c$ is found separately for each active complex. These are combined into the single effort the fleet uses:
+
+$$E^*_f = \min_{c} \Big[ \chi_{f,c}\, E_{f,c} + (1-\chi_{f,c})\, \max_{c'} E_{f,c'} \Big]$$
+
+where $\chi_{f,c}$ is `Compliance` (from the corresponding `Imp@TAC` object) for fleet $f$ and complex $c$:
+
+- At $\chi = 1$ for every complex, $E^*_f = \min_c E_{f,c}$: the fleet stops when the first TAC is reached. The most restrictive complex chokes the fleet.
+- At $\chi = 0$, $E^*_f = \max_c E_{f,c}$: the fleet keeps fishing until the last TAC is reached, exceeding the TAC of every more restrictive complex.
+- Intermediate values interpolate between these two cases, complex by complex.
+
+## See Also
+
+- [`?StandardizeEffort`](https://msetool.openmse.com/reference/StandardizeEffort.html), [`?FitStockTargeting`](https://msetool.openmse.com/reference/FitStockTargeting.html), [`?GenerateStockTargeting`](https://msetool.openmse.com/reference/GenerateStockTargeting.html) for full argument documentation.
+- @sec-advice-implementation and @sec-tech-advice-implementation for where this fits in the advice implementation workflow.
+- @sec-tech-historical-f for how $\tau$ enters the fishing mortality calculation.

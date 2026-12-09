@@ -8,7 +8,7 @@
 library(openMSE)
 ```
 
-Reference points are calculated from the operating model during `Simulate`, are stored in `Hist@Reference`, and can be accessed with `Reference(Hist)`.
+Reference points are calculated from the operating model during [`Simulate()`](https://msetool.openmse.com/reference/Simulate.html), are stored in `Hist@Reference`, and can be accessed with `Reference(Hist)`.
 
 Three broad categories of reference points are used:
 
@@ -16,13 +16,13 @@ Three broad categories of reference points are used:
 
 **2. MSY-based reference points:** quantities at or derived from maximum sustainable yield, including $F_\text{MSY}$, $B_\text{MSY}$, $SB_\text{MSY}$, and $SP_\text{MSY}$ (see @sec-tech-refpoints-msy).
 
-**3. Per-recruit and replacement-line reference points:** further $F$-based benchmarks derived from the yield-per-recruit curve and the stock-recruitment replacement line, including $F_{0.1}$, $F_\text{Max}$ (see @sec-tech-refpoints-ypr), and $F_{x\%\text{SPR}}$, $F_\text{Med}$, $F_\text{crash}$, and $\text{SPR}_\text{crash}$ (see @sec-tech-refpoints-spr).
+**3. Per-recruit and replacement-line reference points:** further $F$-based benchmarks derived from the yield-per-recruit curve and the stock-recruitment replacement line, including $F_{0.1}$, $F_\text{Max}$, $F_{x\%\text{SPR}}$, and $F_\text{Med}$ (see @sec-tech-refpoints-ypr), and $F_\text{crash}$ and $\text{SPR}_\text{crash}$ (see @sec-tech-refpoints-spr).
 
-Additional reference points include the mean generation time (MGT), the reference yield under a fixed-$F$ policy, and $B_\text{Low}$ (a rebuilding-based limit reference point used in DFO Canada's Precautionary Approach framework).
+Additional reference points include the mean generation time (MGT), the reference yield under a fixed $F$ policy, and $B_\text{Low}$ (a rebuilding-based limit reference point used in DFO Canada's Precautionary Approach framework).
 
 ## MSY Reference Points
 
-MSY reference points are calculated automatically by `Simulate()` and stored in `Hist@Reference@MSY`. They can also be recalculated at any time using `CalcMSY()`, which takes a `Hist` or `OM` object and returns a `refpointsMSY` object.
+MSY reference points are calculated automatically by [`Simulate()`](https://msetool.openmse.com/reference/Simulate.html) and stored in `Hist@Reference@MSY`. They can also be recalculated at any time using [`CalcMSY()`](https://msetool.openmse.com/reference/CalcMSY.html), which takes a `Hist` or `OM` object and returns a `refpointsMSY` object.
 
 ```{r}
 #| eval: false
@@ -84,7 +84,7 @@ When a stock complex contains more than one stock, `CalcMSY()` finds the single 
 
 ## Per-Recruit and Replacement-Line Reference Points
 
-Six further $F$-based reference points are calculated automatically by `Simulate()` and stored in `Hist@Reference`. They can also be recalculated at any time using `CalcRefPoints()`, which takes a `Hist` or `OM` object:
+Six further $F$-based reference points are calculated automatically by [`Simulate()`](https://msetool.openmse.com/reference/Simulate.html) and stored in `Hist@Reference`. They can also be recalculated at any time using [`CalcRefPoints()`](https://msetool.openmse.com/reference/CalcRefPoints.html), which takes a `Hist` or `OM` object:
 
 ```{r}
 #| eval: false
@@ -108,13 +108,13 @@ SPRcrash(Hist)
 | `FCrash` | Apical $F$ at which the per-recruit replacement line crosses the compensation ratio implied by steepness, i.e. the $F$ beyond which the stock can no longer replace itself.  |
 | `SPRcrash` | The spawning potential ratio at `FCrash` |
 
-`F01` and `FMax` are derived from the yield-per-recruit curve alone and don't require a stock-recruitment relationship. `FMed` and `FCrash`/`SPRcrash` compare the per-recruit replacement line against, respectively, the median historical recruits-per-spawner ratio and the compensation ratio implied by stock-recruitment steepness.
+`F01` and `FMax` are derived from the yield-per-recruit curve alone and do not require a stock-recruitment relationship. `FMed` and `FCrash`/`SPRcrash` compare the per-recruit replacement line against, respectively, the median historical recruits-per-spawner ratio and the compensation ratio implied by stock-recruitment steepness.
 
 ## Reference Yield
 
-The reference yield provides a practical benchmark for comparing MP performance. It is the highest yield (landings or removals) achievable under a fixed-$F$ policy over the projection period, accounting for the actual simulated population trajectory and recruitment variability. 
+The reference yield provides a practical benchmark for comparing MP performance. It is the highest yield (landings or removals) achievable under a fixed $F$ policy over the projection period, accounting for the actual simulated population trajectory and recruitment variability. 
 
-It is computed separately for landings and removals, stored in `Hist@Reference@Landings` and `Hist@Reference@Removals`. Neither is calculated by default; enable them via `SimControl(RefLandings = TRUE)` and/or `SimControl(RefRemovals = TRUE)` passed to `Simulate()`.
+It is computed separately for landings and removals, stored in `Hist@Reference@Landings` and `Hist@Reference@Removals`. Neither is calculated by default; enable them via `SimControl(RefLandings = TRUE)` and/or `SimControl(RefRemovals = TRUE)` passed to [`Simulate()`](https://msetool.openmse.com/reference/Simulate.html).
 
 For seasonal models, the effort pattern from the last complete historical year (all $S$ seasons) is extracted as the baseline. A single scalar multiplier is then optimised to scale all fleets and all seasons simultaneously, preserving the relative seasonal effort distribution while searching over the overall level of fishing pressure.
 
@@ -124,7 +124,7 @@ The mean generation time (MGT) is the mean age of a mature female in the populat
 
 $$\text{MGT} = \frac{\sum_a a \cdot l_a \cdot m_a}{\sum_a l_a \cdot m_a}$$
 
-where $l_a$ is survivorship to age $a$ under natural mortality only and $m_a$ is maturity-at-age. MGT is used as the time unit for the $B_\text{Low}$ calculation below. It is calculated automatically during `Simulate()`, and can be recalculated at any time using `CalcMGT()`:
+where $l_a$ is survivorship to age $a$ under natural mortality only and $m_a$ is maturity-at-age. MGT is used as the time unit for the $B_\text{Low}$ calculation below. It is calculated automatically during [`Simulate()`](https://msetool.openmse.com/reference/Simulate.html), and can be recalculated at any time using [`CalcMGT()`](https://msetool.openmse.com/reference/CalcMGT.html):
 
 ```{r}
 #| eval: false
@@ -144,11 +144,11 @@ Conceptually, if current spawning biomass falls below $B_\text{Low}$, then even 
 
 $B_\text{Low}$ is stored in `Hist@Reference@BLow`. For each simulation and stock, numbers-at-age in the last historical year are scaled by a factor found by numerical search so that projecting forward under zero fishing effort for $\text{HZN} \times \text{MGT}$ years reaches exactly $B_\text{frac} \times SB_\text{MSY}$; this scaling factor applied to the current spawning biomass gives $B_\text{Low}$.
 
-$B_\text{Low}$ is not calculated by default due to its computational cost. Enable it via `SimControl(BLow = TRUE)` passed to `Simulate()`, or compute it directly with `CalcBLow()`
+$B_\text{Low}$ is not calculated by default due to its computational cost. Enable it via `SimControl(BLow = TRUE)` passed to [`Simulate()`](https://msetool.openmse.com/reference/Simulate.html), or compute it directly with [`CalcBLow()`](https://msetool.openmse.com/reference/CalcBLow.html).
 
 ## Per-Recruit Curves
 
-The underlying per-recruit calculations used to derive $F_\text{MSY}$, $F_{0.1}$, $F_\text{Max}$, and $F_\text{crash}$ can be examined directly using `CalcPerRecruit()` and `CalcEquilibrium()`. These are useful for understanding yield curves, plotting SPR against $F$, and diagnosing model behaviour.
+The underlying per-recruit calculations used to derive $F_\text{MSY}$, $F_{0.1}$, $F_\text{Max}$, and $F_\text{crash}$ can be examined directly using [`CalcPerRecruit()`](https://msetool.openmse.com/reference/CalcPerRecruit.html) and [`CalcEquilibrium()`](https://msetool.openmse.com/reference/CalcEquilibrium.html). These are useful for understanding yield curves, plotting SPR against $F$, and diagnosing model behaviour.
 
 ```{r}
 #| eval: false
@@ -186,34 +186,34 @@ F_FMSY(Hist)     # total apical F (summed over fleets) / FMSY
 
 ## Seasonal Models {#sec-concept-refpoints-seasonal}
 
-Seasonal operating models subdivide each calendar year into $S$ seasons with season-specific biology, mortality, and recruitment. Reference points for seasonal models are expressed on an annual scale and follow the same logic as annual models. The `Years` argument to `CalcMSY()`, `CalcRefPoints()`, `CalcPerRecruit()`, and `CalcEquilibrium()` should specify complete calendar years (integers); all seasons within each requested year are used automatically.
+Seasonal operating models subdivide each calendar year into $S$ seasons with season-specific biology, mortality, and recruitment. Reference points for seasonal models are expressed on an annual scale and follow the same logic as annual models. The `Years` argument to [`CalcMSY()`](https://msetool.openmse.com/reference/CalcMSY.html), [`CalcRefPoints()`](https://msetool.openmse.com/reference/CalcRefPoints.html), [`CalcPerRecruit()`](https://msetool.openmse.com/reference/CalcPerRecruit.html), and [`CalcEquilibrium()`](https://msetool.openmse.com/reference/CalcEquilibrium.html) should specify complete calendar years (integers); all seasons within each requested year are used automatically.
 
-### Annual reference points from seasonal dynamics
+### Annual Reference Points from Seasonal Dynamics
 
-All reference point quantities are reported as annual values. $B_\text{MSY}$, $SB_\text{MSY}$, and $SP_\text{MSY}$ represent equilibrium population state at $F_\text{MSY}$; MSY is total annual catch across all seasons. The same applies to the per-recruit and replacement-line reference points ($F_{0.1}$, $F_\text{Max}$, $F_{x\%\text{SPR}}$, $F_\text{crash}$, $\text{SPR}_\text{crash}$), since they're all derived from the same annually-aggregated per-recruit curve as $F_\text{MSY}$.
+All reference point quantities are reported as annual values. $B_\text{MSY}$, $SB_\text{MSY}$, and $SP_\text{MSY}$ represent equilibrium population state at $F_\text{MSY}$; MSY is total annual catch across all seasons. The same applies to the per-recruit and replacement-line reference points ($F_{0.1}$, $F_\text{Max}$, $F_{x\%\text{SPR}}$, $F_\text{crash}$, $\text{SPR}_\text{crash}$), since they are all derived from the same annually-aggregated per-recruit curve as $F_\text{MSY}$.
 
 In a seasonal model, biomass fluctuates within the year as seasonal mortality and recruitment pulses occur and due to growth within the year. The per-recruit framework accounts for this by computing each quantity as a recruitment-weighted average over birth-season cohorts (see @sec-tech-refpoints-seasonal for the full equations).
 
-### Cohorts and birth seasons
+### Cohorts and Birth Seasons
 
 The seasonal recruitment pattern is controlled by `R0` in the `SRR` object: the proportion of annual recruitment entering in season $s_0$ is $\pi_{s_0} = R_{0,s_0} / R_{0,\text{annual}}$. Per-recruit quantities (spawning production, biomass, yield) are computed for each birth season separately and combined using these $\pi_{s_0}$ weights. Full equations are given in @sec-tech-refpoints-seasonal.
 
-### Fecundity and spawning production
+### Fecundity and Spawning Production
 
-`AdjustSeasonalFecundity()` (called automatically during `Simulate()`) scales fecundity-at-age by season in proportion to the seasonal recruitment pattern. This means $\Phi_0$ (unfished spawning production per recruit, the sum of fecundity-weighted survival over all ages and seasons) reflects the actual timing and magnitude of spawning across the year, consistent with whatever recruitment seasonality is specified. SPR $= \Phi_F / \Phi_0$ retains its standard interpretation: the fraction of unfished spawning production per recruit remaining at fishing mortality $F$, regardless of whether spawning is concentrated in one season or distributed across several.
+[`AdjustSeasonalFecundity()`](https://msetool.openmse.com/reference/AdjustSeasonalFecundity.html) (called automatically during [`Simulate()`](https://msetool.openmse.com/reference/Simulate.html)) scales fecundity-at-age by season in proportion to the seasonal recruitment pattern. This means $\Phi_0$ (unfished spawning production per recruit, the sum of fecundity-weighted survival over all ages and seasons) reflects the actual timing and magnitude of spawning across the year, consistent with whatever recruitment seasonality is specified. SPR $= \Phi_F / \Phi_0$ retains its standard interpretation: the fraction of unfished spawning production per recruit remaining at fishing mortality $F$, regardless of whether spawning is concentrated in one season or distributed across several.
 
 ### Interpretation of $F_\text{MSY}$
 
 $F_\text{MSY}$ is the annual apical fishing mortality, the sum of instantaneous rates experienced by the most heavily fished age class across all seasons in a year. This is directly comparable to $F_\text{MSY}$ from an annual model. 
 
-The optimisation scales a peak-season effort scalar, with all other seasons proportional to it via the historical effort pattern; $F_\text{MSY}$ is reported as the corresponding annual total. $F_{0.1}$, $F_\text{Max}$, $F_{x\%\text{SPR}}$, and $F_\text{crash}$ are all reported on this same annual apical-$F$ scale, since they're evaluated over the same grid of annual apical $F$ values.
+The optimisation scales a peak-season effort scalar, with all other seasons proportional to it via the historical effort pattern; $F_\text{MSY}$ is reported as the corresponding annual total. $F_{0.1}$, $F_\text{Max}$, $F_{x\%\text{SPR}}$, and $F_\text{crash}$ are all reported on this same annual apical-$F$ scale, since they are evaluated over the same grid of annual apical $F$ values.
 
 ::: {.callout-note}
-`FMed()` is not currently reliable for seasonal models. It compares the per-recruit replacement line (an annually-aggregated quantity) against the median of the raw historical ratio of recruits to spawning biomass at each season-step, rather than an equivalent annual ratio; the two are on different scales, and `FMed` typically comes out `NA`. 
+[`FMed()`](https://msetool.openmse.com/reference/RefPoint-accessors.html) is not reliable for seasonal models. It compares the per-recruit replacement line (an annually-aggregated quantity) against the median of the raw historical ratio of recruits to spawning biomass at each season-step, rather than an equivalent annual ratio; the two are on different scales, and `FMed` typically comes out `NA`. 
 :::
 
 ## Spatial Models {#sec-concept-refpoints-spatial}
 
-For spatially structured models, reference points are currently calculated using spatially-aggregated parameters and should be interpreted as spatial averages. A spatially-explicit equilibrium approach is planned as a future option.
+For spatially structured models, reference points are calculated using spatially aggregated parameters and should be interpreted as spatial averages.
 
 For full technical details of all reference point calculations, see @sec-tech-refpoints.

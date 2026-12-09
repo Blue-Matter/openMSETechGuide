@@ -14,16 +14,16 @@ If your model has only one fleet, the simpler procedure in @sec-tech-advice-sing
 
 ## TAC Allocation Across Fleets {#sec-tech-advice-multifleet-allocation}
 
-A scalar (stock/complex-total) `TAC` is allocated across fleets using `OM@Allocation`. An MP can instead set `Advice@TAC` as a length-`nFleet` vector to specify each fleet's TAC directly, bypassing `OM@Allocation` entirely.
+A single (complex total) `TAC` is allocated across fleets using `OM@FleetAllocation`. An MP can instead set `Advice@TAC` as a vector of length `nFleet` to specify each fleet's TAC directly, in which case `OM@FleetAllocation` is not used.
 
 ## Solving for Effort {#sec-tech-advice-multifleet-solve}
 
-The model solves jointly for every active fleet's effort (a fleet is "active" if its allocated TAC is positive) on the log scale:
+The fleets fishing a complex share the same vulnerable biomass, so the catch of each fleet depends on the effort of every other fleet. The efforts of all active fleets (those with a positive allocated TAC) are therefore solved jointly, so that each fleet's catch equals its allocated TAC:
 
-1. **Diagonal Newton-Raphson**: each fleet's effort is updated using only its own diagonal sensitivity,
-   $$\log E_f^{(k+1)} = \log E_f^{(k)} + \operatorname{clamp}\!\left(\frac{r_f^{(k)}}{J_{ff}^{(k)} \cdot E_f^{(k)}},\, \pm\log_{10}\right), \qquad r_f = \text{TAC}_f - C_f(E)$$
-   with the diagonal Jacobian $J_{ff}$ estimated by finite difference.
-2. **Full-Jacobian fallback**: whenever the diagonal step fails to reduce the total squared residual across active fleets, a full Newton step is taken instead, estimating the complete cross-fleet Jacobian (capturing how one fleet's effort affects another's realised catch through shared vulnerable biomass) and solving the resulting linear system jointly.
-3. **BFGS fallback** (`stats::optim()`): used only if neither Newton-Raphson variant converges or saturates within `maxIter` (default 100) iterations.
+$$C_f(E_1, \dots, E_{n_f}) = \text{TAC}_f \quad \text{for every active fleet } f$$
 
-**Saturation**: a fleet is declared saturated (its TAC treated as unachievable) when its effort reaches 99% of the hard ceiling `maxEffort` with a persistently positive residual, or when neither the diagonal nor full-Jacobian step improves the fit. In this case the fleet with the largest unresolved residual is considered saturated. Saturated fleets are frozen at their current effort and excluded from further iterations, so one severely depleted stock/fleet combination cannot prevent convergence for the other fleets. Fleets with no TAC constraint at all keep their previous effort (subject to any `Effort`-advice ceiling from @sec-tech-advice-resolve).
+where $C_f$ is the catch of fleet $f$ from the Baranov catch equation (@sec-tech-historical-catch), in the units and catch type of the TAC. The system is solved numerically on the log scale of effort.
+
+Each fleet's effort is bounded above by its effort ceiling: its maximum effort (`Effort@Maximum`) where one is set, the effort at which the fishing mortality cap (`OM@maxF`) is reached otherwise, and never more than any effort advice for that fleet (@sec-tech-advice-resolve). A fleet that cannot catch its TAC even at its ceiling fishes at the ceiling, and its TAC is not caught. The remaining fleets are solved with that fleet's effort fixed, so a severely depleted stock or a TAC that is larger than the stock can support does not affect the solution for the other fleets.
+
+Fleets with no TAC keep their previous effort, subject to any effort advice ceiling.

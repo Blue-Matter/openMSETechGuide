@@ -1,0 +1,197 @@
+# Plotting Simulation Output {#sec-plotting}
+
+```{r}
+#| echo: false
+#| include: false
+library(openMSE)
+```
+
+`openMSE` includes plotting functions for each stage of an MSE: 
+
+1. the operating model before it is simulated;
+2. the simulated historical and projected dynamics; and 
+3. the fishery data the management procedures receive. 
+
+This chapter describes these three groups of functions. The plots of management procedure performance are described in @sec-slick.
+
+The examples in this chapter use the `SingleStockOM` example operating model, simulated with [`Simulate()`](https://msetool.openmse.com/reference/Simulate.html) and projected with [`Project()`](https://msetool.openmse.com/reference/Project.html) using the example management procedures (@sec-exampleMPs):
+
+```{r}
+#| message: false
+Hist <- Simulate(SingleStockOM, silent = TRUE)
+MSE  <- Project(Hist, MPs = ExampleMPs(), silent = TRUE)
+```
+
+## Plotting an Operating Model {#sec-plotting-om}
+
+[`PlotOM()`](https://msetool.openmse.com/reference/PlotOM.html), or `plot()` on an `OM` object, summarises the main contents of an operating model in one figure: length, weight, and natural mortality at age, fishery selectivity with maturity, historical fishing effort, and the stock-recruitment relationship (@fig-plot-om). Panels for spatial structure and stock transitions are added when the operating model has them. The operating model is populated first if required (@sec-populate).
+
+```{r}
+#| label: fig-plot-om
+#| fig-cap: "Summary of the `SingleStockOM` operating model drawn by `PlotOM()`."
+#| fig-width: 9
+#| fig-height: 6
+#| warning: false
+plot(SingleStockOM)
+```
+
+By default, each panel shows the median across simulations, with a shaded band between the quantiles set by `probs`. `Sim` plots a single simulation instead, and `Years` selects the years shown for schedules that change over time.
+
+### Stocks and Fleets
+
+[`PlotStock()`](https://msetool.openmse.com/reference/PlotStock.html) and [`PlotFleet()`](https://msetool.openmse.com/reference/PlotFleet.html) draw every plot for the biological and fishery schedules. Each returns a named list of plots, which is useful for selecting one schedule:
+
+```{r}
+#| label: fig-plot-stock-maturity
+#| fig-cap: "Maturity schedule of the `SingleStockOM` stock, selected from the list returned by `PlotStock()`."
+#| fig-width: 8
+#| fig-height: 4
+#| warning: false
+StockPlots <- PlotStock(SingleStockOM, silent = TRUE)
+names(StockPlots)
+StockPlots$Maturity
+```
+
+Each schedule also has its own function:
+
+- biological schedules: `PlotLength()`, `PlotWeight()`, [`PlotMaturity()`](https://msetool.openmse.com/reference/PlotMaturity.html), `PlotNaturalMortality()`, `PlotFecundity()`, [`PlotSRR()`](https://msetool.openmse.com/reference/PlotSRR.html), and [`PlotSpatial()`](https://msetool.openmse.com/reference/PlotSpatial.html);
+- fishery schedules: [`PlotSelectivity()`](https://msetool.openmse.com/reference/PlotSelectivity.html), `PlotRetention()`, `PlotDiscardMortality()`, [`PlotEffort()`](https://msetool.openmse.com/reference/PlotEffort.html), and `PlotCatchability()`.
+
+These functions accept an `OM`, `Hist`, or `MSE` object, and the `Stock` and `Fleet` functions also accept a bare `Stock` or `Fleet` object. For an `MSE` object, the projected selectivity, retention, and discard mortality curves include any changes made by the management procedures through `Advice` (@sec-objectadvice). Each schedule plot has a `*Curve()` counterpart that draws only the age based curve, with `x = "Length"` to draw it against length instead, e.g. `PlotMaturityCurve(SingleStockOM, x = "Length")` for maturity at length.
+
+@sec-om-built-in uses these functions to show the schedules of the built-in example stocks and fleets.
+
+## Plotting Simulated Dynamics {#sec-plotting-dynamics}
+
+`plot()` on a `Hist` or `MSE` object calls [`PlotDynamics()`](https://msetool.openmse.com/reference/plot_hist.html), which shows numbers, biomass, spawning biomass, and removals over time (@fig-plot-hist):
+
+```{r}
+#| label: fig-plot-hist
+#| fig-cap: "Simulated historical dynamics of `SingleStockOM` drawn by `plot(Hist)`. Lines show the median across simulations and shaded bands the 5th to 95th percentiles."
+#| fig-width: 9
+#| fig-height: 6
+plot(Hist)
+```
+
+Each panel is also available as a separate function:
+
+| Function | Variable |
+|:---------|:---------|
+| `PlotNumber()` | Numbers |
+| `PlotRecruits()` | Recruitment |
+| `PlotBiomass()` | Biomass |
+| [`PlotSBiomass()`](https://msetool.openmse.com/reference/plot_hist.html) | Spawning biomass |
+| `PlotSProduction()` | Spawning production |
+| `PlotVBiomass()` | Vulnerable biomass |
+| [`PlotF()`](https://msetool.openmse.com/reference/plot_hist.html) | Apical fishing mortality |
+| [`PlotLandings()`](https://msetool.openmse.com/reference/plot_hist.html) | Landings |
+| `PlotDiscards()` | Dead discards |
+| `PlotRemovals()` | Landings and dead discards |
+| `PlotInteractions()` | All fish encountered by the gear |
+| `PlotEffort()` | Fishing effort |
+
+: The functions that plot the simulated dynamics of `Hist` and `MSE` objects. {#tbl-plot-dynamics}
+
+These functions share a common set of arguments. `probs` sets the quantiles of the shaded band, `nsim` adds that number of individual simulations as thin lines, and `Years` restricts the years plotted. `PlotBiomass()`, `PlotSBiomass()`, and `PlotSProduction()` plot values relative to unfished (`relative = "B0"`) or to the MSY reference point (`relative = "BMSY"`), and `PlotF()` plots $F/F_\text{MSY}$ with `relative = "FMSY"` (@sec-refpoints):
+
+```{r}
+#| label: fig-plot-hist-sb
+#| fig-cap: "Spawning biomass relative to $SB_\\text{MSY}$ over the historical period, with three individual simulations."
+#| fig-width: 8
+#| fig-height: 4
+PlotSBiomass(Hist, relative = "BMSY", nsim = 3)
+```
+
+### `MSE` Objects
+
+For an `MSE` object, the historical period is drawn in grey and each management procedure in its own colour, with each projection continuing from the last historical year (@fig-plot-mse):
+
+```{r}
+#| label: fig-plot-mse
+#| fig-cap: "Historical and projected dynamics of the example MSE drawn by `plot(MSE)`."
+#| fig-width: 9
+#| fig-height: 6
+plot(MSE)
+```
+
+`byMP = TRUE` draws each management procedure in its own panel, which is clearer when the projections overlap, and `IncHist = FALSE` plots only the projection period:
+
+```{r}
+#| label: fig-plot-mse-sb
+#| fig-cap: "Projected spawning biomass relative to $SB_\\text{MSY}$ for each management procedure."
+#| fig-width: 9
+#| fig-height: 5
+PlotSBiomass(MSE, relative = "BMSY", byMP = TRUE, IncHist = FALSE)
+```
+
+### Several Stocks and Fleets
+
+For operating models with more than one stock or fleet, `byStock` and `byFleet` control how they are shown:
+
+- `byStock = FALSE` draws each stock as its own line, `byStock = TRUE` draws each stock in its own panel, and `byStock = "sum"` sums the stocks into one line. For relative values, the numerator and denominator are summed separately, giving an aggregate ratio such as overall depletion.
+- `byFleet = TRUE` draws each fleet in its own panel, and `byFleet = FALSE` sums the fleets.
+- `Stocks` restricts the plot to some of the stocks, by name or index.
+- `free_y` sets whether panels share the same y axis.
+
+`PlotSBiomass()` and `PlotSProduction()` do not double count a stock complex made up of a female and a male stock when stocks are summed: `byFemale = TRUE` (the default) uses the female stock of each complex (@sec-complexes). For seasonal operating models, `Season` plots one season of each year, and `AggregateYear = TRUE` sums the catch and effort of the seasons in each year.
+
+## Plotting Fishery Data {#sec-plotting-data}
+
+[`PlotData()`](https://msetool.openmse.com/reference/plot_data.html), or `plot()` on a `Data` object, shows all the data in a `Data` object (@sec-objectdata): catch, effort, abundance indices, and composition data (@fig-plot-data). A `Data` object holds one realisation of the data for one stock complex, so the simulated historical data of the first simulation and first stock complex are plotted with:
+
+```{r}
+#| label: fig-plot-data
+#| fig-cap: "Simulated historical fishery data for the first simulation of `SingleStockOM`."
+#| fig-width: 9
+#| fig-height: 6
+plot(Data(Hist)[[1]][[1]])
+```
+
+Shaded bands show the observation error given by the `CV` of each data series (`IncCV = FALSE` removes them). `PlotData()` also accepts an `OM` object, in which case it plots the real data attached to the operating model.
+
+The data series can also be plotted separately: `PlotCPUE()` and `PlotSurvey()` for abundance indices, `PlotLandings()`, `PlotDiscards()`, and `PlotEffort()` for catch and effort, and [`PlotLandingsAtAge()`](https://msetool.openmse.com/reference/plot_comp.html), `PlotLandingsAtSize()`, `PlotDiscardsAtAge()`, `PlotDiscardsAtSize()`, `PlotSurveyAtAge()`, and `PlotSurveyAtSize()` for composition data, drawn as bubble plots.
+
+### Data Diagnostics
+
+Three functions check how the simulated data relate to the operating model:
+
+- [`PlotIndexFit()`](https://msetool.openmse.com/reference/PlotIndexFit.html) compares an abundance index with the population trend it tracks, showing the effect of observation error, autocorrelation, and hyperstability (@fig-plot-indexfit). [`IndexFitTable()`](https://msetool.openmse.com/reference/IndexFitTable.html) gives the matching parameter values.
+- [`PlotConditioning()`](https://msetool.openmse.com/reference/PlotConditioning.html) shows how the observation error parameters were estimated from the real data attached to an operating model (@sec-obsdataconditioning).
+- [`PlotCompShift()`](https://msetool.openmse.com/reference/PlotCompShift.html) checks that a `Shift` set for composition data moves the simulated composition in the intended direction (@sec-tech-observations-comp).
+
+```{r}
+#| label: fig-plot-indexfit
+#| fig-cap: "The simulated survey index of one simulation compared with the population trend it tracks."
+#| fig-width: 8
+#| fig-height: 4
+PlotIndexFit(Hist, type = "Survey")
+```
+
+## Customising and Saving Plots {#sec-plotting-customize}
+
+Because the plotting functions return `ggplot` objects, titles, labels, and themes are changed with the usual `ggplot2` functions, and `patchwork` objects such as the output of `plot()` combine with the `&` operator to apply a change to every panel:
+
+```{r}
+#| eval: false
+PlotSBiomass(MSE, relative = "BMSY") +
+  ggplot2::labs(title = "Spawning biomass relative to SBMSY") +
+  ggplot2::theme_classic()
+
+plot(MSE) & ggplot2::theme_classic()
+```
+
+`ggplot2::ggsave()` saves the last plot, or a plot object, to a file:
+
+```{r}
+#| eval: false
+p <- PlotLandings(MSE, IncHist = FALSE)
+ggplot2::ggsave("landings.png", p, width = 8, height = 5)
+```
+
+## See Also
+
+- [`?plot_hist`](https://msetool.openmse.com/reference/plot_hist.html) for the simulated dynamics plots.
+- [`?plot_schedule`](https://msetool.openmse.com/reference/plot_schedule.html), [`?PlotStock`](https://msetool.openmse.com/reference/PlotStock.html), and [`?PlotFleet`](https://msetool.openmse.com/reference/PlotFleet.html) for the operating model plots.
+- [`?plot_data`](https://msetool.openmse.com/reference/plot_data.html) and [`?plot_comp`](https://msetool.openmse.com/reference/plot_comp.html) for the fishery data plots.
+- @sec-slick for the plots of management procedure performance.
+- @sec-example-mse for the functions that extract the simulated time series as data frames.

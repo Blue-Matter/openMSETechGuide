@@ -22,67 +22,65 @@ If the operating model specifies an initial depletion (`Depletion@Initial`), the
 
 ## Spatial Distribution of Effort {#sec-tech-historical-effort}
 
-Each fleet distributes its total effort across areas using a three-stage model based on exploitable biomass, within-timestep depletion, and spatial targeting behaviour. Total effort for fleet $f$ in time step $t$ is given by `Effort@Effort[s,t]` for simulation $s$.
+Each fleet distributes its total effort across areas according to where it expects the highest catch rates. Total effort for fleet $f$ in time step $t$ is given by `Effort@Effort[s,t]` for simulation $s$, and $D_{f,k,t}$ is the fraction of that effort in area $k$, with $\sum_k D_{f,k,t} = 1$.
 
-### Stage 1: Exploitable Biomass and First-Pass Distribution
+### Effort Intensity and Fishing Mortality
 
-For each fleet $f$ and area $k$, exploitable biomass is summed across stocks and ages:
+The base measure $w_{f,k}$ sets how effort in an area becomes fishing mortality. For `Effort@Mode = "Density"` (default), $w_{f,k} = A_k$, the relative area size (`Spatial@RelativeSize`), and fishing mortality is proportional to effort per unit area, $D_{f,k,t} / A_k$ (@sec-tech-historical-f). Effort spread evenly over space ($D_{f,k,t} = A_k$) gives the same fishing mortality in every area. For `Effort@Mode = "Biomass"`, $w_{f,k} = 1$: each area is a discrete fishing ground and fishing mortality is proportional to $D_{f,k,t}$ regardless of area size.
 
-$$\hat{B}_{f,k,t} = \sum_\text{st} q_{\text{st},f,t} \sum_a N_{a,k,t}\, \bar{W}_{a,f,t}\, v_{a,f,k,t}\, r_{a,f,k,t}$$
+### Catch Rate
 
-where $q_{\text{st},f,t}$ is catchability for stock $\text{st}$ by fleet $f$, $v_{a,f,k,t}$ is selectivity, and $r_{a,f,k,t}$ is retention. 
+The value of the exploitable biomass of stock $\text{st}$ to fleet $f$ in area $k$ is:
 
-By default (`Effort@Mode = "Density"`), $\hat{B}_{f,k,t}$ is divided by the relative area size $s_k$ so that effort is attracted by fish density rather than total abundance in each area, appropriate for non-aggregating species where catchability per unit effort depends on local density, not area-wide biomass. Set `Effort@Mode = "Biomass"` for schooling or aggregating species where total biomass in an area drives fleet behaviour regardless of area size.
+$$b_{\text{st},f,k,t} = q_{\text{st},f,t} \sum_a N_{a,k,t}\, v_{a,f,k,t} \left[ r_{a,f,k,t}\, \bar{W}^{\text{ret}}_{a,f,t} + \nu_{f,t} \left(1 - r_{a,f,k,t}\right) \bar{W}^{\text{sel}}_{a,f,t} \right]$$
 
-The resulting exploitable biomass (or density) signal gives the initial effort allocation based on the ideal free distribution (IFD):
+where $v_{a,f,k,t}$ is selectivity, $r_{a,f,k,t}$ is retention, $\bar{W}^{\text{ret}}$ and $\bar{W}^{\text{sel}}$ are the fleet's retained and selected weights-at-age, and $\nu_{f,t}$ is `Effort@ReleaseValue`, the value of released catch relative to retained catch (default 0). A fleet with $b = 0$ in every area, such as a catch-and-release fleet with $\omega = 0$, uses $\omega = 1$. Stock-fleet-area combinations with `Closure = 0` have $b = 0$.
 
-$$D^{(0)}_{f,k,t} = \frac{\hat{B}_{f,k,t}}{\sum_{k'} \hat{B}_{f,k',t}}$$
+Fishing progressively depletes local biomass within a time step. The mean fraction of biomass available over the time step under fishing mortality $F$ is:
 
-Stock-fleet-area combinations where `Closure = 0` contribute zero biomass to $\hat{B}_{f,k,t}$ for that stock, but other open stocks in the same area still contribute and the fleet may still allocate effort there.
+$$h(F) = \frac{1 - \exp(-F)}{F}$$
 
-### Stage 2: Depletion-Adjusted Utility
+The expected catch rate per unit of effort intensity is:
 
-Within a time step, fishing progressively depletes local biomass. The depletion-adjusted utility uses an exponential depletion discount:
+$$u_{f,k,t} = \frac{1}{w_{f,k}} \sum_\text{st} b_{\text{st},f,k,t}\, h\!\left(F_{\text{st},k,t}\right)$$
 
-$$g(\phi) = \frac{1 - \exp(-\phi)}{\phi}$$
+where $F_{\text{st},k,t}$ is the total apical fishing mortality on stock $\text{st}$ in area $k$ from all fleets in the same time step, capped at $F_{\max}$:
 
-where $\phi_{f,k,t}$ is the local fishing pressure on stock $\text{st}$ by fleet $f$ in area $k$. For density-mode fleets:
+$$F_{\text{st},k,t} = \min\!\left( \sum_{f'} \frac{q_{\text{st},f',t}\, E_{f',t}\, \tau_{\text{st},f',t}\, D_{f',k,t}}{w_{f',k}},\; F_{\max} \right)$$
 
-$$\phi_{\text{st},f,k,t} = \frac{1}{s_k}\left(q_{\text{st},f,t}\, E_{f,t}\, D^{(0)}_{f,k,t} + \sum_{f' \neq f} q_{\text{st},f',t}\, E_{f',t}\, D_{f',k,t-1}\right)$$
+with $\tau$ the stock-targeting multiplier (@sec-tech-stock-targeting).
 
-The second term accounts for inter-fleet competition: pressure from other fleets is included using their effort distribution from the previous time step as a one-step lag. For biomass-mode fleets the $s_k$ denominator is omitted. 
+### Allocation
 
-The depletion-adjusted utility for fleet $f$ in area $k$ is:
+Effort is allocated as:
 
-$$U_{f,k,t} = \sum_\text{st} \hat{B}_{\text{st},f,k,t}\, g(\phi_{\text{st},f,k,t})$$
+$$D_{f,k,t} = \frac{w_{f,k}\, u_{f,k,t}^{\lambda_{f,t}}}{\sum_{k'} w_{f,k'}\, u_{f,k',t}^{\lambda_{f,t}}}$$
 
-normalised to $\tilde{U}_{f,k,t} = U_{f,k,t} / \sum_{k'} U_{f,k',t}$.
+where $\lambda_{f,t} \geq 0$ is `Effort@Targeting`, the elasticity of effort intensity with respect to catch rate:
 
-The function $g(\phi)$ is monotone decreasing from $g(0) = 1$ (no depletion) toward zero as $\phi \to \infty$ (complete depletion), representing the fraction of the initial biomass accessible on average over the time step under continuous fishing.
+- $\lambda = 0$: effort is spread evenly over the open areas in proportion to $w_{f,k}$, regardless of where the fish are.
+- $\lambda = 1$ (default): each area's share of effort is proportional to its exploitable biomass, discounted for the depletion caused by fishing within the time step ($D_{f,k,t} \propto \sum_\text{st} b_{\text{st},f,k,t}\, h(F_{\text{st},k,t})$); with light fishing this is its share of exploitable biomass. For `Effort@Mode = "Density"`, fishing mortality is then proportional to exploitable biomass density.
+- As $\lambda \to \infty$, effort moves to the areas with the highest catch rates until catch rates are equal across all fished areas (the ideal free distribution).
 
-### Stage 3: Softmax Spatial Targeting
+Areas with $u = 0$ receive no effort when $\lambda > 0$. The allocation does not depend on the number of areas: splitting an area into identical parts leaves the effort and fishing mortality in it unchanged.
 
-Empirical effort distributions depart from the IFD due to imperfect information or habit. A softmax function controls the degree of spatial concentration:
+Because $F_{\text{st},k,t}$ depends on the allocations of all fleets, the allocations are solved jointly in each time step by iteration until they no longer change. The final distribution is stored in `Hist@Distribution`.
 
-$$D_{f,k,t} = \frac{\exp(\lambda_{f,t}\, \tilde{U}_{f,k,t})}{\sum_{k'} \exp(\lambda_{f,t}\, \tilde{U}_{f,k',t})}$$
-
-where $\lambda_{f,t} \geq 0$ is the spatial targeting parameter (`Effort@Targeting`). At $\lambda = 0$ effort is distributed uniformly across open areas; as $\lambda \to \infty$ all effort concentrates in the single highest-utility area. By construction, $\sum_k D_{f,k,t} = 1$ for each fleet and time step. The final distribution $D_{f,k,t}$ is stored in `Hist@Distribution`.
-
-Users may bypass the three-stage model entirely by supplying effort distributions directly in `Effort@Distribution`. Where values are provided for a given fleet and time step, they are used as-is in place of the computed $D_{f,k,t}$.
+Users may bypass the allocation by supplying effort distributions directly in `Effort@Distribution`. Values provided for a given fleet, time step, and area are used as-is; the remaining effort is allocated over the other areas, and the fixed values contribute to $F_{\text{st},k,t}$ for all fleets.
 
 ::: {.callout-note}
-## Bio-economic Model
+## Assumptions
 
-The current model uses exploitable biomass as the utility signal, implicitly assuming that the value of catch is proportional to vulnerable biomass (i.e., uniform price across stocks) and that costs are uniform across areas. A future version will incorporate stock-specific prices and area-specific costs so that the utility signal reflects expected profit per unit effort as part of the bio-economic model development.
+The catch rate signal is based on the exploitable biomass, which assumes that the value of the catch is proportional to its weight (the same price for every stock) and that the cost of fishing is the same in every area.
 :::
 
 ## Fishing Mortality {#sec-tech-historical-f}
 
 Area-specific fishing mortality-at-age for each fleet is:
 
-$$F^{\text{int}}_{a,f,k,t} = \min\!\left(\frac{q_{f,t}\, E_{f,t}\, D_{f,k,t}}{s_k},\; F_{\max}\right) \cdot v_{a,f,k,t}$$
+$$F^{\text{int}}_{a,\text{st},f,k,t} = \frac{q_{\text{st},f,t}\, E_{f,t}\, \tau_{\text{st},f,t}\, D_{f,k,t}}{w_{f,k}}\, \kappa_{\text{st},k,t}\, v_{a,f,k,t}$$
 
-for density-mode fleets (`Effort@Mode = "Density"`). For biomass-mode fleets (`Effort@Mode = "Biomass"`) the $s_k$ denominator is omitted. $F_{\max}$ (`OM@maxF`) is a cap preventing unrealistically large fishing mortalities. Three mortality components are derived per fleet:
+where $w_{f,k} = A_k$ for density-mode fleets (`Effort@Mode = "Density"`) and $w_{f,k} = 1$ for biomass-mode fleets (`Effort@Mode = "Biomass"`), and $\tau$ is the stock-targeting multiplier (@sec-tech-stock-targeting). $F_{\max}$ (`OM@maxF`) caps the total apical fishing mortality on each stock in each area: when the sum over fleets of $q\,E\,\tau\,D/w$ exceeds $F_{\max}$, every fleet's value in that area is scaled by $\kappa_{\text{st},k,t} = F_{\max} / \sum_f q\,E\,\tau\,D/w$, and the realised effort is back-calculated; otherwise $\kappa = 1$. Three mortality components are derived per fleet:
 
 1. $F^{\text{ret}}_{a,f,k,t} = F^{\text{int}}_{a,f,k,t} \cdot r_{a,f,k,t}$: retained (landed) mortality
 2. $F^{\text{dis}}_{a,f,k,t} = F^{\text{int}}_{a,f,k,t} \cdot (1 - r_{a,f,k,t}) \cdot m_{a,f,k,t}$: discarded and dead
@@ -130,13 +128,13 @@ where $\xi_{a,t}$ is semelparous mortality (zero for iteroparous species). The p
 
 $$N_{n_\text{age},k,t+1} \mathrel{+}= N_{n_\text{age},k,t}\,\exp(-Z_{n_\text{age},k,t})\,(1 - \xi_{n_\text{age},t})$$
 
-After survival and ageing, fish move among areas according to the movement matrix $\mathbf{M}_{a,t}$, where $M_{k,k',a,t}$ is the probability of moving from area $k$ to area $k'$:
+After survival and ageing, fish move among areas according to the movement matrix $\mathbf{X}_{a,t}$, where $X_{k,k',a,t}$ is the probability of moving from area $k$ to area $k'$:
 
-$$N_{a,k',t+1} = \sum_k N_{a,k,t+1}\, M_{k,k',a,t}$$
+$$N_{a,k',t+1} = \sum_k N_{a,k,t+1}\, X_{k,k',a,t}$$
 
 ## Movement Matrix Derivation {#sec-tech-movement-derivation}
 
-The movement matrix $\mathbf{M}_{a,t}$ is derived from user-supplied targets for the unfished spatial distribution ($d_k$, `UnfishedDist`) and the probability of remaining in each area ($p_k$, `ProbStaying`). The matrix is fitted so that its stationary distribution reproduces $d_k$ and its diagonal elements equal $p_k$.
+The movement matrix $\mathbf{X}_{a,t}$ is derived from user-supplied targets for the unfished spatial distribution ($d_k$, `UnfishedDist`) and the probability of remaining in each area ($p_k$, `ProbStaying`). The matrix is fitted so that its stationary distribution reproduces $d_k$ and its diagonal elements equal $p_k$.
 
 ### Two-area models
 
@@ -152,7 +150,7 @@ $$\mathcal{L} = \sum_k \left[\frac{\log(\hat{d}_k / d_k)^2}{2\,\sigma_d^2}\right
 
 where $\hat{d}_k$ is the asymptotic distribution implied by the optimised matrix, $\hat{p}_k$ is the optimised diagonal element, and $\sigma_d$ (`CVDist`, default 0.1) and $\sigma_p$ (`CVStay`, default 1) control the relative weight on each target. Smaller $\sigma_d$ enforces a tighter fit to the distribution target; smaller $\sigma_p$ enforces a tighter fit to the staying probability target. When `FracOther` strongly constrains the direction of movement it may be impossible to satisfy both targets simultaneously, and these parameters determine which takes priority.
 
-The optimisation is performed independently for each simulation, age class, and year (or seasonal timestep).
+The optimisation is performed independently for each simulation, age class, and year (or seasonal time step).
 
 ## Catch {#sec-tech-historical-catch}
 
@@ -162,7 +160,7 @@ $$C^{\text{ret}}_{a,f,k,t} = N_{a,k,t}\,(1 - \exp(-Z_{a,k,t}))\cdot\frac{F^{\tex
 
 $$C^{\text{dis}}_{a,f,k,t} = N_{a,k,t}\,(1 - \exp(-Z_{a,k,t}))\cdot\frac{F^{\text{dis}}_{a,f,k,t}}{Z_{a,k,t}}$$
 
-Biomass landings and discards are obtained by multiplying by fleet-specific weight-at-age and summing over ages and areas:
+Discards are always dead discards: fish released alive are not included in $C^{\text{dis}}$, because $F^{\text{dis}}$ includes discard mortality. Biomass landings and discards are obtained by multiplying by fleet-specific weight-at-age and summing over ages and areas:
 
 $$\text{Landings}_{f,t} = \sum_a \sum_k C^{\text{ret}}_{a,f,k,t}\,\bar{W}_{a,f,t}$$
 
@@ -175,3 +173,13 @@ $$L_{l,f,t} = \sum_a \sum_k K_{a,l,f,t}\, C^{\text{ret}}_{a,f,k,t}$$
 $$D_{l,f,t} = \sum_a \sum_k K_{a,l,f,t}\, C^{\text{dis}}_{a,f,k,t}$$
 
 If an age-weight key is available instead of an age-length key, the same approach is applied to give catch-at-weight. Results are stored in `Hist@LandingsAtSize` and `Hist@DiscardsAtSize` as nested lists (by stock, then fleet), each array with dimensions `Sim × Class × Year × Area`. 
+
+## Projection Period {#sec-tech-historical-projection}
+
+[`Project()`](https://msetool.openmse.com/reference/Project.html) advances the population with the same equations as the historical period: initial conditions are the numbers-at-age at the end of the historical period, and recruitment, mortality, movement, and catch are calculated as above for every projection time step. The biological and fleet parameters for the projection years are the projection years of the parameter arrays built by [`Populate()`](https://msetool.openmse.com/reference/Populate.html) (@sec-tech-populate-om), so any time variation specified in the operating model continues into the projection.
+
+Three things differ from the historical period:
+
+- **Recruitment deviations** are taken from `SRR@RecDevProj`. These are generated before the projection starts, so every management procedure is tested against the same recruitment deviations.
+- **Fishing effort** is set by the advice of the management procedure: the effort that catches the TAC, or the advised effort, as described in @sec-tech-advice-implementation. Advice stays in effect until the management procedure changes it, and a fleet that has not received TAC or effort advice keeps its effort from the last historical year.
+- **Gear and spatial regulations** returned by the management procedure (selectivity, retention, discard mortality, and closures) replace the corresponding schedules from the time step they are applied.

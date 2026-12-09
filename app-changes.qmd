@@ -1,0 +1,42 @@
+---
+aliases:
+  - z-app-changes_overview.html
+---
+
+# Overview of Major Changes {#sec-changes}
+
+```{r}
+#| echo: false
+#| include: false
+library(MSEtool)
+rnorm(5) 
+```
+
+This appendix is relevant to readers who have worked with `openMSE` in the past and are interested in learning about the technical differences between `openMSE 2.0` and earlier versions of the packages.
+
+The majority of the new developments have occurred in the `MSEtool` package. The most significant changes are the development of new object classes and new accessor and assignment functions related to those objects.
+
+## New Object Classes
+
+@tbl-compare_classes provides an overview of the new object classes, and some examples of the accessor and assignment functions that operate on those objects.
+
+The new object classes have been defined with lowercase names. The accessor and assignment functions use either uppercase for acronyms (e.g., [`OM()`](https://msetool.openmse.com/reference/OM.html)) or regular case (e.g., [`Stock()`](https://msetool.openmse.com/reference/Stock.html)).
+
+The function examples in @tbl-compare_classes are primarily intended for demonstration purposes. In practice, these functions, particularly the assignment functions, may require additional arguments. Consult the help documentation for the respective object class (e.g., [`?OM`](https://msetool.openmse.com/reference/OM.html) ) for further information.
+
+The new object classes and related functions are described in more detail elsewhere in this manual.
+
+| Class | Replaces | Description | Key functions |
+|:------|:---------|:------------|:--------------|
+| `om` | `OM`<br>`MOM` | Operating model. Used for both single and multiple stock and fleet models. | [`OM()`](https://msetool.openmse.com/reference/OM.html): create a new `om` object |
+| `stock` | `Stock` | Biological characteristics of a stock. | [`Stock()`](https://msetool.openmse.com/reference/Stock.html): create a new `stock` object<br>`Stock(OM)`: access the `stock` object in an `om` object<br>`Stock(OM) <- Stock()`: assign a `stock` object to an `om` object |
+| `fleet` | `Fleet` | Exploitation characteristics of a fleet. | [`Fleet()`](https://msetool.openmse.com/reference/Fleet.html): create a new `fleet` object<br>`Fleet(OM)`: access the `fleet` object in an `om` object<br>`Fleet(OM) <- Fleet()`: assign a `fleet` object to an `om` object |
+| `obs` | `Obs` | Observation model used to generate fishery data. | [`Obs()`](https://msetool.openmse.com/reference/Obs.html): create a new `obs` object<br>`Obs(OM)`: access the `obs` object in an `om` object<br>`Obs(OM) <- Obs()`: assign an `obs` object to an `om` object |
+| `imp` | `Imp` | Implementation error applied to the advice produced by management procedures. | [`Imp()`](https://msetool.openmse.com/reference/Imp.html): create a new `imp` object<br>`Imp(OM)`: access the `imp` object in an `om` object<br>`Imp(OM) <- Imp()`: assign an `imp` object to an `om` object |
+| `data` | `Data` | Fishery data. A `data` object contains the data from all fleets, and an `om` object has one `data` object for each stock or stock complex. | [`Data()`](https://msetool.openmse.com/reference/Data.html): create a new `data` object<br>`Data(OM)`: access the `data` object in an `om` object<br>`Data(OM) <- Data()`: assign a `data` object to an `om` object |
+| `mp` | `MP` | Function that takes a `data` object and returns an `advice` object. | `MyMP <- function(Data, ...) Advice()`<br>`class(MyMP) <- 'mp'` |
+| `advice` | `Rec` | Management advice returned by an `mp` function. | [`Advice()`](https://msetool.openmse.com/reference/Advice.html): create a new `advice` object |
+| `hist` | `Hist`<br>`multiHist` | Simulated historical fishery and the information needed for the projections. Used for both single and multiple stock and fleet models. | `Hist(MSE)`: return the `hist` object from an `mse` object, which can be passed to [`Project()`](https://msetool.openmse.com/reference/Project.html) to evaluate additional management procedures |
+| `mse` | `MSE`<br>`MMSE` | All results from the historical and projection periods. Used for both single and multiple stock and fleet models. | Used by the performance metric (`PM_*()`) and summary table functions (@sec-example-mse) |
+
+: The primary new object classes in `openMSE 2.0`, the classes they replace, and examples of their accessor and assignment functions. {#tbl-compare_classes tbl-colwidths="[9,11,35,45]"}

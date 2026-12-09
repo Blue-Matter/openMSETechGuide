@@ -1,0 +1,258 @@
+---
+aliases:
+  - performance.html#sec-performance-slick
+---
+
+# Slick {#sec-slick}
+
+```{r}
+#| echo: false
+#| include: false
+library(openMSE)
+```
+
+[Slick](https://slick.bluematterscience.com/) is an application for exploring and communicating MSE results to scientists, managers, and stakeholders. It shows the performance of the management procedures as boxplots, quilt (table) plots, spider plots, and trade-off plots of the performance metrics (@sec-performance), together with Kobe plots and time series of stock status, catch, or any other metric specified by an analyst. 
+
+Slick runs in R with the `Slick` package (`install.packages("Slick")`), and can also be accessed directly from the [online server](https://shiny.bluematterscience.com/app/slick).
+
+This chapter describes how to convert an `MSE` object into a `Slick` object, how to choose what it shows, how to draw the Slick plots in R, and how to modify and share a `Slick` object. The examples use the example MSE from @sec-plotting:
+
+```{r}
+#| message: false
+Hist <- Simulate(SingleStockOM, silent = TRUE)
+MSE  <- Project(Hist, MPs = ExampleMPs(), silent = TRUE)
+```
+
+## Converting an `MSE` Object {#sec-performance-slick}
+
+[`MSE2Slick()`](https://msetool.openmse.com/reference/MSE2Slick.html) converts an `MSE` object into a `Slick` object:
+
+```{r}
+#| message: false
+#| warning: false
+slick <- MSE2Slick(MSE, Title = "Example MSE", Author = "Your Name")
+```
+
+`Slick::App()` opens the `Slick` object in the Slick App:
+
+```{r}
+#| eval: false
+Slick::App(slick = slick)
+```
+
+## Choosing the Performance Metrics {#sec-slick-pms}
+
+By default, `MSE2Slick()` uses the metrics returned by [`DefaultSlickPMs()`](https://msetool.openmse.com/reference/DefaultSlickPMs.html): 
+
+- mean yield ([`PM_Yield()`](https://msetool.openmse.com/reference/PM.html));
+- yield variability ([`PM_AAVY()`](https://msetool.openmse.com/reference/PM.html));
+- the probability of the Kobe green quadrant ([`PM_Status()`](https://msetool.openmse.com/reference/PM.html)); 
+- and the probability that spawning biomass stays above $0.4\,SB_\text{MSY}$ ([`PM_Safety()`](https://msetool.openmse.com/reference/PM.html) with `Lim = 0.4`). 
+
+The `PMs` argument replaces these with a list of metrics. Each element is one of:
+
+- a `PM_*` function, built in or custom, e.g. `PM_Status`;
+- a list with the function (`PM`), its arguments (`Args`), and optionally the `Code`, `Label`, and `Description` shown in Slick;
+- a call, e.g. `quote(PM_Status(Years = 2030:2039))`.
+
+The `Code`, `Label`, and `Description` default to the `Name` and `Caption` of the `pm` object. Codes must be unique, so give a `Code` when the same function is used more than once, e.g. for short-term and long-term yield:
+
+```{r}
+#| eval: false
+slick <- MSE2Slick(
+  MSE,
+  PMs = list(
+    PM_Status,
+    list(PM = PM_Safety, Args = list(Lim = 0.4), Code = "Safety",
+         Label = "P(SB > 0.4 SBMSY)"),
+    list(PM = PM_Yield, Args = list(Years = PMYears(MSE, "first", n = 10)),
+         Code = "Yield_Short", Label = "Mean yield (first 10 years)"),
+    list(PM = PM_Yield, Args = list(Years = PMYears(MSE, "last", n = 10)),
+         Code = "Yield_Long", Label = "Mean yield (last 10 years)"),
+    list(PM = PM_LandingsAbove, Args = list(Ref = 1500), Code = "Landings1500")
+  )
+)
+```
+
+`BoxplotPMs`, `QuiltPMs`, `SpiderPMs`, and `TradeoffPMs` set different metrics for each plot. The boxplot and quilt plot show the values of each simulation (`Prob` for a probability, `Stat` for a statistic), and the spider and trade-off plots show `Mean`.
+
+## Time Series and Kobe Plots {#sec-slick-timeseries}
+
+`TimeseriesCode` selects the variables of the time series plots, by default $SB/SB_\text{MSY}$, $F/F_\text{MSY}$, and landings. 
+
+The other options are $SB/SB_0$, spawning biomass, removals, and the TAC, or a function that takes an `MSE` object and returns a data frame of values by simulation, year, and MP. `TimeseriesTarget` and `TimeseriesLimit` set the target and limit lines. 
+
+The Kobe plot shows the years in which the MPs are active (`KobeYears`), with the limits of $SB/SB_\text{MSY}$ and $F/F_\text{MSY}$ set by `KobeLimit`; for a model with more than one stock complex, `KobeComplex` selects the complex shown.
+
+## Several Operating Models {#sec-slick-multiple-oms}
+
+A named list of `MSE` objects, one for each operating model tested with the same MPs, is converted into one `Slick` object. `Design` describes how the operating models differ, as a data frame (or list) with one column for each factor of the design and one row for each operating model. Slick then filters the results by the levels of each factor:
+
+```{r}
+#| eval: false
+slick <- MSE2Slick(
+  list(Base = MSE_Base, LowM = MSE_LowM, HighM = MSE_HighM),
+  Design = data.frame(M = c("Base", "Low", "High"))
+)
+```
+
+The `MSE` objects must have the same MPs, number of simulations, number of years, and stock complexes.
+
+## Plotting Slick Results in R {#sec-slick-plots}
+
+The Slick plots are also available as functions, which are useful for reports. Each takes an `MSE` object, a named list of `MSE` objects, or a `Slick` object:
+
+| Function | Plot |
+|:---------|:-----|
+| [`PlotKobe()`](https://msetool.openmse.com/reference/plot_performance.html) | $SB/SB_\text{MSY}$ against $F/F_\text{MSY}$ |
+| [`PlotTradeoff()`](https://msetool.openmse.com/reference/plot_performance.html) | One performance metric against another |
+| [`PlotPMBoxplot()`](https://msetool.openmse.com/reference/plot_performance.html) | Distribution of a performance metric across simulations |
+| [`PlotQuilt()`](https://msetool.openmse.com/reference/plot_performance.html) | Table of the performance metrics by management procedure |
+| [`PlotSpider()`](https://msetool.openmse.com/reference/plot_performance.html) | Performance metrics on a radial plot |
+| [`PlotPMTimeseries()`](https://msetool.openmse.com/reference/plot_performance.html) | Time series of a stock status or catch variable |
+
+: The functions that draw the Slick plots in R. {#tbl-slick-plots}
+
+An `MSE` object is converted with `MSE2Slick()` each time it is plotted, and the `PMs` argument takes the same specifications as `MSE2Slick()`. Converting once and plotting the `Slick` object is faster, and the plots then show any changes made to the `Slick` object (see [Modifying a `Slick` Object](#sec-slick-modify)).
+
+`PlotKobe()` shows the stock status of each management procedure in the years the procedures are active (@fig-slick-kobe):
+
+```{r}
+#| label: fig-slick-kobe
+#| fig-cap: "Kobe plot of the example MSE drawn by `PlotKobe()`."
+#| fig-width: 9
+#| fig-height: 5
+#| warning: false
+PlotKobe(slick)
+```
+
+`PlotTradeoff()` plots one performance metric against another, selected by position or code with `xPI` and `yPI`. With the default metrics, the first is mean yield and the third is the probability of the Kobe green quadrant (@fig-slick-tradeoff):
+
+```{r}
+#| label: fig-slick-tradeoff
+#| fig-cap: "Mean yield against the probability of the Kobe green quadrant, drawn by `PlotTradeoff()`."
+#| fig-width: 7
+#| fig-height: 5
+#| warning: false
+PlotTradeoff(slick, xPI = 1, yPI = 3)
+```
+
+`PlotPMBoxplot()` shows the distribution of a performance metric across the simulations (@fig-slick-boxplot):
+
+```{r}
+#| label: fig-slick-boxplot
+#| fig-cap: "Distribution of mean yield across simulations, drawn by `PlotPMBoxplot()`."
+#| fig-width: 8
+#| fig-height: 5
+#| warning: false
+PlotPMBoxplot(slick, PI = 1)
+```
+
+`PlotSpider()` and `PlotQuilt()` compare all the performance metrics of each management procedure at once, and both need a value of every metric for every management procedure. Yield variability (`PM_AAVY()`) is not defined for `CurrentEffort`, which sets no TAC, so these examples use the other three default metrics:
+
+```{r}
+PMs <- list(
+  PM_Yield,
+  PM_Status,
+  list(PM = PM_Safety, Args = list(Lim = 0.4), Code = "Safety")
+)
+```
+
+```{r}
+#| label: fig-slick-spider
+#| fig-cap: "Performance metrics of each management procedure, drawn by `PlotSpider()` with `byMP = TRUE`. The corners are the metrics in the order given in `PMs`, clockwise from the top: mean yield, the probability of the Kobe green quadrant, and the safety metric. The number in the center is the mean of the three metrics, as a percentage."
+#| fig-width: 9
+#| fig-height: 4
+#| warning: false
+PlotSpider(MSE, PMs = PMs, byMP = TRUE)
+```
+
+`PlotPMTimeseries()` plots one of the time series variables, with its target and limit lines (@fig-slick-timeseries):
+
+```{r}
+#| label: fig-slick-timeseries
+#| fig-cap: "$F/F_\\text{MSY}$ over the historical and projection periods, drawn by `PlotPMTimeseries()`."
+#| fig-width: 9
+#| fig-height: 5
+#| warning: false
+PlotPMTimeseries(slick, PI = "F_FMSY")
+```
+
+`PlotQuilt()` returns an interactive table in an HTML document, with each column shaded from the lowest to the highest value:
+
+```{r}
+#| warning: false
+PlotQuilt(MSE, PMs = PMs)
+```
+
+Arguments passed through `...` go to the matching function of the `Slick` package (e.g. `Slick::plotQuilt()` for `PlotQuilt()`); see the help documentation of those functions for the options.
+
+## Modifying a `Slick` Object {#sec-slick-modify}
+
+A `Slick` object is an S4 object. It holds the metadata of the MSE (`Title`, `Subtitle`, `Author`, `Email`, `Institution`, `Introduction`, and `Date`), the management procedures (`MPs`), the operating models (`OMs`), and one sub-object for each plot type: `Boxplot`, `Kobe`, `Quilt`, `Spider`, `Timeseries`, and `Tradeoff`. Each has an accessor and an assignment function of the same name in the `Slick` package:
+
+```{r}
+Slick::Title(slick)
+Slick::Title(slick) <- "Example MSE: SingleStockOM"
+Slick::Introduction(slick) <- "Results of testing the example management procedures with `SingleStockOM`."
+```
+
+The text slots accept Markdown, and a named list with elements `en`, `es`, `fr`, and `pt` provides the text in more than one language.
+
+### Management Procedures
+
+`MSE2Slick()` takes the codes and labels of the management procedures from their names, and assigns each a colour. `MPCode`, `MPLabel`, and `MPDescription` set them when converting the `MSE` object, or they can be changed afterwards by extracting the `MPs` sub-object, modifying it, and assigning it back:
+
+```{r}
+mps <- Slick::MPs(slick)
+Slick::Metadata(mps)
+```
+
+```{r}
+Slick::Label(mps) <- paste(Slick::Code(mps), "MP")
+Slick::Color(mps) <- hcl.colors(length(Slick::Code(mps)), "Dark 3")
+Slick::MPs(slick) <- mps
+```
+
+`Slick::Preset()` adds preset buttons to the Slick App that select a group of management procedures, e.g. `Slick::Preset(mps) <- list(Baseline = 1:2)`.
+
+### Plot Sub-objects
+
+The performance metrics of each plot are stored in its sub-object, with their codes, labels, and descriptions returned by `Slick::Metadata()`:
+
+```{r}
+quilt <- Slick::Quilt(slick)
+Slick::Metadata(quilt)
+```
+
+The same approach changes the labels and settings of each plot. For example, `Slick::Color()` sets the shading colours of the quilt plot, and `Slick::MinValue()` and `Slick::MaxValue()` set the range of the shading for each performance metric. The sub-object is then assigned back with, e.g., `Slick::Quilt(slick) <- quilt`.
+
+### Checking
+
+`Slick::Check()` checks a `Slick` object for problems. It is good practice to check a `Slick` object after modifying it, and before sharing it:
+
+```{r}
+#| eval: false
+Slick::Check(slick)
+```
+
+## Sharing a `Slick` Object {#sec-slick-share}
+
+A `Slick` object saved to a file with the extension `.slick` can be shared and loaded into the [online Slick App](https://slick.bluematterscience.com/) or opened with `Slick::App()`:
+
+```{r}
+#| eval: false
+saveRDS(slick, "ExampleMSE.slick")
+Slick::App(slick = readRDS("ExampleMSE.slick"))
+```
+
+The file contains the results needed by the plots, not the `MSE` object, so it is much smaller and can be shared with managers and stakeholders who do not use R.
+
+See also the [Slick Object Library](https://slick.bluematterscience.com/articles/DevelopersGuide.html#slick-object-library) for information on how to make the Slick object accessible directly in the online app.
+
+## See Also
+
+- [`?MSE2Slick`](https://msetool.openmse.com/reference/MSE2Slick.html) and [`?DefaultSlickPMs`](https://msetool.openmse.com/reference/DefaultSlickPMs.html) for the conversion.
+- [`?plot_performance`](https://msetool.openmse.com/reference/plot_performance.html) for the Slick plots.
+- The help documentation of the `Slick` package, e.g. `?Slick::Slick` and `?Slick::MPs`, for the structure of a `Slick` object.
+- @sec-performance for the performance metric functions.

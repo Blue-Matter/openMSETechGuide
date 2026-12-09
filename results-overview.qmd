@@ -1,0 +1,21 @@
+---
+aliases:
+  - evaluating-performance.html
+  - perf-overview.html
+---
+
+# Results and Performance {#sec-evaluating-performance}
+
+```{r}
+#| echo: false
+#| include: false
+library(openMSE)
+```
+
+Running an MSE produces a `Hist` object with the simulated historical fishery and an `MSE` object with the simulated outcomes of each management procedure across the operating model simulations. This part describes how to plot these results, how the outcomes are summarised and compared against management objectives with performance metrics, and how the results are presented to managers and stakeholders with Slick.
+
+@sec-plotting describes the plotting functions for operating models, the simulated historical and projected dynamics in `Hist` and `MSE` objects, and the fishery data in `Data` objects, and how to customise and save the plots.
+
+@sec-performance describes the built-in performance metric functions, the `pm` object they return, how to choose the years over which a metric is calculated, and how to write a custom performance metric.
+
+@sec-slick describes how to convert an `MSE` object into a `Slick` object, choose the performance metrics it shows, draw the Slick plots in R, modify a `Slick` object, and share it.

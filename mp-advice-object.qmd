@@ -1,0 +1,92 @@
+---
+aliases:
+  - object-advice.html
+---
+
+# The `Advice` Object {#sec-objectadvice}
+
+```{r}
+#| echo: false
+#| include: false
+library(MSEtool)
+rnorm(5)
+```
+
+Management procedures (MPs) return an `Advice` object: the management regulations to apply from this time step onward. 
+
+This chapter describes the `Advice` object and how to populate it. For how an MP fits into the wider [`Simulate()`](https://msetool.openmse.com/reference/Simulate.html)/[`Project()`](https://msetool.openmse.com/reference/Project.html) workflow and how each regulation is implemented in the population dynamics, see @sec-advice-implementation (concept) and @sec-tech-advice-implementation (full specification, split by model structure). For the `mp`/`mmp` calling conventions, see @sec-mp-mmp.
+
+## Management Regulations Carry Forward
+
+Every slot of [`Advice()`](https://msetool.openmse.com/reference/Advice.html) defaults to unchanged management: an MP only needs to set a slot when it wants to *change* that regulation. 
+
+
+A regulation set in one management time step stays in effect for every subsequent time step until the MP returns a new value for that slot (or, for `TAC`/`Effort`, until no further TAC/Effort constraint applies at all and the fleet reverts to status-quo effort). `Advice()` with no arguments, as returned by the built-in `CurrentEffort` MP, therefore means "change nothing" and represents a management scenario where fishing effort is frozen at the level of the last historical year.
+
+## TAC and Effort
+
+```{r}
+#| eval: false
+Advice(TAC = 1000)                           # single TAC, allocated across fleets
+Advice(TAC = c(Longline = 600, Purse = 400)) # fleet-specific, matched by name
+Advice(Effort = 0.8)                         # 80% of last historical year's effort
+```
+
+- `TAC`: a single value (split across fleets via `FleetAllocation(OM)`), or a vector matched to fleets by name (or by position, if unnamed). `TACType` (`"Removals"`/`"Landings"`) and `TACUnit` (`"Biomass"`/`"Number"`) each default to length 1 applied to every fleet, or can be set per fleet.
+- `Effort`: a single value, a per-fleet vector, or a fleet-by-area matrix (always treated as absolute, regardless of `EffType`). `EffType` is `"Rel"` (relative to the last historical year, default) or `"Abs"` (absolute, in [`Effort()`](https://msetool.openmse.com/reference/Effort.html)'s own units).
+- Setting **both** `TAC` and `Effort` for the same fleet in the same time step, effort is solved to hit the TAC, but capped at the `Effort` value. See @sec-advice-implementation for what happens when the cap binds.
+
+## Closures, Selectivity, Retention, Discard Mortality
+
+- `Closure`: a length-`nArea` vector, or an `nFleet × nArea` matrix for fleet-specific closures. Any value is coerced to `0` (< 0.5) or `1`.
+- `Selectivity`/`Retention`/`DiscardMortality`: a single [`Selectivity()`](https://msetool.openmse.com/reference/Selectivity.html)/[`Retention()`](https://msetool.openmse.com/reference/Retention.html)/[`DiscardMortality()`](https://msetool.openmse.com/reference/DiscardMortality.html) object (applied to every fleet) or an `nFleet`-length list of them, using the same constructors and `Pars`/`Model`/`MeanAtAge`/`MeanAtLength` input forms used to build a `Fleet` object in the first place (@sec-schedules).
+
+## Bag Limits
+
+`BagLimit` (fish per trip), `LimitType` (`"angler"`/`"boat"`), and `ClosureMode` (`"discard"`/`"stop"`) together define a bag-limit regulation. See @sec-advice-implementation for the conceptual picture and @sec-tech-advice-implementation for the full retention-fraction mechanics. When constructing the `Advice` object:
+
+- `BagLimit` is a single value (all fleets), a per-fleet vector, or `NA` in a fleet's position to mean no limit for that fleet specifically.
+- A limit pooled across several stocks for one fleet is declared separately via [`AggregateBagLimit()`](https://msetool.openmse.com/reference/AggregateBagLimit.html), available only to `mmp`-class MPs (@sec-mp-mmp). A stock's own `BagLimit` can still act as a species-specific sub-cap within such a pooled group.
+- [`BagLimitEffect()`](https://msetool.openmse.com/reference/BagLimitEffect.html) reports the resulting trips, fishing-time fraction, and retention fraction by simulation, time step, fleet, and stock. Use it to check the effect of a bag limit on a fleet's effective effort and retention.
+
+## Carrying State Across Time Steps: `Misc`
+
+`Advice@Misc` is the mechanism for an MP that needs to remember something between calls (e.g. a running average it updates, or a flag it set last time it triggered a precautionary rule). 
+
+Whatever is in `Advice@Misc` when the MP returns becomes `Data@Misc` the next time that MP is called, but it **replaces** `Data@Misc` entirely instead of merging into it, so an MP that wants to preserve state needs to start from the incoming `Data@Misc` and add to it, not build a fresh list from scratch, for example:
+
+```{r}
+#| eval: false
+MyMP <- function(Data) {
+  misc <- Misc(Data)                    # start from what was stored last time
+  history <- c(misc$MyHistory, NewValue)
+  advice <- Advice(TAC = mean(history))
+  misc$MyHistory <- history
+  Misc(advice) <- misc                  # becomes Misc(Data) on the next call, in full
+  advice
+}
+```
+
+The framework also sets `Data@Misc$MPName`, `Data@Misc$StockName`, `Data@Misc$AdviceYear`, and `Data@Misc$Interval` automatically on every call, regardless of what the MP itself stored. 
+
+## Extracting Applied Advice from an `MSE` Object
+
+Passing an [`mse-class`](https://msetool.openmse.com/reference/mse-class.html) object as [`Advice()`](https://msetool.openmse.com/reference/Advice.html)'s `TAC` argument returns a tidy data frame of every regulation applied, in every projection time step, for every MP, simulation, and fleet:
+
+```{r}
+#| eval: true
+Hist <- Simulate(SingleStockOM, silent = TRUE)
+MSE  <- Project(Hist, MPs = c("CurrentEffort", "CurrentCatch"), silent = TRUE)
+
+Advice(MSE) |> head()
+```
+
+[`TACs()`](https://msetool.openmse.com/reference/TACs.html) returns just the TAC advice alone, for the common case where only the TAC is needed.
+
+## See Also
+
+- [`?Advice`](https://msetool.openmse.com/reference/Advice.html) for full constructor documentation, including every accepted input form.
+- [`?Selectivity`](https://msetool.openmse.com/reference/Selectivity.html), [`?Retention`](https://msetool.openmse.com/reference/Retention.html), [`?DiscardMortality`](https://msetool.openmse.com/reference/DiscardMortality.html) for the gear-regulation sub-objects.
+- @sec-advice-implementation, @sec-tech-advice-implementation for how each regulation is applied.
+- @sec-mp-mmp for `mp` vs `mmp` calling conventions, and [`AggregateBagLimit()`](https://msetool.openmse.com/reference/AggregateBagLimit.html).
+- @sec-exampleMPs for worked example MPs built from these pieces.

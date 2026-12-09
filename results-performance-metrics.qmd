@@ -1,0 +1,194 @@
+---
+aliases:
+  - performance.html
+  - perf-metrics.html
+---
+
+# Performance Metrics {#sec-performance}
+
+```{r}
+#| warning: false
+#| message: false
+#| echo: false
+#| include: false
+library(openMSE)
+rnorm(5)
+```
+
+Performance metrics (PMs) are the quantitative summaries used to compare management procedures against the objectives set for a fishery. For example, the probability that the stock is above a limit reference point, the mean catch, or the variability of the catch from one management cycle to the next. 
+
+This chapter describes the built-in performance metric functions, the `pm` object they return, and how to write a custom performance metric. @sec-slick describes how the performance metrics are visualised and explored with [Slick](https://slick.bluematterscience.com/).
+
+The examples use an `MSE` object from the example in @sec-example-mse:
+
+```{r}
+#| eval: false
+Hist <- Simulate(SingleStockOM)
+MSE  <- Project(Hist, MPs = ExampleMPs())
+```
+
+## Performance Metric Functions {#sec-performance-functions}
+
+Each built-in performance metric is a function with the prefix `PM_`, which takes an `MSE` object and returns a `pm` object:
+
+```{r}
+#| eval: false
+pm <- PM_Status(MSE)
+pm
+```
+
+[`PM_Status()`](https://msetool.openmse.com/reference/PM.html) is the probability that the stock is neither overfished nor subject to overfishing ($SB > SB_\text{MSY}$ and $F < F_\text{MSY}$), the green quadrant of the Kobe plot. The arguments common to most metrics are:
+
+- `Years`: the calendar years over which the metric is calculated (@sec-performance-years).
+- `Ref`: the reference or threshold value of the objective, e.g. `Ref = 0.5` in [`PM_SBSBMSY()`](https://msetool.openmse.com/reference/PM.html) for the probability that $SB > 0.5\,SB_\text{MSY}$.
+- `Lim`, `Target`, `Reference`: the limit or target of the limit and rebuilding metrics, as a fraction of $SB_\text{MSY}$ (`Reference = "MSY"`, the default) or of unfished spawning biomass (`Reference = "Unfished"`).
+
+## The `pm` Object {#sec-performance-pm}
+
+A [`pm-class`](https://msetool.openmse.com/reference/pm-class.html) object holds three summaries of the metric:
+
+- `Stat`: the statistic itself (e.g. $SB/SB_\text{MSY}$, or the catch), for each simulation, stock, and MP.
+- `Prob`: for each simulation, stock, and MP, the probability of meeting the objective: the proportion of years in `Years` in which the objective is met. `Prob` is always scaled so that higher values are better outcomes.
+- `Mean`: `Prob` averaged over the simulations, for each stock and MP.
+
+A metric with an objective (e.g. $SB > SB_\text{MSY}$) is a *probability*. A metric with no objective (e.g. the mean catch from [`PM_Yield()`](https://msetool.openmse.com/reference/PM.html)) is a *statistic*: its `Prob` is `NA`, and `Mean` is `Stat` averaged over the simulations. The `pm` object also records the `Name` and `Caption` of the metric, the `Ref` value, the `MPs`, and the `Years` it was calculated over.
+
+[`Stat()`](https://msetool.openmse.com/reference/PM-accessors.html), [`Prob()`](https://msetool.openmse.com/reference/PM-accessors.html), and [`Mean()`](https://msetool.openmse.com/reference/PM-accessors.html) return these summaries as data frames:
+
+```{r}
+#| eval: false
+Mean(PM_Status(MSE))
+Stat(PM_Yield(MSE))
+```
+
+## Built-In Metrics {#sec-performance-builtin}
+
+The tables below list the built-in metrics by type. A metric with an objective in the last column is a probability; the others are statistics. See [`?PM`](https://msetool.openmse.com/reference/PM.html) for the arguments of each function, and [`?PM-equations`](https://msetool.openmse.com/reference/PM-equations.html) for the mathematical definition of each metric.
+
+**Stock status**
+
+| Function | Statistic | Objective |
+|---|---|---|
+| [`PM_SBSBMSY()`](https://msetool.openmse.com/reference/PM.html), [`PM_SPSPMSY()`](https://msetool.openmse.com/reference/PM.html) | $SB/SB_\text{MSY}$, $SP/SP_\text{MSY}$ | ratio > `Ref` (default 1) |
+| [`PM_FFMSY()`](https://msetool.openmse.com/reference/PM.html) | $F/F_\text{MSY}$ | ratio < `Ref` (default 1) |
+| [`PM_SBSB0()`](https://msetool.openmse.com/reference/PM.html), [`PM_SPSP0()`](https://msetool.openmse.com/reference/PM.html) | $SB/SB_0$, $SP/SP_0$ | ratio > `Ref` (default 0.2) |
+| [`PM_Status()`](https://msetool.openmse.com/reference/PM.html) | | $SB > SB_\text{MSY}$ and $F < F_\text{MSY}$ (Kobe green) |
+| [`PM_Red()`](https://msetool.openmse.com/reference/PM.html) | | $SB < SB_\text{MSY}$ and $F > F_\text{MSY}$ (Kobe red) |
+| [`PM_Kobe()`](https://msetool.openmse.com/reference/PM.html) | | in the Kobe quadrant given by `Quadrant` |
+| [`PM_MinStatus()`](https://msetool.openmse.com/reference/PM.html) | lowest $SB/SB_\text{MSY}$ (or $SB/SB_0$) over `Years` | |
+
+**Limits and rebuilding**
+
+| Function | Statistic | Objective |
+|---|---|---|
+| [`PM_SBSBlim()`](https://msetool.openmse.com/reference/PM.html), [`PM_SPSPlim()`](https://msetool.openmse.com/reference/PM.html) | $SB/SB_\text{MSY}$ relative to `Lim` | $SB >$ `Lim` $SB_\text{MSY}$ in each year |
+| [`PM_Safety()`](https://msetool.openmse.com/reference/PM.html) | | $SB >$ `Lim` $SB_\text{MSY}$ in every year of `Years` |
+| [`PM_Rebuild()`](https://msetool.openmse.com/reference/PM.html) | | $SB >$ `Target` $SB_\text{MSY}$ in `Year`, for stocks overfished at the end of the historical period |
+
+**Yield**
+
+| Function | Statistic | Objective |
+|---|---|---|
+| [`PM_Yield()`](https://msetool.openmse.com/reference/PM.html), [`PM_Removals()`](https://msetool.openmse.com/reference/PM.html), [`PM_Landings()`](https://msetool.openmse.com/reference/PM.html) | mean catch (removals or landings) | |
+| [`PM_LogYield()`](https://msetool.openmse.com/reference/PM.html) | mean log catch | |
+| [`PM_RelYield()`](https://msetool.openmse.com/reference/PM.html) | mean catch relative to MSY | relative catch > `Ref`, if `Ref` is given |
+
+**Variability and TAC**
+
+| Function | Statistic | Objective |
+|---|---|---|
+| [`PM_AAVY()`](https://msetool.openmse.com/reference/PM.html) | mean relative change in the TAC (or catch) between management cycles | |
+| [`PM_AAVE()`](https://msetool.openmse.com/reference/PM.html) | mean relative change in effort between management cycles | |
+| [`PM_Stability()`](https://msetool.openmse.com/reference/PM.html) | | relative change in the TAC (or catch) ≤ `Threshold` |
+| [`PM_TACLimited()`](https://msetool.openmse.com/reference/PM.html) | | change in the TAC at the limit set by the MP |
+| [`PM_TACAttained()`](https://msetool.openmse.com/reference/PM.html) | catch relative to the TAC | catch ≥ TAC |
+
+The metrics based on spawning biomass have a counterpart, or a `Definition` argument, for spawning production ($SP$; see @sec-tech-historical-spawn). The metrics relative to unfished spawning biomass use the equilibrium unfished level by default, and the dynamic unfished level with `type = "Dynamic"` (@sec-tech-unfished-eq-vs-dyn).
+
+### Stocks and Complexes
+
+The stock status metrics are calculated for each stock complex (@sec-complexes), since $F_\text{MSY}$ is calculated jointly for the stocks in a complex. The catch metrics sum the catch over the stocks in each complex; use `Stocks` to select the stocks instead. In seasonal models, every metric uses annual values: catch summed over the seasons of each calendar year, and stock status in the reference season of each year (@sec-concept-refpoints-seasonal).
+
+## Choosing the Evaluation Years {#sec-performance-years}
+
+By default, a metric is calculated over all projection years in which the MPs are active. Years before `OM@MPStartYear`, when the management advice is set by `OM@InterimAdvice` (@sec-advice-implementation), are excluded.
+
+[`PMYears()`](https://msetool.openmse.com/reference/PMYears.html) returns the calendar years in which the MPs are active, or a window of them, for the `Years` argument. This is the usual way to define short-term and long-term metrics:
+
+```{r}
+#| eval: false
+PMYears(MSE)                    # all years the MPs are active
+PMYears(MSE, "first", n = 10)   # the first 10 years
+PMYears(MSE, "last", n = 10)    # the last 10 years
+PMYears(MSE, Skip = 5)          # all but the first 5 years
+
+PM_Yield(MSE, Years = PMYears(MSE, "first", n = 10))   # short-term yield
+PM_Yield(MSE, Years = PMYears(MSE, "last", n = 10))    # long-term yield
+```
+
+## Several Operating Models {#sec-performance-multiple-oms}
+
+An MSE usually tests the MPs against a set of operating models that represent different hypotheses about the stock and fishery. Pass a `list` of `MSE` objects to a metric to calculate it across all of them: the simulations of every operating model are pooled and treated as one analysis (see [`CombineMSE()`](https://msetool.openmse.com/reference/CombineMSE.html)). To compare performance between operating models, calculate the metric for each `MSE` object separately, or use Slick (@sec-slick-multiple-oms).
+
+```{r}
+#| eval: false
+MSEs <- list(Base = MSE_Base, LowM = MSE_LowM, HighM = MSE_HighM)
+
+PM_Status(MSEs)                 # pooled over the three OMs
+lapply(MSEs, \(x) Mean(PM_Status(x)))   # by OM
+```
+
+## Custom Performance Metrics {#sec-performance-custom}
+
+A custom performance metric can be written as a function that takes an `MSE` object and returns a `pm` object. [`NewPM()`](https://msetool.openmse.com/reference/NewPM.html) builds the `pm` object from a data frame of values by simulation and year, so a custom metric works in the same way as the built-in metrics.
+
+The data frame passed to `NewPM()` has the columns `Sim`, `Stock`, `Year`, `MP`, and `Value`. The extractor functions (e.g. [`Landings()`](https://msetool.openmse.com/reference/catch_timeseries.html), [`SBiomass()`](https://msetool.openmse.com/reference/bio_timeseries.html), [`SB_SBMSY()`](https://msetool.openmse.com/reference/relative_ref.html); see @sec-example-mse) return data frames in this form, with a `Period` column; only the rows of the projection period are used. 
+
+The other arguments of `NewPM()` define the summaries:
+
+- `Name`, `Caption`: the short name and the description of the metric.
+- `Ref` and `Op`: the reference value and the comparison of the objective, e.g. `Ref = 1000` and `` Op = `>` `` for $\text{Value} > 1000$. `Prob` is, for each simulation, the proportion of years in which `Op(Value, Ref)` is `TRUE`, and `Mean` is `Prob` averaged over the simulations. Without `Ref` and `Op`, the metric is a statistic.
+- `Years`: the years to include. Default all projection years.
+- `OM`: the operating model, so that years before `OM@MPStartYear` are excluded.
+
+For example, the probability that the landings are above a threshold:
+
+```{r}
+#| eval: false
+PM_LandingsAbove <- function(object, Ref = 1000, Years = NULL) {
+  df <- Landings(object, byFleet = FALSE, Reduce = FALSE)
+  NewPM(df,
+        Name    = "LandingsAbove",
+        Caption = paste0("P(Landings > ", Ref, ")"),
+        Ref     = Ref,
+        Op      = `>`,
+        Years   = Years,
+        OM      = object@OM)
+}
+class(PM_LandingsAbove) <- "pm"
+
+Mean(PM_LandingsAbove(MSE, Ref = 1500))
+```
+
+Setting the class of the function to `"pm"` marks it as a performance metric function.
+
+A metric that summarises each simulation by a single value, instead of one value per year, returns one row per simulation, stock, and MP. For example, the probability that the lowest $SB/SB_\text{MSY}$ in the projection is above 0.5:
+
+```{r}
+#| eval: false
+PM_MinSB <- function(object, Years = NULL) {
+  df <- SB_SBMSY(object, df = TRUE, Reduce = FALSE)
+  df <- df[df$Period == "Projection", ]
+  df <- dplyr::summarise(dplyr::group_by(df, Sim, Stock, MP),
+                         Value = min(Value), Year = max(Year), .groups = "drop")
+  NewPM(df, Name = "MinSB", Caption = "P(min SB/SBMSY > 0.5)", Ref = 0.5, Op = `>`)
+}
+class(PM_MinSB) <- "pm"
+```
+
+## See Also
+
+- [`?PM`](https://msetool.openmse.com/reference/PM.html), [`?PM-equations`](https://msetool.openmse.com/reference/PM-equations.html), and [`?NewPM`](https://msetool.openmse.com/reference/NewPM.html) for the performance metric functions.
+- @sec-slick for visualising the performance metrics with Slick.
+- @sec-example-mse for the extractor functions used to calculate custom metrics.
+- @sec-refpoints for the reference points used by the stock status metrics.

@@ -1,0 +1,64 @@
+---
+aliases:
+  - conditioning-obs.html
+---
+
+# Conditioning `Obs` Object {#sec-obsdataconditioning}
+
+```{r}
+#| warning: false
+#| message: false
+#| echo: false
+#| include: false
+library(openMSE)
+rnorm(5)
+```
+
+When real observed fishery data is available, attaching it to the `OM` does two things at once: it is used directly as the historical record, and it is used to calibrate how *simulated* data for the same series behave, both in any historical years the real data do not cover and in the projection period, where there are no real data to fall back on. A data type or fleet with no real data is simulated with the parameters specified in `Obs` (@sec-generatedata).
+
+This chapter covers that calibration step conceptually. The full mathematical specification (how bias, error SD, catchability, autocorrelation, and composition sample size/offset are each estimated) is in @sec-tech-observations-conditioning.
+
+## Real Data Always Takes Priority
+
+For any data type and fleet, `openMSE` follows one rule: if real data exists for a given year in `OM@Data`, it is used as is and never overwritten by a simulated value, whether that year falls in the historical or the projection period (the latter matters if, for example, the data used for conditioning extend a little past the end of the historical period). Simulated data is generated only to fill in what real data do not cover.
+
+## What Conditioning Estimates
+
+Attaching real data to `OM@Data` for a given fleet and data type supplies the historical values and also fits the observation-error parameters that control how *simulated* values for that same series behave in the projection period (and in any historical years real data do not cover):
+
+- **Catch and effort**: a per-simulation multiplicative bias and a lognormal error standard deviation, fit by comparing the OM's simulated values against the observed series.
+- **Abundance indices** (CPUE, survey): catchability, observation error standard deviation, lag-1 autocorrelation, and optionally the hyperstability parameter (`SimControl(EstimateBeta = TRUE)`).
+- **Composition data**: per-bin log-offsets and effective sample size, from how observed proportions differ from the true population proportions.
+
+In every case, it uses the *simulated* OM trajectory for each replicate as the reference, so the quality of the fit depends on the OM's historical dynamics already being a reasonable representation of the real fishery (see @sec-simulate-project for how [`Simulate()`](https://msetool.openmse.com/reference/Simulate.html) builds that historical reconstruction in the first place).
+
+## Choosing a Conditioning Period
+
+Each data sub-object's `Years` slot (e.g. `CatchObs@Years`, `IndicesObs@Years`) controls which historical years are used to fit its error parameters, by default all available years. Restrict this when part of the historical record is not representative of what is expected in the future: for example, an early survey design later replaced by a better one, or several years when a fleet's reporting standards changed. The parameters are still applied across the full projection period regardless of which years were used to fit them, so the conditioning window should reflect the observation process you expect to continue.
+
+## Setting It Up
+
+```{r}
+#| eval: false
+om <- OM(
+  Stock = AlbacoreExStock,
+  Fleet = AsympExFleet,
+  Obs   = CatchAndSurveyObs,  # configures simulation for data types without real data
+  Data  = Data(
+    Years    = 1990:2020,
+    Landings = CatchData(Value = landings_array, CV = landings_cv_array),
+    Survey   = IndicesData(Value = survey_array, CV = survey_cv_array)
+  )
+)
+
+Hist <- Simulate(om)
+```
+
+Conditioning happens automatically inside [`Simulate()`](https://msetool.openmse.com/reference/Simulate.html) (controlled by `SimControl(ConditionObs = ...)`, on by default: see @sec-simulate-project) whenever both `OM@Data` and a matching `OM@Obs` sub-object are present for a fleet and data type. 
+
+
+## See Also
+
+- @sec-tech-observations-conditioning for the full mathematical specification of each data type's conditioning.
+- @sec-objectdata for the `Data` object structure.
+- @sec-generatedata for how simulated data (conditioned or not) is generated during [`Simulate()`](https://msetool.openmse.com/reference/Simulate.html)/[`Project()`](https://msetool.openmse.com/reference/Project.html).

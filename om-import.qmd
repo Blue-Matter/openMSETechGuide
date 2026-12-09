@@ -1,0 +1,210 @@
+---
+aliases:
+  - om-import-ss3.html
+  - om-import-bam.html
+---
+
+# Import OM from a Stock Assessment {#sec-om-import}
+
+```{r}
+#| warning: false
+#| message: false
+#| echo: false
+#| include: false
+library(openMSE)
+rnorm(5)
+```
+
+A fitted stock assessment already estimates most of what an operating model needs: the biology of the stock, the selectivity and historical fishing mortality of each fleet, and the historical recruitment. Importing the assessment builds a populated `OM` object whose historical period reproduces the assessment, so the parameters do not need to be specified by hand as in @sec-om-built-in.
+
+Use this chapter when an assessment of the stock exists and you want the operating model to be conditioned on it. If no assessment exists, see @sec-om-condition-rcm for conditioning directly on data.
+
+## Supported Frameworks {#sec-om-import-frameworks}
+
+[`Import()`](https://msetool.openmse.com/reference/Import.html) detects the assessment framework from the object or file path it is given, and calls the importer for that framework:
+
+| Framework | What to pass to `Import()` | Importer |
+|---|---|---|
+| Stock Synthesis (SS3) | Directory containing `Report.sso`, a path to `Report.sso`, or the output of `r4ss::SS_output()` | [`ImportSS()`](https://msetool.openmse.com/reference/ImportSS.html) |
+| Beaufort Assessment Model (BAM) | Name of a stock in the `bamExtras` package, or a list with elements `rdat` and `dat` | [`ImportBAM()`](https://msetool.openmse.com/reference/ImportBAM.html) |
+| Woods Hole Assessment Model (WHAM) | Fitted model returned by `wham::fit_wham()`, or an `.rds`/`.rda` file containing one | [`ImportWHAM()`](https://msetool.openmse.com/reference/ImportWHAM.html) |
+| Fisheries Research Agency State-space Assessment Model (FRASAM) | Fitted `frasam` object, a list of them, or an `.rds`/`.rda` file containing one | [`ImportFRASAM()`](https://msetool.openmse.com/reference/ImportFRASAM.html) |
+| Joint Jack Mackerel model (JJM) | JJM R report file (`*_R.rep`) or the list returned by `ReadJJM()` | [`ImportJJM()`](https://msetool.openmse.com/reference/ImportJJM.html) |
+
+Any other argument to `Import()` (e.g. `Name`, `nSim`, `pYear`, `StockName`) is passed to the importer, so `Import(x, ...)` and calling the importer directly give the same `OM`. The framework-specific arguments are documented on each importer's help page.
+
+An age-structured assessment from any other framework can be imported with [`ImportAssess()`](https://msetool.openmse.com/reference/ImportAssess.html), which every importer above uses to build the `OM` (@sec-om-import-other).
+
+## The Import Workflow {#sec-om-import-workflow}
+
+Importing an assessment has two steps: build the `OM` with `Import()`, then check that it reproduces the assessment with [`CompareImport()`](https://msetool.openmse.com/reference/CompareImport.html):
+
+```{r}
+#| eval: false
+OM <- Import("path/to/SS3/run", Name = "Example Import", nSim = 100, pYear = 30)
+
+Hist <- CompareImport(OM)
+```
+
+`CompareImport()` simulates the historical period, compares the result with the assessment stored in the `OM`, and returns the `Hist` object invisibly. Once the comparison is satisfactory, the same `Hist` object is used for the closed-loop projections, so the historical period does not need to be simulated a second time:
+
+```{r}
+#| eval: false
+MSE <- Project(Hist, MPs = ExampleMPs())
+```
+
+The returned `OM` is fully populated (@sec-populate). It can be modified like any other `OM` before it is simulated: for example, to add observation error (@sec-generatedata), change the management schedule (@sec-advice-implementation), or build alternative operating models that differ from the assessment in one assumption.
+
+## How the Imported OM Reproduces the Assessment {#sec-om-import-construction}
+
+The `OM` is constructed so that its historical dynamics (@sec-tech-historical) reproduce the numbers-at-age, fishing mortality, and catch estimated by the assessment:
+
+- **Biology:** the natural mortality, weight, maturity, and fecundity at age are taken from the assessment, by year where the assessment estimates them by year.
+- **Fleets:** each fleet's apical fishing mortality becomes the fleet's historical `Effort`, with `Catchability@Efficiency = 1`, and its fishing mortality at age relative to the apical value becomes the fleet's `Selectivity`. Years with no fishing use the selectivity of the closest year with fishing.
+- **Initial numbers-at-age:** the numbers-at-age in the first historical year, relative to the unfished equilibrium numbers-at-age, are stored in `SRR@RecDevInit`.
+- **Recruitment:** the historical recruitment deviations (`SRR@RecDevHist`) are the ratio of the assessment recruitment to the recruitment predicted by the stock-recruitment relationship from the spawning output.
+- **Stock-recruitment relationship:** the assessment relationship is used, with the recruitment deviation standard deviation and autocorrelation for the projections taken from the assessment or calculated from the historical deviations (@sec-tech-recdevs).
+
+### Years Without Estimated Recruitment
+
+An assessment does not always estimate recruitment in every historical year. For example, the final years, which are not informed by the data, are often fixed at the stock-recruitment relationship. 
+
+The `OM` generates the recruitment deviations for those years in the same way as for the projection period (@sec-tech-recdevs), so the simulations differ from the assessment, and from each other, in those years and in every quantity that follows from them.
+
+### Process Error {#sec-om-import-procerror}
+
+State-space assessments (e.g. WHAM, FRASAM) estimate process error in the survival of every age class, so the numbers-at-age cannot be reproduced from the fishing and natural mortality alone. The `ProcError` argument sets how this is handled:
+
+- `"none"`: fishing and natural mortality are used as estimated, and the numbers-at-age of the `OM` diverge from the assessment.
+- `"N"`: fishing and natural mortality are used as estimated, and the difference between the assessment numbers-at-age and those predicted from the previous time step is applied as process error in the `OM` numbers-at-age. Numbers-at-age, catch-at-age, and fishing mortality are all reproduced. Process error in the projection years is generated with the standard deviation and autocorrelation estimated by the assessment, or calculated from the historical deviations.
+- `"M"`: natural mortality is adjusted so that the total mortality implied by the assessment numbers-at-age is reproduced. Fishing mortality is unchanged, so the catch differs from the assessment.
+- `"MF"`: as `"M"`, with fishing mortality also adjusted so that the catch-at-age matches the assessment. Both numbers-at-age and catch-at-age are reproduced.
+
+Each importer sets a default that suits its framework: `"N"` for FRASAM, `"none"` for JJM (whose numbers-at-age follow deterministic survival), and, for WHAM, `"N"` when the model has random effects on all ages and `"none"` otherwise.
+
+## Checking the Import {#sec-om-import-compare}
+
+The historical dynamics of an imported `OM` should match the assessment closely. A mismatch points to a problem with the import or to a structural difference between the assessment and the `openMSE` operating model. Resolve any mismatch before using the `OM` for MSE: the historical period is common to every MP tested, so a biased reconstruction biases every comparison in the same way.
+
+`CompareImport()` takes the imported `OM` (or a `Hist` object from `Simulate(OM)`) and compares each quantity reported by the assessment, by stock and fleet:
+
+- `Number`: numbers-at-age.
+- `SBiomass`, `SProduction`, `Biomass`: spawning biomass, spawning production, and total biomass.
+- `Recruits`: recruitment.
+- `Landings`, `Discards`: landings and dead discards by fleet, in biomass or numbers.
+- `F`: total apical fishing mortality.
+
+The absolute relative error (%) is calculated for each year. By default, a plot is printed only for a quantity whose error exceeds `thresh` (1%) in any year; set `plot = TRUE` to print every plot, and `save_plots = TRUE` to save them as PNG files in `outdir`:
+
+```{r}
+#| eval: false
+Hist <- CompareImport(OM, plot = TRUE, save_plots = TRUE, outdir = "figures/import")
+```
+
+Years that depend on recruitment deviations generated by the `OM` (see above) are not given an error. The plots still show the `OM` values in those years.
+
+## Units {#sec-om-import-units}
+
+- **Numbers:** the scale of the population numbers (e.g. thousands of fish) is set by `R0Units` in `ImportSS()` and by `NumberUnits` in `ImportWHAM()`, `ImportFRASAM()`, `ImportJJM()`, and `ImportAssess()`. It sets `SRR@Units`, and therefore the units of every biomass quantity (see `SRR()`).
+- **Length and weight:** `ImportSS()` uses `LengthUnits` and `WeightUnits`, and `ImportWHAM()` and `ImportAssess()` use `WeightUnits`. 
+- **Catch:** `ImportBAM()` reads the units of each fleet's landings and discards from the BAM output, and `UnitsLandings`/`UnitsDiscards` override them. In `ImportSS()`, `CatchUnits = "SS3"` (default) keeps each fleet's catch in the units used by SS3 (biomass or numbers), and `CatchUnits = "Biomass"` imports every fleet's catch in biomass, which is needed when a TAC for several fleets is set in biomass or an MP needs catch in biomass.
+
+## Observed Data {#sec-om-import-data}
+
+Most importers also import the observed catch and abundance indices of the assessment into `OM@Data` (`incData = TRUE` by default), with the observation error conditioned on the fit of the assessment (@sec-obsdataconditioning). 
+
+These data are passed to the MPs in place of simulated data for the historical period. See @sec-objectdata for the structure of the `Data` object, and run [`CheckCatch()`](https://msetool.openmse.com/reference/CheckCatch.html) on an imported `OM` to check that the catch data are in consistent units.
+
+## Examples
+
+The examples below show the features specific to each framework. The workflow is the same in every case: `Import()`, then `CompareImport()`.
+
+### Stock Synthesis {#sec-om-import-ss3}
+
+```{r}
+#| eval: false
+OM <- Import(
+  "path/to/SS3/run",
+  Name       = "Example SS3 Import",
+  StockName  = "ExampleStock",
+  FleetNames = c("Commercial", "Recreational")
+)
+
+Hist <- CompareImport(OM)
+```
+
+Supported SS3 models have one area, one growth pattern, one platoon, and one settlement event.
+
+- **Stocks:** one `Stock` is created for each sex in the SS3 model. In a two-sex model, both sexes recruit from the female spawning production (`SRR@SPFrom`; see @sec-complexes), and each receives its SS3 share of recruitment. SS3 age-specific hermaphroditism is imported as `OM@Herm`.
+- **Fleets:** one `Fleet` is created for each SS3 fishing fleet. `FleetNames` labels them; otherwise the SS3 fleet names are used.
+- **Multiple runs:** a vector of SS3 directories (e.g. a set of bootstrap or MCMC runs) imports one run per simulation, and `nSim` is set to the number of runs. With one run, every simulation has the same biology and historical dynamics, and differs only in the stochastic processes of the projection period.
+
+[`ImportSSReport()`](https://msetool.openmse.com/reference/ImportSSReport.html) reads the SS3 output without building an `OM`. Its result can be passed to `Import()`, which avoids reading the files again when the SS3 model is also inspected directly.
+
+### Beaufort Assessment Model {#sec-om-import-bam}
+
+BAM assessments of many US South Atlantic and Gulf of Mexico stocks are available in the [`bamExtras`](https://github.com/Nikolai-Klibansky/bamExtras) package (`pak::pkg_install("nikolaifish/bamExtras")`), so these can be imported by name:
+
+```{r}
+#| eval: false
+ListBAMStocks()
+
+OM <- Import("RedSnapper")
+Hist <- CompareImport(OM)
+```
+
+For a model not in `bamExtras`, pass a list with the BAM output objects `rdat` and `dat`.
+
+BAM reports fishing mortality for retained (landings) fleets and discard fleets separately. A discard fleet matched to a retained fleet (by name, or with `DiscFleets`) is combined with that fleet, and its discards are modelled with the fleet's retention and discard mortality. 
+
+A discard fleet with no matching retained fleet becomes a separate `OM` fleet with no retention and a discard mortality of 1. Run [`GetBAMFleetNames()`](https://msetool.openmse.com/reference/BAMFleetNames.html) before importing an unfamiliar assessment to see how its fleets will be classified. `DiscMortDF` overrides the discard mortality rate by fleet and year, and `DiscSelFleets`/`RetSelFleets` select an alternative BAM selectivity for a fleet.
+
+Survey indices in the BAM output become `Survey` indices in `OM@Data`, with the selectivity reported by BAM. Where BAM reports no selectivity for a survey, full selection at all ages is assumed and a warning is given.
+
+### WHAM {#sec-om-import-wham}
+
+A fitted WHAM model is imported directly, or from a saved file:
+
+```{r}
+#| eval: false
+fit <- wham::fit_wham(input)
+OM <- Import(fit, StockName = "ExampleStock", NumberUnits = 1000)
+Hist <- CompareImport(OM)
+```
+
+WHAM models with one stock, one region, and one season are supported. With random effects on recruitment only, the `OM` reproduces the WHAM numbers-at-age directly. With random effects on all ages, the process error is imported as described in @sec-om-import-procerror, and process error in the projection years has the standard deviation and autocorrelation estimated by WHAM.
+
+### General Import Function {#sec-om-import-other}
+
+`ImportAssess()` builds an `OM` from the estimates of any age-structured assessment. For an annual, single-stock assessment, the estimates are supplied as matrices by age and year (with ages and years as the `dimnames`), and fishing mortality as an array by age, year, and fleet:
+
+```{r}
+#| eval: false
+OM <- ImportAssess(
+  NAA   = NAA,    # numbers-at-age [Age, Year]
+  FAA   = FAA,    # fishing mortality-at-age [Age, Year, Fleet]
+  MAA   = MAA,    # natural mortality-at-age
+  WAA   = WAA,    # weight-at-age
+  MatAA = MatAA,  # maturity-at-age
+  SRR   = list(Model = "BevertonHolt", h = 0.75, R0 = 1500, phi0 = 0.012),
+  SpawnTimeFrac = 0.5,
+  WeightUnits   = "kg",
+  NumberUnits   = 1000,
+  Framework     = "Custom Assessment",
+  StockName     = "ExampleStock",
+  FleetNames    = c("Trawl", "Longline")
+)
+
+Hist <- CompareImport(OM)
+```
+
+Optional arguments supply the fecundity-at-age, the fleet weight-at-age, the predicted catch-at-age, and the spawning output and recruitment reported by the assessment, which `CompareImport()` uses in the comparison. Observed catch and indices are added with `Data`.
+
+For assessments with several stocks, seasonal time steps, several areas, length-based selectivity or retention, or simulation-specific values, the estimates are passed as a named list of arrays (`x`), described in [`?ImportAssess`](https://msetool.openmse.com/reference/ImportAssess.html).
+
+## See Also
+
+- [`?Import`](https://msetool.openmse.com/reference/Import.html), [`?CompareImport`](https://msetool.openmse.com/reference/CompareImport.html), and [`?ImportAssess`](https://msetool.openmse.com/reference/ImportAssess.html) for the general workflow, and the help page of each importer for its framework-specific arguments.
+- @sec-om-built-in for building an OM by hand.
+- @sec-om-condition-rcm for conditioning directly on data without a prior assessment.
+- @sec-complexes for how multi-stock (e.g. two-sex) operating models are managed jointly.

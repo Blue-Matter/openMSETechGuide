@@ -1,0 +1,142 @@
+---
+aliases:
+  - example-mps.html
+---
+
+# Example Management Procedures {#sec-exampleMPs}
+
+```{r}
+#| echo: false
+#| include: false
+library(MSEtool)
+rnorm(5)
+```
+
+The `MSEtool` package includes a small set of MPs: baselines to compare any real MP against, reference MPs that use perfect information, and three index based and model based MPs (@sec-exampleMPs-builtin). 
+The `DLMtool` and `SAMtool` packages each provide much larger libraries of data-limited and assessment-based MPs, documented in their own packages (@sec-introduction). This chapter covers only the small set built into `MSEtool` itself.
+
+## Baseline MPs
+
+```{r}
+#| eval: true
+ExampleMPs()
+```
+
+- **`CurrentEffort`**: returns empty [`Advice()`](https://msetool.openmse.com/reference/Advice.html). Every fleet's effort stays at its last historical level (relative effort 1), allocated across areas/seasons exactly as it was historically. 
+- **`CurrentCatch`**: sets the TAC to the removals observed in the last historical year, carried forward unchanged. Returns empty advice if no landings data is available.
+- **`AverageCatch`**: sets the TAC to the mean total removals across *all* historical years, not just the last one. 
+- **`CurrentLandings`**: the landings-only counterpart to `CurrentCatch` (not included in [`ExampleMPs()`](https://msetool.openmse.com/reference/ExampleMPs.html) above, but available directly by name).
+
+`CurrentCatch`, `CurrentLandings`, and `AverageCatch` all reference a fixed historical baseline, so each carries `attr(MP, "EverySeason") <- TRUE` and `attr(MP, "DataLag") <- 0` (see @sec-managementprocedures), so that in a seasonal model each season receives its own baseline value, and the baseline does not change if `OM@DataLag` changes.
+
+```{r}
+#| eval: true
+Hist <- Simulate(SingleStockOM, silent = TRUE)
+data <- Data(Hist)[[1]][[1]]
+```
+
+```{r}
+#| eval: false
+CurrentCatch(data)
+AverageCatch(data)
+```
+
+## Reference ("Perfect Information") MPs
+
+`refFMSY`, `refFMSY75`, `refFMSY50` set effort so realised F equals 100%/75%/50% of the *true* $F_\text{MSY}$. `refMSY`, `refMSY75`, `refMSY50` do the equivalent with an annual removals TAC at 100%/75%/50% of the true MSY. `refFCurr` keeps effort at its last historical level. `NoFishing` sets effort to zero every year.
+
+These are the concrete example of the `DataOM`/"perfect information" mechanism mentioned in @sec-managementprocedures: the `refFMSY*`/`refMSY*` family reads true reference points from `Data@Misc$DataOM@Reference`, requested via `attr(MP, "DataOM") <- list(Reference = TRUE)`. $F_\text{MSY}$/MSY are computed once, at the terminal historical year (or `OM@Control$RefYears`), and held fixed for the whole projection: they are not recalculated as the projection proceeds. 
+
+::: {.callout-note}
+In spatial operating models, realised F from `refFMSY*` can diverge from the specified fraction of $F_\text{MSY}$, because the true $F_\text{MSY}$ calculation does not itself account for spatial structure (@sec-tech-refpoints-spatial). A reference MP's realised performance should therefore not be treated as an exact target in a spatial OM.
+:::
+
+## Index Based and Model Based MPs {#sec-exampleMPs-builtin}
+
+`MSEtool` includes three MPs intended for real applications rather than only as baselines. Each sets a TAC from the catch and the relative abundance indices in the `Data` object (`Survey`, `CPUE`, or both):
+
+| MP | Type | How the TAC is set |
+|:---|:---|:---|
+| `IndexRate()` | empirical | fishes at a fixed ratio of catch to index, calibrated to recent historical catch, so the TAC follows the index |
+| `IndexTarget()` | empirical | scales a reference catch up or down depending on whether the index is above or below a target level |
+| `SurplusProduction()` | model based | fits a surplus production model to the catch and indices, and sets the TAC from the estimated stock status with a harvest control rule |
+
+: Index based and model based MPs in `MSEtool`. {#tbl-builtin-mps tbl-colwidths="[22,14,64]"}
+
+All three use a hockey stick harvest control rule ([`HockeyStickHCR()`](https://msetool.openmse.com/reference/HockeyStickHCR.html)) that reduces the TAC when the estimated stock status falls below a threshold. All three also limit how much the TAC can change from one management interval to the next (`DeltaDown` and `DeltaUp`).
+
+### `IndexRate()` and `IndexTarget()`
+
+Both empirical MPs compare the recent index with an index target (`IndexTarget`). With no target supplied, the target is the index at the end of the historical period. This is not a biological reference point: for a stock that is depleted at the end of the historical period, the MP treats the depleted level as the target. Supply `IndexTarget` (for example, the index level expected at $B_\text{MSY}$) to set the harvest control rule relative to stock status.
+
+The two MPs respond differently to a change in the index:
+
+- `IndexRate()`: the TAC is proportional to the index, so it falls when the index falls and rises when it rises, at the catch to index ratio of the calibration years (`CalibYears`). Below half of `IndexTarget`, the ratio itself is reduced towards zero.
+- `IndexTarget()`: the TAC is the reference catch (the mean catch over `CalibYears`) when the index is at `IndexTarget`, lower when the index is below it, and up to 1.5 times higher when the index is above it.
+
+See [`?IndexMPs`](https://msetool.openmse.com/reference/IndexMPs.html) for the help documentation of both MPs.
+
+### `SurplusProduction()`
+
+`SurplusProduction()` fits a surplus production model ([`FitSP()`](https://msetool.openmse.com/reference/FitSP.html)) at each management interval. It estimates $F_\text{MSY}$, MSY, and the current biomass relative to $B_\text{MSY}$, sets a fishing mortality of $F_\text{MSY}$ that is reduced when $B/B_\text{MSY}$ is below 0.5, and projects the fitted model to calculate the TAC. If the model fails to converge, the previous TAC is kept by default (`OnFail`).
+
+The default model is a Schaefer model (`Shape = 2`). `Shape = 1` gives a Fox model, and `EstShape = TRUE` estimates the shape. `AdviceType = "Effort"` returns effort advice instead of a TAC. `Model = "spict"` fits the stochastic surplus production model in continuous time (SPiCT) with the `spict` package instead of the internal model. `spict` is not on CRAN: [`SpictControl()`](https://msetool.openmse.com/reference/SpictControl.html) describes how to install it and the settings for the fit. See [`?SurplusProduction`](https://msetool.openmse.com/reference/SurplusProduction.html) for the help documentation, and [`SPEstimates()`](https://msetool.openmse.com/reference/SPEstimates.html) to extract the estimates from an `MSE` object.
+
+### Using the Built-In MPs
+
+Each MP can be applied directly to a `Data` object to see the advice it gives:
+
+
+```{r}
+#| eval: false
+IndexRate(data)
+```
+
+With `plot = TRUE`, each MP draws figures of the steps of its calculation and also stores them in the `Misc` slot of the returned advice. The name of one figure selects only that figure (@fig-indextarget-hcr):
+
+```{r}
+#| eval: true
+#| label: fig-indextarget-hcr
+#| fig-cap: "The harvest control rule of `IndexTarget()` applied to the `SingleStockOM` data, with the current index status marked."
+#| fig-width: 6
+#| fig-height: 4
+advice <- IndexTarget(data, plot = "HCR")
+```
+
+The arguments of an MP are changed with [`SetMPArgs()`](https://msetool.openmse.com/reference/SetMPArgs.html), which returns a copy of the MP with new default values. A named list of MPs sets the names used in the results:
+
+```{r}
+#| eval: true
+#| cache: true
+SP_Fox <- SetMPArgs(SurplusProduction, Shape = 1)
+
+MSE <- Project(
+  Hist,
+  MPs = list(
+    IndexRate = IndexRate,
+    IndexTarget = IndexTarget,
+    SurplusProduction = SurplusProduction,
+    SP_Fox = SP_Fox
+  ),
+  silent = TRUE
+)
+```
+
+```{r}
+#| eval: true
+#| label: fig-builtin-mps-sb
+#| fig-cap: "Spawning biomass relative to unfished for the index based and model based MPs applied to `SingleStockOM`."
+#| fig-width: 9
+#| fig-height: 5
+#| warning: false
+PlotSBiomass(MSE, relative = "B0")
+```
+
+Each MP also has a `tunepar` argument that scales its TAC. [`TuneMP()`](https://msetool.openmse.com/reference/TuneMP.html) finds the value of `tunepar` that meets a performance objective, and [`ReplayMP()`](https://msetool.openmse.com/reference/ReplayMP.html) shows how an MP reached its advice in each year of a projection.
+
+## See Also
+
+- @sec-managementprocedures for the `mp`/`mmp` conventions and function attributes these examples use.
+- @sec-objectadvice for the [`Advice()`](https://msetool.openmse.com/reference/Advice.html) constructor.
+- [`?ExampleMPs`](https://msetool.openmse.com/reference/ExampleMPs.html), [`?ReferenceMPs`](https://msetool.openmse.com/reference/ReferenceMPs.html), [`?IndexMPs`](https://msetool.openmse.com/reference/IndexMPs.html), and [`?SurplusProduction`](https://msetool.openmse.com/reference/SurplusProduction.html) for full argument documentation.
+- `DLMtool`/`SAMtool` documentation for their own, much larger MP libraries.

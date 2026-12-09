@@ -1,2 +1,14 @@
 # Condition OM with RCM {#sec-om-condition-rcm}
 
+```{r}
+#| echo: false
+#| include: false
+library(MSEtool)
+```
+
+:::{.callout-note}
+This chapter will be completed when an updated version of the Rapid Conditioning Model (RCM) that supports the operating model objects described in this manual is released.
+
+The current `RCM()` function in `SAMtool` works with the operating model classes used in earlier versions of `openMSE` (@sec-changes). Until the update is released, an operating model can be conditioned directly on data with `RCM()` and the earlier `OM` class (see [`?RCM`](https://samtool.openmse.com/reference/RCM.html) in `SAMtool`), or built by importing an existing stock assessment (@sec-om-import).
+:::
+

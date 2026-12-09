@@ -6,13 +6,13 @@
 library(MSEtool)
 ```
 
-Building an operating model in `openMSE` is a two-stage process. First, the user constructs the `OM` object and its sub-components by specifying parameter values as described in @sec-primaryobjects and @sec-schedules. Second, the `Populate()` function expands these compact inputs into the full arrays (e.g., `Sim × Age × Year`), samples any stochastic values, resolves model functions, builds derived quantities, and and checks the `OM` for internal consistency.
+Building an operating model in `openMSE` is a two-stage process. First, the user constructs the `OM` object and its components by specifying parameter values as described in @sec-primaryobjects and @sec-schedules. Second, the [`Populate()`](https://msetool.openmse.com/reference/Populate.html) function expands these compact inputs into the full arrays (e.g., `Sim × Age × Year`), samples any stochastic values, resolves model functions, builds derived quantities, and checks the `OM` for internal consistency.
 
-In normal use, `Populate()` is called automatically when running `Simulate()`, so most users will not need to call it directly. It can be useful, however, for inspecting what a set of parameter values produces before assembling a full operating model.
+In normal use, `Populate()` is called automatically when running [`Simulate()`](https://msetool.openmse.com/reference/Simulate.html), so most users will not need to call it directly. It can be useful, however, for inspecting what a set of parameter values produces before assembling a full operating model.
 
 ## `Populate()`
 
-`Populate()` is a generic dispatcher. It inspects the class of the object passed to it and calls the appropriate class-specific population function:
+[`Populate()`](https://msetool.openmse.com/reference/Populate.html) is a generic dispatcher. It inspects the class of the object passed to it and calls the appropriate class-specific population function:
 
 ```{r}
 #| eval: false
@@ -29,17 +29,17 @@ Fleet <- Populate(Fleet, Stock = Stock)
 
 The primary class-specific functions called by `Populate()` are: 
 
-- `PopulateOM()`
-- `PopulateStock()`
-- `PopulateFleet()`
-- `PopulateObs()`
-- `PopulateImp()`
+- [`PopulateOM()`](https://msetool.openmse.com/reference/PopulateOM.html)
+- [`PopulateStock()`](https://msetool.openmse.com/reference/PopulateStock.html)
+- [`PopulateFleet()`](https://msetool.openmse.com/reference/PopulateFleet.html)
+- [`PopulateObs()`](https://msetool.openmse.com/reference/PopulateObs.html)
+- [`PopulateImp()`](https://msetool.openmse.com/reference/PopulateImp.html)
 
-These functions in turn call the population functions for their individual subcomponents (`PopulateLength()`, `PopulateSelectivity()`, etc.). See `?PopulateOM` and related help pages for more information.
+These functions in turn call the population functions for their individual subcomponents ([`PopulateLength()`](https://msetool.openmse.com/reference/PopulateLength.html), [`PopulateSelectivity()`](https://msetool.openmse.com/reference/PopulateSelectivity.html), etc.). See [`?PopulateOM`](https://msetool.openmse.com/reference/PopulateOM.html) and related help pages for more information.
 
-## Using `Populate`
+## Using `Populate()`
 
-Although `Populate()` doesn't need to be called directly, individual objects can be populated independently. This is sometimes useful for inspecting what a set of parameter values produces before assembling a full operating model, for example inspecting the length-at-age schedule produced by a set of parameters:
+Although [`Populate()`](https://msetool.openmse.com/reference/Populate.html) does not need to be called directly, individual objects can be populated independently. This is sometimes useful for inspecting what a set of parameter values produces before assembling a full operating model, for example inspecting the length-at-age schedule produced by a set of parameters:
 
 ```{r}
 stock <- Populate(AlbacoreExStock, nSim = 100, nYear = 30, pYear = 20)
@@ -55,16 +55,16 @@ fleet <- Populate(AsympExFleet, Stock = stock)
 
 ## Seeding and Reproducibility
 
-Each subcomponent population function receives its own integer seed, derived by incrementing the base seed stored in `OM@Seed`. This ensures that:
+Every stochastic value is derived from `OM@Seed`: the values generated when the operating model is populated (for example, recruitment deviations, observation and implementation error, and values sampled from parameter ranges) and the random draws made in [`Simulate()`](https://msetool.openmse.com/reference/Simulate.html) and [`Project()`](https://msetool.openmse.com/reference/Project.html). This means that:
 
-- All stochastic draws are fully reproducible given a fixed `OM@Seed`.
-- Population of one subcomponent does not affect the random state of another.
-- All sub-objects (e.g., `Stock`, `Fleet`, etc) receive distinct seeds, so stochastic variation in one component is independent of another even when the same parameter ranges are specified.
+- results are reproducible for a given `OM@Seed`;
+- each simulation has its own random number streams, so simulation `i` is the same whatever the value of `nSim`;
+- operating models with the same `OM@Seed` share the same random draws, so give each operating model its own `Seed` to obtain independent draws.
 
-To change the stochastic realisation of an operating model, update `OM@Seed` and call `Populate()` again:
+`Seed` must be set before the operating model is populated. Values that have already been generated are not redrawn when `Seed` is changed, so set the seed of a new realisation on the unpopulated `OM`:
 
 ```r
 Seed(OM) <- 42
-OM <- Populate(OM)
+Hist <- Simulate(OM)
 ```
 

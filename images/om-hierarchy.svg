@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 540" role="img" aria-label="Hierarchy of the OM object and its subcomponents" style="max-width:880px;width:100%;height:auto;font-family:'Source Sans Pro','Segoe UI',Helvetica,Arial,sans-serif">
+<style>
+.hd rect { fill: #04608F; }
+.hd text { fill: #ffffff; font-size: 15px; font-weight: 600; }
+.hd.opt rect { stroke: #EC8E26; stroke-width: 2.5; stroke-dasharray: 6,4; }
+.sb rect { fill: #ffffff; stroke: #04608F; stroke-width: 1.2; }
+.sb.opt rect { stroke-dasharray: 4,3; }
+.sb text { fill: #1b3a4b; font-size: 13px; }
+text { text-anchor: middle; dominant-baseline: middle; }
+a { cursor: pointer; text-decoration: none !important; }
+a text { text-decoration: none !important; }
+a:hover rect { opacity: 0.75; }
+.edge { stroke: #04608F; stroke-width: 1.8; fill: none; }
+.dash { stroke-dasharray: 6,4; }
+</style>
+<defs><marker id="oh-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#04608F"/></marker></defs>
+<line class="edge" x1="90" y1="112" x2="352" y2="66" marker-end="url(#oh-arrow)"/>
+<line class="edge" x1="265" y1="112" x2="396" y2="66" marker-end="url(#oh-arrow)"/>
+<line class="edge" x1="440" y1="112" x2="440" y2="66" marker-end="url(#oh-arrow)"/>
+<line class="edge dash" x1="615" y1="112" x2="484" y2="66" marker-end="url(#oh-arrow)"/>
+<line class="edge dash" x1="790" y1="112" x2="528" y2="66" marker-end="url(#oh-arrow)"/>
+<a target="_blank" rel="noopener" href="https://msetool.openmse.com/reference/OM.html"><g class="hd"><rect x="370" y="20" width="140" height="44" rx="6"/><text x="440" y="42">OM</text></g></a>
+<rect x="10" y="112" width="160" height="394" rx="10" fill="#DFEAF4"/>
+<a target="_blank" rel="noopener" href="https://msetool.openmse.com/reference/Stock.html"><g class="hd"><rect x="20" y="114" width="140" height="40" rx="6"/><text x="90" y="134">Stock</text></g></a>
+<a target="_blank" rel="noopener" href="https://msetool.openmse.com/reference/Ages.html"><g class="sb"><rect x="24" y="166" width="132" height="28" rx="14"/><text x="90" y="180">Ages</text></g></a>
+<a target="_blank" rel="noopener" href="https://msetool.openmse.com/reference/Length.html"><g class="sb"><rect x="24" y="202" width="132" height="28" rx="14"/><text x="90" y="216">Length</text></g></a>
+<a target="_blank" rel="noopener" href="https://msetool.openmse.com/reference/Weight.html"><g class="sb"><rect x="24" y="238" width="132" height="28" rx="14"/><text x="90" y="252">Weight</text></g></a>
+<a target="_blank" rel="noopener" href="https://msetool.openmse.com/reference/NaturalMortality.html"><g class="sb"><rect x="24" y="274" width="132" height="28" rx="14"/><text x="90" y="288">NaturalMortality</text></g></a>
+<a target="_blank" rel="noopener" href="https://msetool.openmse.com/reference/Maturity.html"><g class="sb"><rect x="24" y="310" width="132" height="28" rx="14"/><text x="90" y="324">Maturity</text></g></a>
+<a target="_blank" rel="noopener" href="https://msetool.openmse.com/reference/Fecundity.html"><g class="sb opt"><rect x="24" y="346" width="132" height="28" rx="14"/><text x="90" y="360">Fecundity</text></g></a>
+<a target="_blank" rel="noopener" href="https://msetool.openmse.com/reference/SRR.html"><g class="sb"><rect x="24" y="382" width="132" height="28" rx="14"/><text x="90" y="396">SRR</text></g></a>
+<a target="_blank" rel="noopener" href="https://msetool.openmse.com/reference/Spatial.html"><g class="sb opt"><rect x="24" y="418" width="132" height="28" rx="14"/><text x="90" y="432">Spatial</text></g></a>
+<a target="_blank" rel="noopener" href="https://msetool.openmse.com/reference/Depletion.html"><g class="sb opt"><rect x="24" y="454" width="132" height="28" rx="14"/><text x="90" y="468">Depletion</text></g></a>
+<rect x="185" y="112" width="160" height="250" rx="10" fill="#DFEAF4"/>
+<a target="_blank" rel="noopener" href="https://msetool.openmse.com/reference/Fleet.html"><g class="hd"><rect x="195" y="114" width="140" height="40" rx="6"/><text x="265" y="134">Fleet</text></g></a>
+<a target="_blank" rel="noopener" href="https://msetool.openmse.com/reference/Effort.html"><g class="sb"><rect x="199" y="166" width="132" height="28" rx="14"/><text x="265" y="180">Effort</text></g></a>
+<a target="_blank" rel="noopener" href="https://msetool.openmse.com/reference/Catchability.html"><g class="sb"><rect x="199" y="202" width="132" height="28" rx="14"/><text x="265" y="216">Catchability</text></g></a>
+<a target="_blank" rel="noopener" href="https://msetool.openmse.com/reference/Selectivity.html"><g class="sb"><rect x="199" y="238" width="132" height="28" rx="14"/><text x="265" y="252">Selectivity</text></g></a>
+<a target="_blank" rel="noopener" href="https://msetool.openmse.com/reference/Retention.html"><g class="sb opt"><rect x="199" y="274" width="132" height="28" rx="14"/><text x="265" y="288">Retention</text></g></a>
+<a target="_blank" rel="noopener" href="https://msetool.openmse.com/reference/DiscardMortality.html"><g class="sb opt"><rect x="199" y="310" width="132" height="28" rx="14"/><text x="265" y="324">DiscardMortality</text></g></a>
+<rect x="360" y="112" width="160" height="286" rx="10" fill="#DFEAF4"/>
+<a target="_blank" rel="noopener" href="https://msetool.openmse.com/reference/Obs.html"><g class="hd"><rect x="370" y="114" width="140" height="40" rx="6"/><text x="440" y="134">Obs</text></g></a>
+<a target="_blank" rel="noopener" href="https://msetool.openmse.com/reference/LifeHistoryObs.html"><g class="sb"><rect x="374" y="166" width="132" height="28" rx="14"/><text x="440" y="180">LifeHistoryObs</text></g></a>
+<a target="_blank" rel="noopener" href="https://msetool.openmse.com/reference/ExploitationObs.html"><g class="sb"><rect x="374" y="202" width="132" height="28" rx="14"/><text x="440" y="216">ExploitationObs</text></g></a>
+<a target="_blank" rel="noopener" href="https://msetool.openmse.com/reference/CatchObs.html"><g class="sb"><rect x="374" y="238" width="132" height="28" rx="14"/><text x="440" y="252">CatchObs</text></g></a>
+<a target="_blank" rel="noopener" href="https://msetool.openmse.com/reference/EffortObs.html"><g class="sb"><rect x="374" y="274" width="132" height="28" rx="14"/><text x="440" y="288">EffortObs</text></g></a>
+<a target="_blank" rel="noopener" href="https://msetool.openmse.com/reference/IndicesObs.html"><g class="sb"><rect x="374" y="310" width="132" height="28" rx="14"/><text x="440" y="324">IndicesObs</text></g></a>
+<a target="_blank" rel="noopener" href="https://msetool.openmse.com/reference/CompObs.html"><g class="sb"><rect x="374" y="346" width="132" height="28" rx="14"/><text x="440" y="360">CompObs</text></g></a>
+<rect x="535" y="112" width="160" height="178" rx="10" fill="#DFEAF4"/>
+<a target="_blank" rel="noopener" href="https://msetool.openmse.com/reference/Imp.html"><g class="hd opt"><rect x="545" y="114" width="140" height="40" rx="6"/><text x="615" y="134">Imp</text></g></a>
+<a target="_blank" rel="noopener" href="https://msetool.openmse.com/reference/impslot-class.html"><g class="sb"><rect x="549" y="166" width="132" height="28" rx="14"/><text x="615" y="180">TAC</text></g></a>
+<a target="_blank" rel="noopener" href="https://msetool.openmse.com/reference/impslot-class.html"><g class="sb"><rect x="549" y="202" width="132" height="28" rx="14"/><text x="615" y="216">Effort</text></g></a>
+<a target="_blank" rel="noopener" href="https://msetool.openmse.com/reference/impslot-class.html"><g class="sb"><rect x="549" y="238" width="132" height="28" rx="14"/><text x="615" y="252">Size</text></g></a>
+<rect x="710" y="112" width="160" height="322" rx="10" fill="#DFEAF4"/>
+<a target="_blank" rel="noopener" href="https://msetool.openmse.com/reference/Data.html"><g class="hd opt"><rect x="720" y="114" width="140" height="40" rx="6"/><text x="790" y="134">Data</text></g></a>
+<a target="_blank" rel="noopener" href="https://msetool.openmse.com/reference/lifehistorydata-class.html"><g class="sb"><rect x="724" y="166" width="132" height="28" rx="14"/><text x="790" y="180">LifeHistory</text></g></a>
+<a target="_blank" rel="noopener" href="https://msetool.openmse.com/reference/exploitationdata-class.html"><g class="sb"><rect x="724" y="202" width="132" height="28" rx="14"/><text x="790" y="216">Exploitation</text></g></a>
+<a target="_blank" rel="noopener" href="https://msetool.openmse.com/reference/referencedata-class.html"><g class="sb"><rect x="724" y="238" width="132" height="28" rx="14"/><text x="790" y="252">Reference</text></g></a>
+<a target="_blank" rel="noopener" href="https://msetool.openmse.com/reference/effortdata-class.html"><g class="sb"><rect x="724" y="274" width="132" height="28" rx="14"/><text x="790" y="288">Effort</text></g></a>
+<a target="_blank" rel="noopener" href="https://msetool.openmse.com/reference/catchdata-class.html"><g class="sb"><rect x="724" y="310" width="132" height="28" rx="14"/><text x="790" y="324">Landings, Discards</text></g></a>
+<a target="_blank" rel="noopener" href="https://msetool.openmse.com/reference/indicesdata-class.html"><g class="sb"><rect x="724" y="346" width="132" height="28" rx="14"/><text x="790" y="360">CPUE, Survey</text></g></a>
+<a target="_blank" rel="noopener" href="https://msetool.openmse.com/reference/compdata-class.html"><g class="sb"><rect x="724" y="382" width="132" height="28" rx="14"/><text x="790" y="396">Compositions</text></g></a>
+<rect x="20" y="512" width="22" height="16" rx="3" fill="#04608F"/><text x="50" y="520" font-size="13" fill="#1b3a4b" style="text-anchor:start">Object</text>
+<rect x="120" y="512" width="30" height="16" rx="8" fill="#fff" stroke="#04608F" stroke-width="1.2"/><text x="158" y="520" font-size="13" fill="#1b3a4b" style="text-anchor:start">Subcomponent</text>
+<rect x="270" y="512" width="30" height="16" rx="8" fill="#fff" stroke="#04608F" stroke-width="1.2" stroke-dasharray="4,3"/><text x="308" y="520" font-size="13" fill="#1b3a4b" style="text-anchor:start">Optional subcomponent</text>
+<rect x="470" y="512" width="22" height="16" rx="3" fill="#04608F" stroke="#EC8E26" stroke-width="2.5" stroke-dasharray="6,4"/><text x="500" y="520" font-size="13" fill="#1b3a4b" style="text-anchor:start">Optional object</text>
+</svg>

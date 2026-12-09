@@ -21,9 +21,9 @@ The manual documents openMSE 2.0 (MSEtool v4.0).
 The manual is a [Quarto](https://quarto.org/) book in six parts:
 
 1. **Getting Started**: the main objects and functions, and a complete MSE with a built in operating model.
-2. **Management Procedures**: the `Data` and `Advice` objects, conditioning and simulating fishery data, and writing management procedures.
+2. **Data and Management Procedures**: the `Data` and `Advice` objects, conditioning and simulating fishery data, and writing management procedures.
 3. **Developing Operating Models**: building an operating model from scratch, importing one from a stock assessment, and conditioning with the Rapid Conditioning Model.
-4. **Evaluating Performance**: performance metrics and exploring results.
+4. **Results and Performance**: plotting simulation output, performance metrics, and exploring results with Slick.
 5. **Conceptual Details**: how the operating model works, described without equations.
 6. **Technical Details**: the full mathematical specification of the operating model, observation model, reference points and implementation of management advice.
 
@@ -32,11 +32,13 @@ The manual is a [Quarto](https://quarto.org/) book in six parts:
 | Path | Contents |
 |---|---|
 | `_quarto.yml` | Book configuration and chapter order |
-| `*.qmd` | Chapter sources (`concept-*` for conceptual chapters, `tech-*` for technical chapters, `z-app-*` for appendices) |
+| `*.qmd` | Chapter sources, prefixed by the part they belong to: `start-*` (Getting Started), `mp-*` (Data and Management Procedures), `om-*` (Developing Operating Models), `results-*` (Results and Performance), `concept-*` (Conceptual Details), `tech-*` (Technical Details), and `app-*` (Appendices). Each part's landing page is `<prefix>-overview.qmd` |
 | `references.bib` | Bibliography |
 | `styles.scss` | Custom styles on top of the `cosmo` theme |
 | `R/` | Helper scripts used by chapters (for example, figure generation) |
 | `images/` | Figures, logos and favicon |
+| `filters/help-links.lua` | Lua filter that links inline code to the MSEtool help pages (see below) |
+| `scripts/make-help-index.R` | Builds `filters/msetool-help-index.lua`, the filter's lookup table of help topics |
 | `fix-chapter-refs.R` | Post render script that tidies chapter labels in the rendered HTML |
 | `docs/` | Rendered site, served at [docs.openMSE.com](https://docs.openMSE.com/) via GitHub Pages |
 
@@ -75,6 +77,21 @@ quarto preview
 ```
 
 The `post-render` step runs `fix-chapter-refs.R` automatically after each render.
+
+### Links to the help pages
+
+Inline code is linked to the [MSEtool help pages](https://msetool.openmse.com/reference/) at render time by `filters/help-links.lua`, so the sources do not need hand written links. The filter links:
+
+- calls to MSEtool functions, written with `()`: `` `Simulate()` ``;
+- bare names of example datasets and example MPs: `` `SingleStockOM` ``, `` `CurrentEffort` ``.
+
+Only the first mention of each topic in a `##` section is linked. Code in headings, code that is already a link, and code blocks are left alone. All help links open in a new tab.
+
+The filter looks topics up in `filters/msetool-help-index.lua`. Regenerate it from the MSEtool sources whenever the package's documentation changes:
+
+```sh
+Rscript scripts/make-help-index.R ../MSEtool
+```
 
 ## Contributing
 

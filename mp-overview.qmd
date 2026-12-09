@@ -1,0 +1,29 @@
+---
+aliases:
+  - mps-data-advice.html
+---
+
+# Data and Management Procedures {#sec-mpsdataadvice}
+
+```{r}
+#| echo: false
+#| include: false
+library(openMSE)
+```
+
+A management procedure (MP) never sees the true state of the simulated fishery. Each management cycle, it receives a `Data` object containing fishery data generated with observation error, and it returns an `Advice` object containing the regulations to apply. 
+
+This part describes how fishery data are stored, conditioned, and simulated, and how MPs use those data to produce management advice.
+
+@sec-objectdata is the reference for the `Data` object: how to construct one, the data types it holds, and how to access its contents.
+
+@sec-obsdataconditioning describes how real fishery data attached to an operating model are used as the historical record, and to estimate the observation error parameters used to simulate data in the projection period.
+
+@sec-generatedata describes how simulated fishery data are generated during [`Simulate()`](https://msetool.openmse.com/reference/Simulate.html) and [`Project()`](https://msetool.openmse.com/reference/Project.html), and where the generated data are stored.
+
+@sec-objectadvice is the reference for the `Advice` object: the regulations an MP can set, including catch and effort limits, closures, selectivity and retention changes, and bag limits.
+
+@sec-managementprocedures describes how to write an MP, the difference between single stock (`mp`) and multiple stock (`mmp`) MPs, and the attributes that control how an MP is called.
+
+@sec-exampleMPs describes the baseline and reference MPs included in `MSEtool` for testing and comparison.
+

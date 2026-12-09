@@ -6,7 +6,7 @@
 library(MSEtool)
 ```
 
-This chapter gives the full mathematical specification of how reference points are calculated in openMSE. For a conceptual overview see @sec-refpoints.
+This chapter gives the full mathematical specification of how reference points are calculated in `openMSE`. For a conceptual overview see @sec-refpoints.
 
 Reference points are calculated per stock complex (see @sec-complexes) using a per-recruit framework combined with the stock-recruitment relationship. Results are stored in `Hist@Reference` and accessed via `Reference(Hist)`.
 
@@ -20,25 +20,25 @@ Let $N_a^{PR}$ denote the cumulative survival from recruitment to age class $a$,
 
 $$N_1^{PR} = \exp(-Z_1 \cdot \omega)$$
 
-$$N_a^{PR} = N_{a-1}^{PR} \cdot \exp\!\bigl(-Z_{a-1}(1 - \omega) - Z_a \cdot \omega\bigr) \cdot (1 - \gamma_{a-1}), \quad a > 1$$
+$$N_a^{PR} = N_{a-1}^{PR} \cdot \exp\!\bigl(-Z_{a-1}(1 - \omega) - Z_a \cdot \omega\bigr) \cdot (1 - \xi_{a-1}), \quad a > 1$$
 
-where $\gamma_{a-1}$ is semelparous mortality at age $a-1$. The unfished numbers-per-recruit $N_a^{PR,0}$ is obtained by setting $F_a^{\text{dead}} = 0$.
+where $\xi_{a-1}$ is semelparous mortality at age $a-1$. The unfished numbers-per-recruit $N_a^{PR,0}$ is obtained by setting $F_a^{\text{dead}} = 0$.
 
 For the plus group, survival is adjusted for ongoing mortality beyond the maximum age:
 
-$$N_{A}^{PR} = \frac{N_{A-1}^{PR} \cdot \exp(-Z_{A-1}(1-\omega) - Z_A \cdot \omega)}{1 - \exp(-Z_A)}$$
+$$N_{n_\text{age}}^{PR} = \frac{N_{n_\text{age}-1}^{PR} \cdot \exp(-Z_{n_\text{age}-1}(1-\omega) - Z_{n_\text{age}} \cdot \omega)}{1 - \exp(-Z_{n_\text{age}})}$$
 
 ### Spawning Production Per Recruit and SPR
 
 The unfished spawning production per recruit $\Phi_0$ is:
 
-$$\Phi_0 = \sum_a N_a^{PR,0,SP} \cdot \psi_a$$
+$$\Phi_0 = \sum_a N_a^{PR,0,SP} \cdot f_a$$
 
-where $N_a^{PR,0,SP}$ is the survival to spawning time under unfished conditions and $\psi_a$ is fecundity-at-age. This is stored in `Hist@Reference@SPR0` and computed by `CalcSPR0()`.
+where $N_a^{PR,0,SP}$ is the survival to spawning time under unfished conditions and $f_a$ is fecundity-at-age. This is stored in `Hist@Reference@SPR0` and computed by [`CalcSPR0()`](https://msetool.openmse.com/reference/CalcSPR0.html).
 
 At fishing mortality $F$, the fished spawning production per recruit is:
 
-$$\Phi_F = \sum_a N_a^{PR,F,SP} \cdot \psi_a$$
+$$\Phi_F = \sum_a N_a^{PR,F,SP} \cdot f_a$$
 
 The spawning potential ratio is:
 
@@ -52,7 +52,7 @@ $$Y_f^{PR} = \sum_a N_a^{PR,F} \cdot \bigl(1 - \exp(-Z_a)\bigr) \cdot \frac{F_{a
 
 where $\bar{w}_{a,f}$ is the fleet-specific mean weight of removed fish. Landed yield per recruit replaces $F_{a,f}^{\text{dead}}$ with $F_{a,f}^{\text{ret}}$ in the numerator.
 
-`CalcPerRecruit()` returns a `perrecruit` object containing numbers-, spawning-, and biomass-per-recruit, yield-per-recruit, and SPR evaluated at one or more user-specified apical $F$ values.
+[`CalcPerRecruit()`](https://msetool.openmse.com/reference/CalcPerRecruit.html) returns a `perrecruit` object containing numbers-, spawning-, and biomass-per-recruit, yield-per-recruit, and SPR evaluated at one or more user-specified apical $F$ values.
 
 ## Fleet Allocation {#sec-tech-refpoints-fleet}
 
@@ -82,7 +82,7 @@ $$R_{eq}(F) = R_0 \cdot \text{RelRec}\!\bigl(\text{SPR}(F)\bigr)$$
 
 where $\text{RelRec}(\text{SPR}) = R_{eq}/R_0$ is a dimensionless function of SPR only. By construction $\text{RelRec}(1) = 1$ (unfished) and $\text{RelRec}(0) = 0$ (recruitment collapses when spawning production is eliminated). The shape of $\text{RelRec}$ between these limits is determined by the SRR steepness and functional form.
 
-Both models express $\text{RelRec}$ in terms of the compensation ratio $CR$ (recruits per spawner at the origin implied by steepness), floored at zero to rule out negative recruitment:
+The Beverton-Holt and Ricker models express $\text{RelRec}$ in terms of the compensation ratio $CR$ (recruits per spawner at the origin implied by steepness), floored at zero to rule out negative recruitment:
 
 For the Beverton-Holt SRR with steepness $h$:
 
@@ -90,13 +90,13 @@ $$\text{RelRec}(\rho) = \max\!\left(0,\; \frac{CR\cdot\rho - 1}{(CR-1)\,\rho}\ri
 
 For the Ricker SRR with steepness $h$:
 
-$$\text{RelRec}(\rho) = \max\!\left(0,\; \frac{\log(CR\cdot\rho)}{\log(CR)}\right), \qquad CR = (5h)^{1.25}$$
+$$\text{RelRec}(\rho) = \max\!\left(0,\; \frac{\log(CR\cdot\rho)}{\log(CR)\,\rho}\right), \qquad CR = (5h)^{1.25}$$
 
 For the Hockey-Stick SRR with hinge point $S_\text{hinge}$ (a fraction of $S_0$, `Shinge`), equilibrium recruitment is a step function of SPR rather than a smooth curve:
 
 $$\text{RelRec}(\rho) = \begin{cases} 1 & \rho \geq S_\text{hinge} \\ 0 & \rho < S_\text{hinge} \end{cases}$$
 
-Equilibrium abundance, biomass, and yield follow by multiplying the per-recruit quantities by $R_{eq}(F)$. Absolute equilibrium quantities across a grid of apical $F$ values are returned by `CalcEquilibrium()`.
+Equilibrium abundance, biomass, and yield follow by multiplying the per-recruit quantities by $R_{eq}(F)$. Absolute equilibrium quantities across a grid of apical $F$ values are returned by [`CalcEquilibrium()`](https://msetool.openmse.com/reference/CalcEquilibrium.html).
 
 For multi-stock complexes, when stock $j$ provides the spawning production driving the SRR of stock $i$ (`Stock@SRR@SPFrom`), the relative recruitment for stock $i$ is evaluated using the SPR of stock $j$.
 
@@ -106,7 +106,7 @@ $F_{\text{MSY}}$ is found by numerical optimisation:
 
 $$F_{\text{MSY}} = \arg\max_{F > 0} \; Y_{eq}(F)$$
 
-where $Y_{eq}(F) = R_{eq}(F) \cdot \sum_f Y_f^{PR}(F)$ is total equilibrium yield across all fleets in the complex. The `type` argument to `CalcMSY()` controls whether yield is defined as removals (landings plus dead discards; default) or landings only. The optimisation searches over a range of plausible $F$ values up to `OM@maxF`.
+where $Y_{eq}(F) = R_{eq}(F) \cdot \sum_f Y_f^{PR}(F)$ is total equilibrium yield across all fleets in the complex. The `type` argument to [`CalcMSY()`](https://msetool.openmse.com/reference/CalcMSY.html) controls whether yield is defined as removals (landings plus dead discards; default) or landings only. The optimisation searches over a range of plausible $F$ values up to `OM@maxF`.
 
 Once $F_{\text{MSY}}$ is found, the following quantities are computed and stored in `Hist@Reference@MSY`:
 
@@ -128,9 +128,9 @@ For complexes with more than one stock, the optimisation finds the single apical
 
 ## Per-Recruit and Replacement-Line Reference Points {#sec-tech-refpoints-ypr}
 
-`CalcRefPoints()` computes $F_{0.1}$, $F_\text{Max}$, $F_{x\%\text{SPR}}$, $F_\text{Med}$, $F_\text{crash}$, and $\text{SPR}_\text{crash}$, storing them in `Hist@Reference@F01`, `@FMax`, `@FSPR`, `@FMed`, `@FCrash`, and `@SPRcrash`. It is called automatically by `Simulate()` (`SimControl(RefPoints = TRUE)`, the default).
+[`CalcRefPoints()`](https://msetool.openmse.com/reference/CalcRefPoints.html) computes $F_{0.1}$, $F_\text{Max}$, $F_{x\%\text{SPR}}$, $F_\text{Med}$, $F_\text{crash}$, and $\text{SPR}_\text{crash}$, storing them in `Hist@Reference@F01`, `@FMax`, `@FSPR`, `@FMed`, `@FCrash`, and `@SPRcrash`. It is called automatically by [`Simulate()`](https://msetool.openmse.com/reference/Simulate.html) (`SimControl(RefPoints = TRUE)`, the default).
 
-All six quantities are evaluated on a common log-spaced grid of `nF` apical $F$ values (default 100) spanning approximately 0 to `OM@maxF`, using a single call to `CalcPerRecruit()` over the grid rather than re-optimising per reference point.
+All six quantities are evaluated on a common log-spaced grid of `nF` apical $F$ values (default 100) spanning approximately 0 to `OM@maxF`, using a single call to [`CalcPerRecruit()`](https://msetool.openmse.com/reference/CalcPerRecruit.html) over the grid rather than re-optimising per reference point.
 
 ### $F_\text{Max}$ and $F_{0.1}$
 
@@ -156,49 +156,49 @@ $F_\text{Med}$ is the apical $F$ at which the per-recruit replacement line equal
 
 ## SPR-Based Reference Points {#sec-tech-refpoints-spr}
 
-$F_\text{crash}$ and $\text{SPR}_\text{crash} = \text{SPR}(F_\text{crash})$ are the apical $F$ (and corresponding SPR) at which the per-recruit replacement line $1/\Phi_F$ crosses a compensation-ratio threshold $\alpha$ derived from stock-recruitment steepness. They are only defined for Beverton Holt and Ricker stock-recruitment models; other models return `NA`.
+$F_\text{crash}$ and $\text{SPR}_\text{crash} = \text{SPR}(F_\text{crash})$ are the apical $F$ (and corresponding SPR) at which the per-recruit replacement line $1/\Phi_F$ crosses a compensation-ratio threshold $\alpha^\text{crash}$ derived from stock-recruitment steepness. They are only defined for Beverton-Holt and Ricker stock-recruitment models; other models return `NA`.
 
-$\alpha$ is the compensation ratio $CR$ divided by a fixed reference unfished spawning-per-recruit $\Phi_0^{\text{ref}}$, evaluated at the first historical year rather than the reference year used elsewhere, matching how the SRR's fixed $\alpha$/$\beta$ parameters were originally calibrated:
+$\alpha^\text{crash}$ is the compensation ratio $CR$ divided by a fixed reference unfished spawning-per-recruit $\Phi_0^{\text{ref}}$, evaluated at the first historical year rather than the reference year used elsewhere, matching how the SRR's fixed $\alpha^\text{crash}$/$\beta$ parameters were originally calibrated:
 
-$$\alpha = \frac{CR}{\Phi_0^{\text{ref}}}, \qquad CR = \begin{cases} \dfrac{4h}{1-h} & \text{BevertonHolt} \\[4pt] (5h)^{1.25} & \text{Ricker} \end{cases}$$
+$$\alpha^\text{crash} = \frac{CR}{\Phi_0^{\text{ref}}}, \qquad CR = \begin{cases} \dfrac{4h}{1-h} & \text{BevertonHolt} \\[4pt] (5h)^{1.25} & \text{Ricker} \end{cases}$$
 
-$F_\text{crash}$ is found by interpolating $1/\Phi_F$ against $\alpha$ over the same $F$ grid used for $F_\text{Max}$ and $F_{0.1}$:
+$F_\text{crash}$ is found by interpolating $1/\Phi_F$ against $\alpha^\text{crash}$ over the same $F$ grid used for $F_\text{Max}$ and $F_{0.1}$:
 
-- If $1/\Phi_F \geq \alpha$ across the entire grid (the stock is already unable to replace itself even at the lowest grid $F$), $F_\text{crash} = 0$ and $\text{SPR}_\text{crash} = 1$.
-- If $1/\Phi_F \leq \alpha$ across the entire grid (replacement is never exceeded within the searched range), $F_\text{crash}$ is reported at the upper grid bound and $\text{SPR}_\text{crash}$ is extrapolated (floored at 0.01).
-- Otherwise, both are found by linear interpolation at the point where $1/\Phi_F$ crosses $\alpha$.
+- If $1/\Phi_F \geq \alpha^\text{crash}$ across the entire grid (the stock is already unable to replace itself even at the lowest grid $F$), $F_\text{crash} = 0$ and $\text{SPR}_\text{crash} = 1$.
+- If $1/\Phi_F \leq \alpha^\text{crash}$ across the entire grid (replacement is never exceeded within the searched range), $F_\text{crash}$ is reported at the upper grid bound and $\text{SPR}_\text{crash}$ is extrapolated (floored at 0.01).
+- Otherwise, both are found by linear interpolation at the point where $1/\Phi_F$ crosses $\alpha^\text{crash}$.
 
 ## Reference Yield {#sec-tech-refpoints-refyield}
 
-The reference yield is a simulation-based yield benchmark: the highest yield achievable under a fixed effort policy over the projection period. 
+The reference yield is a simulation based yield benchmark: the highest yield achievable under a fixed $F$ policy over the projection period. The policy holds each fleet's effort, and therefore its fishing mortality, at a constant multiple of its effort in the last complete historical year.
 
-For each simulation, a log-scalar $\lambda$ is applied uniformly to the effort from the last complete historical year:
+For each simulation, a log scalar $\gamma$ is applied to the effort of every fleet in the last complete historical year:
 
-$$E_{f,t}^{\text{proj}} = E_{f,t_0} \cdot e^{\lambda}$$
+$$E_{f,t}^{\text{proj}} = E_{f,t_0} \cdot e^{\gamma}$$
 
-The scaled effort is held constant across the projection period and the population is projected forward using the standard population dynamics equations. The mean yield over the last $n_\text{avg}$ calendar years of the projection is recorded (default $n_\text{avg} = 5$, `OM@Control$RefYield$lastnTS`; internally converted to time steps via `OM@Seasons` so seasonal models average whole years). The $\lambda$ that maximises this mean yield is found by one-dimensional optimisation:
+The scaled effort is held constant across the projection period and the population is projected forward using the standard population dynamics equations. The mean yield over the last $n_\text{avg}$ calendar years of the projection is recorded (default $n_\text{avg} = 5$, `OM@Control$RefYield$lastnTS`; internally converted to time steps via `OM@Seasons` so seasonal models average whole years). The $\gamma$ that maximises this mean yield is found by one-dimensional optimisation:
 
-$$\lambda^* = \arg\max_\lambda \; \overline{Y}(\lambda)$$
+$$\gamma^* = \arg\max_\gamma \; \overline{Y}(\gamma)$$
 
 and the resulting maximum mean yield is the reference yield. For seasonal models, effort is extracted for all $S$ seasons of the last historical year and tiled across the projection, preserving the seasonal effort distribution (see @sec-tech-refpoints-seasonal).
 
 ## Mean Generation Time {#sec-tech-refpoints-mgt}
 
-MGT is computed by `CalcMGT()` and stored in `Hist@Reference@MGT`. It is calculated automatically by `Simulate()` (`SimControl(MGT = TRUE)`, the default):
+MGT is computed by [`CalcMGT()`](https://msetool.openmse.com/reference/CalcMGT.html) and stored in `Hist@Reference@MGT`. It is calculated automatically by [`Simulate()`](https://msetool.openmse.com/reference/Simulate.html) (`SimControl(MGT = TRUE)`, the default):
 
-$$\text{MGT} = \frac{\sum_a a \cdot l_a \cdot m_a}{\sum_a l_a \cdot m_a}$$
+$$\text{MGT} = \frac{\sum_a a \cdot l_a \cdot \text{mat}_a}{\sum_a l_a \cdot \text{mat}_a}$$
 
-where $l_a$ is survivorship to age $a$ under natural mortality only, with $l_1 = 1$ and $l_{a+1} = l_a \cdot \exp(-M_a)$, and $m_a$ is maturity-at-age. Ages $a$ are in years; for seasonal models they are in decimal-year units so MGT is returned in years regardless of seasonal resolution.
+where $l_a$ is survivorship to age $a$ under natural mortality only, with $l_1 = 1$ and $l_{a+1} = l_a \cdot \exp(-M_a)$, and $\text{mat}_a$ is maturity-at-age. Ages $a$ are in years; for seasonal models they are in decimal-year units so MGT is returned in years regardless of seasonal resolution.
 
 ## $B_\text{Low}$ {#sec-tech-refpoints-blow}
 
-$B_\text{Low}$ is a rebuilding-based limit reference point used in DFO Canada's Precautionary Approach framework, computed by `CalcBLow()` and stored in `Hist@Reference@BLow`. For each simulation and stock, numbers-at-age in the last historical year are scaled by a factor $k$ and projected forward under zero fishing effort (a fixed zero-effort MP passed to `Project()`) for $\text{round}(\text{HZN} \times \text{MGT})$ years. $k$ is found by one-dimensional optimisation so that the projected spawning biomass at the end of that horizon equals the target:
+$B_\text{Low}$ is a rebuilding-based limit reference point used in DFO Canada's Precautionary Approach framework, computed by [`CalcBLow()`](https://msetool.openmse.com/reference/CalcBLow.html) and stored in `Hist@Reference@BLow`. For each simulation and stock, numbers-at-age in the last historical year are scaled by a factor $k$ and projected forward under zero fishing effort (a fixed zero-effort MP passed to [`Project()`](https://msetool.openmse.com/reference/Project.html)) for $\text{round}(\text{HZN} \times \text{MGT})$ years. $k$ is found by one-dimensional optimisation so that the projected spawning biomass at the end of that horizon equals the target:
 
 $$k^* = \arg\min_{k} \; \Bigl(\log SB_{\text{HZN}\times\text{MGT}}(k) - \log(B_\text{frac} \cdot SB_\text{MSY})\Bigr)^2$$
 
 $$B_\text{Low} = k^* \cdot SB_{\text{now}}$$
 
-Default values are $B_\text{frac} = 0.5$ and $\text{HZN} = 2$. `SB_MSY` is taken from `Hist@Reference@MSY` (computed via `CalcMSY()` if not already present) and `MGT` from `CalcMGT()`. The rebuilding horizon is capped at the number of available projection years, with a warning, if it would otherwise exceed them.
+Default values are $B_\text{frac} = 0.5$ and $\text{HZN} = 2$. `SB_MSY` is taken from `Hist@Reference@MSY` (computed via [`CalcMSY()`](https://msetool.openmse.com/reference/CalcMSY.html) if not already present) and `MGT` from [`CalcMGT()`](https://msetool.openmse.com/reference/CalcMGT.html). The rebuilding horizon is capped at the number of available projection years, with a warning, if it would otherwise exceed them.
 
 ## Depletion and Stock Status {#sec-tech-refpoints-depletion}
 
@@ -217,7 +217,7 @@ When `OM@Seasons > 1`, age classes correspond to season-steps rather than annual
 | $\sigma(a,s_0)$ | Calendar season experienced by a cohort born in $s_0$ at age class $a$ |
 | $\pi_{s_0}$ | Fraction of annual unfished recruitment entering in season $s_0$ |
 | $Z_{a,s}$ | Total mortality (M + F dead) for age class $a$ in season $s$ |
-| $\psi_{a,s}$ | Fecundity-at-age $a$ in season $s$ (seasonally adjusted by `AdjustSeasonalFecundity`) |
+| $f_{a,s}$ | Fecundity-at-age $a$ in season $s$ (seasonally adjusted by `AdjustSeasonalFecundity`) |
 | $\omega$ | Spawn-timing fraction within a season (`SRR@SpawnTimeFrac`) |
 
 The calendar-season function:
@@ -226,7 +226,7 @@ maps birth season $s_0$ and age class $a$ to the calendar season that cohort occ
 
 ### Year specification
 
-Reference points are evaluated using parameters from one or more complete calendar years. The `Years` argument to `CalcMSY()`, `CalcPerRecruit()`, and `CalcEquilibrium()` accepts integer calendar years; all $S$ season-steps within each requested year are used automatically. By default the last complete historical year is used.
+Reference points are evaluated using parameters from one or more complete calendar years. The `Years` argument to [`CalcMSY()`](https://msetool.openmse.com/reference/CalcMSY.html), [`CalcPerRecruit()`](https://msetool.openmse.com/reference/CalcPerRecruit.html), and [`CalcEquilibrium()`](https://msetool.openmse.com/reference/CalcEquilibrium.html) accepts integer calendar years; all $S$ season-steps within each requested year are used automatically. By default the last complete historical year is used.
 
 ### Birth-season cohort tracking {#sec-tech-refpoints-seasonal-npr}
 
@@ -234,11 +234,11 @@ For each birth season $s_0$, the numbers per recruit are computed by tracking th
 
 $$N_{1,s_0}^{PR} = \exp\!\bigl(-Z_{1,\,\sigma(1,s_0)}\cdot\omega\bigr)$$
 
-$$N_{a,s_0}^{PR} = N_{a-1,s_0}^{PR} \cdot \exp\!\Bigl(-Z_{a-1,\,\sigma(a-1,s_0)}(1-\omega) - Z_{a,\,\sigma(a,s_0)}\,\omega\Bigr) \cdot \bigl(1 - \gamma_{a-1,\,\sigma(a-1,s_0)}\bigr), \quad a > 1$$
+$$N_{a,s_0}^{PR} = N_{a-1,s_0}^{PR} \cdot \exp\!\Bigl(-Z_{a-1,\,\sigma(a-1,s_0)}(1-\omega) - Z_{a,\,\sigma(a,s_0)}\,\omega\Bigr) \cdot \bigl(1 - \xi_{a-1,\,\sigma(a-1,s_0)}\bigr), \quad a > 1$$
 
-where $\gamma_{a,s}$ is semelparous post-spawning mortality in season $s$ (zero for iteroparous species). The unfished variants $N_{a,s_0}^{PR,0}$ and $N_{a,s_0}^{PR,0,SP}$ are obtained by setting $F = 0$ (i.e., $Z_{a,s} = M_{a,s}$).
+where $\xi_{a,s}$ is semelparous post-spawning mortality in season $s$ (zero for iteroparous species). The unfished variants $N_{a,s_0}^{PR,0}$ and $N_{a,s_0}^{PR,0,SP}$ are obtained by setting $F = 0$ (i.e., $Z_{a,s} = M_{a,s}$).
 
-For the plus group, the current implementation applies a single-season correction using the mortality in the season the cohort occupies at the maximum age class:
+For the plus group, a single season correction is applied using the mortality in the season the cohort occupies at the maximum age class:
 
 $$N_{n_\text{age},s_0}^{PR} \;\leftarrow\; \frac{N_{n_\text{age},s_0}^{PR}}{1 - \exp(-Z_{n_\text{age},\,\sigma(n_\text{age},s_0)})}$$
 
@@ -248,19 +248,19 @@ Spawning-time numbers $N_{a,s_0}^{PR,SP}$ are computed with the same recurrence 
 
 Annual per-recruit quantities aggregate over birth seasons weighted by the seasonal recruitment proportions $\pi_{s_0}$:
 
-$$\Phi_0 = \sum_{s_0=1}^{S} \pi_{s_0} \sum_{a=1}^{n_\text{age}} N_{a,s_0}^{PR,0,SP} \cdot \psi_{a,\,\sigma(a,s_0)}$$
+$$\Phi_0 = \sum_{s_0=1}^{S} \pi_{s_0} \sum_{a=1}^{n_\text{age}} N_{a,s_0}^{PR,0,SP} \cdot f_{a,\,\sigma(a,s_0)}$$
 
-$$\Phi_F = \sum_{s_0=1}^{S} \pi_{s_0} \sum_{a=1}^{n_\text{age}} N_{a,s_0}^{PR,F,SP} \cdot \psi_{a,\,\sigma(a,s_0)}$$
+$$\Phi_F = \sum_{s_0=1}^{S} \pi_{s_0} \sum_{a=1}^{n_\text{age}} N_{a,s_0}^{PR,F,SP} \cdot f_{a,\,\sigma(a,s_0)}$$
 
 $$\text{SPR}(F) = \frac{\Phi_F}{\Phi_0}$$
 
-`AdjustSeasonalFecundity()` scales $\psi_{a,s}$ by season in proportion to the seasonal recruitment pattern $\pi_{s_0}$, so that $\Phi_0$ and $\Phi_F$ measure annual spawning production per recruit weighted by the timing and magnitude of spawning. Seasons where $\pi_{s_0} = 0$ have $\psi_{a,s} = 0$; otherwise fecundity is scaled toward seasons of higher recruitment.
+[`AdjustSeasonalFecundity()`](https://msetool.openmse.com/reference/AdjustSeasonalFecundity.html) scales $f_{a,s}$ by season in proportion to the seasonal recruitment pattern $\pi_{s_0}$, so that $\Phi_0$ and $\Phi_F$ measure annual spawning production per recruit weighted by the timing and magnitude of spawning. Seasons where $\pi_{s_0} = 0$ have $f_{a,s} = 0$; otherwise fecundity is scaled toward seasons of higher recruitment.
 
 Unlike $\Phi_0$, $\Phi_F$, and yield, which are flow quantities summed over a cohort's full lifetime, biomass and spawning biomass are stock quantities reported as a snapshot at one point in the year. Rather than averaging over all $S$ within-year snapshots, $B^{PR}$ and $SB^{PR}$ are a cross-sectional snapshot at one or more reference season(s) `OM@RefSeason`: for each reference season $s_\text{ref}$, the age classes that each birth-season cohort currently occupies at $s_\text{ref}$ are summed, weighted by that cohort's recruitment fraction $\pi_{s_0}$:
 
 $$B^{PR} = \sum_{s_0=1}^{S} \pi_{s_0} \sum_{a:\, \sigma(a,s_0) = s_\text{ref}} N_{a,s_0}^{PR,F} \cdot \bar{w}_{a,s_\text{ref}}$$
 
-with $SB^{PR}$ computed identically but weighting by $\bar{w}_{a,s_\text{ref}} \cdot \text{mat}_{a,s_\text{ref}}$ instead. When `RefSeason` is `NULL` (the default), the reference season(s) are auto-detected per simulation as the season(s) in which fecundity (or maturity, if fecundity isn't set) is nonzero (i.e. the spawning season(s)) falling back to an equal weighting across all seasons if none is detected. If more than one reference season applies, $B^{PR}$ and $SB^{PR}$ are averaged equally across them. 
+with $SB^{PR}$ computed identically but weighting by $\bar{w}_{a,s_\text{ref}} \cdot \text{mat}_{a,s_\text{ref}}$ instead. When `RefSeason` is `NULL` (the default), the reference season(s) are auto-detected per simulation as the season(s) in which fecundity (or maturity, if fecundity is not set) is nonzero (i.e. the spawning season(s)) falling back to an equal weighting across all seasons if none is detected. If more than one reference season applies, $B^{PR}$ and $SB^{PR}$ are averaged equally across them. 
 
 ### Annual yield per recruit {#sec-tech-refpoints-seasonal-yield}
 
@@ -293,6 +293,5 @@ The same peak-season-scalar optimisation and annual-apical-$F$ reporting applies
 
 The per-recruit framework tracks a single cohort through time without spatial structure. When a stock occupies multiple areas with movement, the $F$ experienced by a cohort depends on which area it occupies at each time step, which a scalar per-recruit calculation cannot resolve.
 
-In the current implementation, parameters used for reference point calculations (M, selectivity, weight, catchability) do not vary spatially. Reference points for spatially structured models should therefore be interpreted as population-level averages and used cautiously when effort or closures are strongly area-specific.
+Parameters used for reference point calculations (M, selectivity, weight, catchability) do not vary spatially. Reference points for spatially structured models should therefore be interpreted as population-level averages and used cautiously when effort or closures are strongly area-specific.
 
-A spatially-explicit equilibrium approach, iterating the full spatial dynamics to equilibrium at each candidate $F$, is planned as a user-controlled option via `OM@Control`.

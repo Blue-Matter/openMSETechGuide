@@ -11,38 +11,44 @@ book:
     Management Strategy Evaluation with openMSE
   site-url: https://docs.openMSE.com/
   repo-url: https://github.com/blue-matter/openMSETechGuide/
+  repo-branch: master
   repo-actions: [edit]
   favicon: images/favicon.png
   date: today
 
   chapters:
     - index.qmd 
-    - part: getting-started.qmd
+    - part: start-overview.qmd
       chapters:
-        - overview-openMSE.qmd  
-        - overview-objects.qmd  
-        - example-objects.qmd    
-        - example-mse.qmd 
-    - part: mps-data-advice.qmd
+        - start-openmse.qmd  
+        - start-objects.qmd  
+        - start-example-objects.qmd    
+        - start-example-mse.qmd 
+    - part: mp-overview.qmd
       chapters:
-        - object-data.qmd
-        - conditioning-obs.qmd
-        - generate-data.qmd
-        - object-advice.qmd
-        - management-procedures.qmd
-        - example-mps.qmd    
-    - part: developing-oms.qmd
+        - mp-data-object.qmd
+        - mp-conditioning-obs.qmd
+        - mp-generate-data.qmd
+        - mp-advice-object.qmd
+        - mp-management-procedures.qmd
+        - mp-example-mps.qmd
+    - part: om-overview.qmd
       chapters:
         - om-built-in.qmd 
-        - om-import-ss3.qmd
-        - om-import-bam.qmd 
+        - om-import.qmd
         - om-condition-rcm.qmd    
+    - part: results-overview.qmd
+      chapters:
+        - results-plotting.qmd
+        - results-performance-metrics.qmd
+        - results-slick.qmd
     - part: concept-overview.qmd
       chapters:
         - concept-schedules.qmd
         - concept-populate.qmd
         - concept-simulate-project.qmd
         - concept-advice-implementation.qmd
+        - concept-diagnostics.qmd
         - concept-complexes.qmd
         - concept-spatial.qmd
         - concept-ref-points.qmd
@@ -61,12 +67,12 @@ book:
         - tech-advice-multifleet.qmd
         - tech-stock-targeting.qmd
   appendices:
-    - z-app-acknowledgements.qmd
-    - z-app-changes_overview.qmd
+    - app-acknowledgements.qmd
+    - app-changes.qmd
 
   sidebar:
     title: 'Technical Manual'
-    logo: "images/openMSE_logo.png"
+    logo: "images/openMSE_hex.svg"
     collapse-level: 1
     tools:
       - icon: globe
@@ -74,9 +80,14 @@ book:
         text: "openMSE"
     search: true
 
+filters:
+  - filters/help-links.lua
+
 format:
   html:
-    theme: cosmo
+    theme:
+      - cosmo
+      - styles.scss
     code-link: true
 
 

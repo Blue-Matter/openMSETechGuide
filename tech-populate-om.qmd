@@ -5,7 +5,7 @@
 library(MSEtool)
 ```
 
-Before the simulation can begin, all user-specified parameter distributions must be expanded into fully-dimensioned arrays covering every simulation replicate, age class, and year. This process is called *populating* the operating model, and is handled by `PopulateOM()`, which calls `PopulateStock()` and `PopulateFleet()` in sequence, followed by the observation model. 
+Before the simulation can begin, all user-specified parameter distributions must be expanded into fully-dimensioned arrays covering every simulation replicate, age class, and year. This process is called *populating* the operating model, and is handled by [`PopulateOM()`](https://msetool.openmse.com/reference/PopulateOM.html), which calls [`PopulateStock()`](https://msetool.openmse.com/reference/PopulateStock.html) and [`PopulateFleet()`](https://msetool.openmse.com/reference/PopulateFleet.html) in sequence, followed by the observation model. 
 
 For a conceptual overview of the population process and worked examples, see @sec-populate.
 
@@ -18,13 +18,51 @@ Every array in a populated OM is indexed over some or all of the following dimen
 | Simulation | $s$ | Stochastic replicate, $s = 1, \ldots, n_\text{sim}$ |
 | Age | $a$ | Age class (years), $a = a_\text{rec}, \ldots, A_\text{max}$ |
 | Year | $t$ | Time step (historical + projection), $t = 1, \ldots, T$ |
-| Area | $r$ | Spatial area, $r = 1, \ldots, R$ |
+| Area | $k$ | Spatial area, $k = 1, \ldots, n_\text{area}$ |
 
 : Core array dimensions. {#tbl-dimensions}
 
 The time dimension merges historical and projection years into a single index: $T = n_\text{year} + p_\text{year}$, where $n_\text{year}$ is the number of historical years and $p_\text{year}$ the number of projection years. For seasonal models, each calendar year is divided into $S$ seasons, so each time step represents $1/S$ of a year and the total number of time steps is $T = S \cdot (n_\text{year} + p_\text{year})$.
 
-Age classes are computed from the `Ages` object. The first age class corresponds to the age of recruitment, $a_\text{rec}$, which need not be zero. For a non-seasonal model with annual time steps, $a = a_\text{rec}, a_\text{rec}+1, \ldots, A_\text{max}$ in years. For a seasonal model with $S$ seasons per year, age advances in increments of $1/S$, giving $a = a_\text{rec}, a_\text{rec} + 1/S, \ldots, A_\text{max}$ in years. The `Classes` slot in the `Ages` object stores these values.
+Age classes are computed from the `Ages` object. The first age class corresponds to the age of recruitment, $a_\text{rec}$, which need not be zero. For a non-seasonal model with annual time steps, $a = a_\text{rec}, a_\text{rec}+1, \ldots, A_\text{max}$ in years. For a seasonal model with $S$ seasons per year, age advances in increments of $1/S$, giving $a = a_\text{rec}, a_\text{rec} + 1/S, \ldots, A_\text{max}$ in years. The `Classes` slot in the `Ages` object stores these values. $n_\text{age}$ is the number of age classes, and the last age class is the plus group when `Ages@PlusGroup = TRUE`.
+
+### Notation {#sec-tech-notation}
+
+The symbols below are used throughout the technical chapters. Symbols used only within one section (for example, the fleet allocation weights $\alpha_f$ in @sec-tech-refpoints, or the composition offset $\Delta_b$ in @sec-tech-observations) are defined where they appear.
+
+| Symbol | Meaning |
+|--------|---------|
+| $s$ | Simulation |
+| $a$ | Age class |
+| $t$ | Time step |
+| $k$ | Area |
+| $l$ | Size class |
+| $f$ | Fleet |
+| $\text{st}$ | Stock |
+| $c$ | Stock complex |
+| $N_{a,k,t}$ | Numbers at age |
+| $M_{a,t}$, $Z_{a,k,t}$ | Natural and total mortality |
+| $F^{\text{int}}$, $F^{\text{ret}}$, $F^{\text{dis}}$ | Fishing mortality by fate: interacting, retained, discarded and dead |
+| $\bar{L}_{a,t}$, $\bar{W}_{a,t}$ | Mean length and weight at age |
+| $\text{mat}_{a,t}$, $f_{a,t}$ | Maturity and fecundity at age |
+| $\xi_{a,t}$ | Post-spawning mortality of semelparous species |
+| $\omega$ | Fraction of the time step elapsed at spawning (`SpawnTimeFrac`) |
+| $v_{a,f,k,t}$, $r_{a,f,k,t}$, $m_{a,f,k,t}$ | Selectivity, retention, and discard mortality at age |
+| $\nu_{f,t}$ | Value of a released fish relative to a retained fish (`ReleaseValue`) |
+| $q$, $E_{f,t}$ | Catchability and effort |
+| $\lambda_{f,t}$ | Effort targeting elasticity (`Targeting`) |
+| $D_{f,k,t}$ | Share of a fleet's effort in area $k$ |
+| $A_k$ | Relative size of area $k$ (`RelativeSize`) |
+| $\mathbf{X}_{a,t}$ | Movement matrix |
+| $\kappa_{\text{st},k,t}$ | Scaling applied when fishing mortality reaches `maxF` |
+| $\tau_{\text{st},f,t}$ | Stock targeting multiplier |
+| $\chi_{f,c}$ | Compliance of a fleet with the TAC or effort limit of a complex |
+| $\Phi_0$, $\Phi_F$ | Spawning production per recruit, unfished and fished |
+| $h$, $CR$ | Steepness and compensation ratio |
+| $b_s$, $\varepsilon_{s,t}$ | Observation bias and error multiplier |
+| $q_s$, $\beta_s$ | Index catchability and hyperstability |
+| $\zeta_f$ | Fraction of catch retained under a bag limit |
+| $\gamma$ | Log effort multiplier for the reference yield |
 
 ## Sampling Parameter Distributions {#sec-tech-sampling}
 
@@ -52,12 +90,12 @@ There are two broad approaches to specifying a schedule (see @sec-schedules for 
 
 - *Constant (time-invariant)*: a fixed value or uniform bounds $[\theta_\text{min}, \theta_\text{max}]$ sampled once per simulation (as in @sec-tech-sampling) and held constant across years: $\theta_{s,t} = \theta_s$ for all $t$.
 
-- *Random walk*: if a parameter `Pars$foo` is accompanied by a paired `Pars$fooSD` entry, a mean-preserving log-normal random walk is applied across years:
+- *Year to year variation*: if a parameter `Pars$foo` is accompanied by a paired `Pars$fooSD` entry, independent lognormal deviations are applied in each year, rescaled to a mean of 1 within each simulation:
 
   $$\theta_{s,t} = \theta_s \cdot \frac{\epsilon_{s,t}}{\bar\epsilon_s}, \quad \log\epsilon_{s,t} \sim \mathcal{N}\!\left(-\tfrac{1}{2}\sigma^2,\; \sigma\right)$$
 
-  where $\sigma$ is the value of `Pars$fooSD` and $\bar\epsilon_s = T^{-1}\sum_t \epsilon_{s,t}$ is the within-simulation mean of the deviates (mean-preserving correction). After processing, the `*SD` entry is removed from the parameter list.
+  where $\sigma$ is the value of `Pars$fooSD` and $\bar\epsilon_s = T^{-1}\sum_t \epsilon_{s,t}$ is the mean of the deviations within a simulation. The deviations are independent between years: this is not a random walk. After processing, the `*SD` entry is removed from the parameter list.
 
-- *Pre-built `Sim × Year` array*: supplied directly inside `Pars`, extended to fill any missing simulation or year indices by repeating year boundary values. The `Year` dimension only needs to span the boundary years where the values change (intermediate years are filled by extension; see `?Extend`). The `Sim` dimension must be either 1 (the same value is used for all simulations) or exactly $n_\text{sim}$ (simulation-specific values).
+- *Pre-built `Sim × Year` array*: supplied directly inside `Pars`, extended to fill any missing simulation or year indices by repeating year boundary values. The `Year` dimension only needs to span the boundary years where the values change (intermediate years are filled by extension; see [`?Extend`](https://msetool.openmse.com/reference/Extend.html)). The `Sim` dimension must be either 1 (the same value is used for all simulations) or exactly $n_\text{sim}$ (simulation-specific values).
 
 Effort trajectories have an additional input form: a data frame of control points with lower and upper bounds at specified years, between which effort is linearly interpolated (see @sec-tech-fleet-schedules).
