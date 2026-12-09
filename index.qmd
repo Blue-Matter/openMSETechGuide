@@ -1,6 +1,10 @@
 # Introduction {#sec-introduction}
 
-`openMSE` is an open source R framework for building operating models, analysing fishery data, and conducting Management Strategy Evaluation (MSE).
+::: bms-badge
+[![](images/logos/bluematter.png){fig-alt="Blue Matter Science logo"}](https://www.bluematterscience.com/)
+:::
+
+`openMSE` is an open source R framework for building operating models, analysing fishery data, and conducting Management Strategy Evaluation (MSE). It is developed and maintained by [Blue Matter Science](https://www.bluematterscience.com/).
 
 ::: callout-tip
 ## General Information
@@ -26,15 +30,30 @@ Each candidate management procedure is tested in closed loop simulation. An oper
 
 `openMSE` is an umbrella R package comprising three core packages:
 
-1. [MSEtool](https://MSEtool.openMSE.com): the Management Strategy Evaluation toolkit. The core package in the collection, containing the primary functions for constructing operating models, simulating fishery dynamics, and running closed-loop MSE.
+:::: package-list
+::: package-item
+[![](images/logos/MSEtool_hex.svg){fig-alt=""}](https://MSEtool.openMSE.com){.package-logo aria-hidden="true" tabindex="-1"}
 
-2. [DLMtool](https://DLMtool.openMSE.com): the Data-Limited Methods toolkit. A library of data-limited management procedures for use with `MSEtool`.
+[MSEtool](https://MSEtool.openMSE.com): the Management Strategy Evaluation toolkit. The core package in the collection, containing the primary functions for constructing operating models, simulating fishery dynamics, and running closed-loop MSE.
+:::
 
-3. [SAMtool](https://SAMtool.openMSE.com): the Stock Assessment Methods toolkit. A library of model-based assessment methods and management procedures for data-intensive applications. Includes the Rapid Conditioning Model.
+::: package-item
+[![](images/logos/DLMtool_hex.svg){fig-alt=""}](https://DLMtool.openMSE.com){.package-logo aria-hidden="true" tabindex="-1"}
+
+[DLMtool](https://DLMtool.openMSE.com): the Data-Limited Methods toolkit. A library of data-limited management procedures for use with `MSEtool`.
+:::
+
+::: package-item
+[![](images/logos/SAMtool_hex.svg){fig-alt=""}](https://SAMtool.openMSE.com){.package-logo aria-hidden="true" tabindex="-1"}
+
+[SAMtool](https://SAMtool.openMSE.com): the Stock Assessment Methods toolkit. A library of model-based assessment methods and management procedures for data-intensive applications. Includes the Rapid Conditioning Model.
+:::
+
+::::
 
 Loading `openMSE` into an R session automatically loads all three packages. Each package has its own documentation page (linked above). This manual focuses on the overall framework. Function and class names in this manual link to their respective help pages.
 
-`openMSE` was developed by Adrian Hordyk, Quang Huynh, and Tom Carruthers at [Blue Matter Science](https://www.bluematterscience.com/).
+The core developers of `openMSE` are Adrian Hordyk, Quang Huynh, and Tom Carruthers at [Blue Matter Science](https://www.bluematterscience.com/).
 
 ## How This Manual Is Organised
 

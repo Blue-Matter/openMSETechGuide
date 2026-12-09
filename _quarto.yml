@@ -14,6 +14,8 @@ book:
   repo-branch: master
   repo-actions: [edit]
   favicon: images/favicon.png
+  page-footer:
+    center: "`openMSE` is developed by [Blue Matter Science](https://www.bluematterscience.com/)"
   date: today
 
   chapters:

@@ -5,7 +5,7 @@
 <meta name="generator" content="quarto-1.9.38">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <meta name="author" content="Adrian Hordyk, Quang Huynh, and Tom Carruthers">
-<meta name="dcterms.date" content="2026-12-08">
+<meta name="dcterms.date" content="2026-12-09">
 <meta name="description" content="Management Strategy Evaluation with openMSE">
 <title>openMSE Technical Manual</title>
 <style>
@@ -78,7 +78,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-4775a9570f386f3b3969406b2cfb22c9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-4b2a5e20a40c97cbfc3aa2a7aaab6d56.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -495,7 +495,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 8, 2026</p>
+      <p class="date">December 9, 2026</p>
     </div>
   </div>
   
@@ -506,7 +506,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </header><section id="sec-introduction" class="level1" data-number="1"><h1 data-number="1">
 <span class="header-section-number">1</span> Introduction</h1>
-<p><code>openMSE</code> is an open source R framework for building operating models, analysing fishery data, and conducting Management Strategy Evaluation (MSE).</p>
+<div class="bms-badge">
+<p><a href="https://www.bluematterscience.com/"><img src="images/logos/bluematter.png" class="img-fluid" alt="Blue Matter Science logo"></a></p>
+</div>
+<p><code>openMSE</code> is an open source R framework for building operating models, analysing fishery data, and conducting Management Strategy Evaluation (MSE). It is developed and maintained by <a href="https://www.bluematterscience.com/">Blue Matter Science</a>.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -542,13 +545,22 @@ Figure&nbsp;1.1: The closed loop simulation used to evaluate a management proced
 <span class="header-section-number">1.1</span> About <code>openMSE</code>
 </h2>
 <p><code>openMSE</code> is an umbrella R package comprising three core packages:</p>
-<ol type="1">
-<li><p><a href="https://MSEtool.openMSE.com">MSEtool</a>: the Management Strategy Evaluation toolkit. The core package in the collection, containing the primary functions for constructing operating models, simulating fishery dynamics, and running closed-loop MSE.</p></li>
-<li><p><a href="https://DLMtool.openMSE.com">DLMtool</a>: the Data-Limited Methods toolkit. A library of data-limited management procedures for use with <code>MSEtool</code>.</p></li>
-<li><p><a href="https://SAMtool.openMSE.com">SAMtool</a>: the Stock Assessment Methods toolkit. A library of model-based assessment methods and management procedures for data-intensive applications. Includes the Rapid Conditioning Model.</p></li>
-</ol>
+<div class="package-list">
+<div class="package-item">
+<p><a href="https://MSEtool.openMSE.com" class="package-logo" aria-hidden="true" tabindex="-1"><img src="images/logos/MSEtool_hex.svg" class="img-fluid" alt=""></a></p>
+<p><a href="https://MSEtool.openMSE.com">MSEtool</a>: the Management Strategy Evaluation toolkit. The core package in the collection, containing the primary functions for constructing operating models, simulating fishery dynamics, and running closed-loop MSE.</p>
+</div>
+<div class="package-item">
+<p><a href="https://DLMtool.openMSE.com" class="package-logo" aria-hidden="true" tabindex="-1"><img src="images/logos/DLMtool_hex.svg" class="img-fluid" alt=""></a></p>
+<p><a href="https://DLMtool.openMSE.com">DLMtool</a>: the Data-Limited Methods toolkit. A library of data-limited management procedures for use with <code>MSEtool</code>.</p>
+</div>
+<div class="package-item">
+<p><a href="https://SAMtool.openMSE.com" class="package-logo" aria-hidden="true" tabindex="-1"><img src="images/logos/SAMtool_hex.svg" class="img-fluid" alt=""></a></p>
+<p><a href="https://SAMtool.openMSE.com">SAMtool</a>: the Stock Assessment Methods toolkit. A library of model-based assessment methods and management procedures for data-intensive applications. Includes the Rapid Conditioning Model.</p>
+</div>
+</div>
 <p>Loading <code>openMSE</code> into an R session automatically loads all three packages. Each package has its own documentation page (linked above). This manual focuses on the overall framework. Function and class names in this manual link to their respective help pages.</p>
-<p><code>openMSE</code> was developed by Adrian Hordyk, Quang Huynh, and Tom Carruthers at <a href="https://www.bluematterscience.com/">Blue Matter Science</a>.</p>
+<p>The core developers of <code>openMSE</code> are Adrian Hordyk, Quang Huynh, and Tom Carruthers at <a href="https://www.bluematterscience.com/">Blue Matter Science</a>.</p>
 </section><section id="how-this-manual-is-organised" class="level2" data-number="1.2"><h2 data-number="1.2" class="anchored" data-anchor-id="how-this-manual-is-organised">
 <span class="header-section-number">1.2</span> How This Manual Is Organised</h2>
 <p>The manual is divided into six parts:</p>
@@ -1018,7 +1030,18 @@ Figure&nbsp;1.1: The closed loop simulation used to evaluate a management proced
   </div>
 </nav>
 </div> <!-- /content -->
+<footer class="footer"><div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p><code>openMSE</code> is developed by <a href="https://www.bluematterscience.com/">Blue Matter Science</a></p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/blue-matter/openMSETechGuide/edit/master/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
 
 
-
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/blue-matter/openMSETechGuide/edit/master/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></div></div></footer></body></html>
+</body></html>

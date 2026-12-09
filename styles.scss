@@ -54,3 +54,45 @@ a:hover {
 div.callout {
   border-left-color: $openmse-orange;
 }
+
+/* Blue Matter Science logo at the top of the Introduction */
+.bms-badge {
+  float: right;
+  width: 170px;
+  margin: 0 0 1em 1.5em;
+}
+.bms-badge img {
+  width: 100%;
+  height: auto;
+}
+
+/* Package list with hex logos in the Introduction */
+.package-list {
+  margin: 1em 0 1.25em;
+}
+.package-item {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  margin-bottom: 0.9em;
+}
+.package-item p {
+  margin: 0;
+}
+.package-item > p:first-child {
+  flex: 0 0 auto;
+}
+.package-item .package-logo img {
+  height: 70px;
+  width: auto;
+}
+
+@media (max-width: 576px) {
+  .bms-badge {
+    float: none;
+    margin: 0 auto 1em;
+  }
+  .package-item .package-logo img {
+    height: 50px;
+  }
+}
