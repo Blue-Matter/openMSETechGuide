@@ -1,0 +1,279 @@
+---
+description: >
+  Quick reference for extracting, summarising, plotting and reshaping the
+  results in openMSE hist and mse objects.
+page-layout: full
+toc: false
+help-links: all
+---
+
+# Exploring Results {.unnumbered}
+
+```{css, echo = FALSE, code = readLines("cheatsheet.css")}
+```
+
+```{r}
+#| include: false
+library(openMSE)
+```
+
+::: {.cs-hidden}
+```r
+library(MSEtool)
+```
+:::
+
+:::::: {.cs-sheet}
+
+<div class="cs-header">
+<h1>Exploring Results</h1>
+<div class="cs-header-right">
+<p>Extract · summarise · plot · reshape `hist` and `mse` objects</p>
+<a class="cs-download" href="exploring-results.pdf" download>Download PDF</a>
+</div>
+</div>
+
+:::: {.cs-panel .cs-wide}
+<h3>Inside hist and mse Objects</h3>
+
+<div class="cs-tree">
+<span class="cs-obj">Hist</span>
+<span class="cs-index">Simulate()</span>
+<span class="cs-parts">`OM` (populated) · `Unfished` · `Reference` · `Data` (simulated data) · historical time series: `Number`, `Biomass`, `SBiomass`, `Landings`, `Discards`, `Effort`, `FDead`, …</span>
+<span class="cs-obj">MSE</span>
+<span class="cs-index">Project()</span>
+<span class="cs-parts">the same time series for the projections, by `MP` · `Hist` (historical part) · `MPs` · `PPD` (data generated for each MP) · `Log`</span>
+</div>
+::::
+
+::::: {.cheatsheet}
+
+:::: {.cs-panel}
+<h3>Extract Time Series</h3>
+
+```r
+SBiomass(MSE)              # data frame
+SBiomass(MSE, Extend = TRUE)
+Landings(MSE, byFleet = TRUE)
+Number(Hist, byAge = TRUE)
+SBiomass(MSE, df = FALSE)  # array
+```
+
+`Biomass()`, `SBiomass()`, `SProduction()`
+: total and spawning biomass, spawning production
+
+`VBiomass(MSE, type)`
+: vulnerable biomass; `type = 'Removals'` or `'Landings'`
+
+`Number()`
+: numbers
+
+`Landings()`, `Discards()`, `Removals()`, `Interactions()`
+: catch by type
+
+`FDead()`, `FRetain()`, `FInteract()`
+: fishing mortality
+
+`Effort()`
+: fishing effort by fleet
+
+<p class="cs-note">Columns: `Sim`, `Stock`, `Year`, `Period`, `Value`; for an `mse`, also `MP` (`'Historical'` for the historical rows).</p>
+::::
+
+:::: {.cs-panel}
+<h3>Common Arguments</h3>
+
+`df = FALSE`
+: return the array instead of a data frame
+
+`byAge`, `byArea`
+: keep the age or area dimension
+
+`byFleet`, `bySize`, `byStock`
+: keep fleet, size or stock (catch functions)
+
+`Reduce = TRUE`
+: values identical across simulations appear once, with `Sim = 1`
+
+`Extend = TRUE`
+: repeat those values for every simulation
+::::
+
+:::: {.cs-panel}
+<h3>Relative to Reference Points</h3>
+
+`B_B0()`, `SB_SB0()`, `SP_SP0()`
+: relative to unfished; `type = 'Equilibrium'` or `'Dynamic'`
+
+`B_BMSY()`, `SB_SBMSY()`, `SP_SPMSY()`
+: relative to the MSY level
+
+`F_FMSY()`
+: fishing mortality relative to FMSY
+::::
+
+:::: {.cs-panel .cs-stack}
+<h3>Reference Points</h3>
+
+`B0(Hist, type)`, `SB0()`, `SP0()`
+: unfished biomass, spawning biomass and production; `type = 'Equilibrium'` or `'Dynamic'`
+
+`MSY()`, `FMSY()`, `BMSY()`, `SBMSY()`, `SPMSY()`
+: MSY reference points
+
+`MSYRefs(Hist)`
+: all MSY reference points
+
+`F01()`, `FMax()`, `FMed()`, `FCrash()`, `FSPR()`, `SPR0()`, `SPRMSY()`, `MGT()`
+: per-recruit reference points and mean generation time; `CalcRefPoints(Hist)` calculates them if missing
+
+`BLow(Hist)`
+: BLow, after `CalcBLow(Hist)` or `SimControl(BLow = TRUE)`
+::::
+
+:::: {.cs-panel}
+<h3>Plot Results</h3>
+
+```r
+PlotDynamics(MSE)
+PlotSBiomass(MSE, relative = 'B0', nsim = 3)
+PlotLandings(MSE, byFleet = TRUE, IncHist = FALSE)
+PlotF(MSE, relative = 'FMSY', byMP = TRUE)
+```
+
+`PlotDynamics()`
+: overview of the dynamics
+
+`PlotBiomass()`, `PlotSBiomass()`, `PlotSProduction()`, `PlotVBiomass()`, `PlotNumber()`, `PlotRecruits()`
+: population
+
+`PlotLandings()`, `PlotDiscards()`, `PlotRemovals()`, `PlotCatch()`, `PlotInteractions()`
+: catch
+
+`PlotF()`, `PlotEffort()`
+: fishing mortality and effort
+
+`PlotLandingsAtAge()`, `PlotLandingsAtSize()`, …
+: composition of the catch
+::::
+
+:::: {.cs-panel}
+<h3>Plot Arguments</h3>
+
+`relative`
+: `'B0'` or `'BMSY'` (biomass); `'FMSY'` (`PlotF()`)
+
+`probs`, `nsim`
+: quantiles of the ribbon; number of simulations drawn as lines
+
+`Years`, `IncHist`
+: years to plot; include the historical period
+
+`byStock`, `byFleet`, `byMP`
+: facet or colour by stock, fleet or MP
+
+`Stocks`, `units`
+: stocks to plot; axis units (e.g. `'t'`)
+
+<p class="cs-note">Plots are `ggplot2` objects, so they can be modified with `+`.</p>
+::::
+
+:::: {.cs-panel}
+<h3>Data in the Results</h3>
+
+```r
+Hist@Data[[1]][[1]]          # sim 1, complex 1
+PPD(MSE)[['CurrentCatch']]   # data for an MP
+```
+
+`PPD(MSE)`
+: data generated in the projections, for each MP and simulation
+
+`PlotData(Data)`
+: plot a `data` object
+
+`TACs(MSE)`
+: TAC advice from each MP
+
+`TACAttainment(MSE)`
+: TACs not caught, and why
+
+`MaxFEffect(MSE)`
+: where the F cap (`maxF`) reduced fishing
+::::
+
+:::: {.cs-panel}
+<h3>Subset &amp; Combine</h3>
+
+```r
+Subset(MSE, MPs = c('CurrentCatch', 'NoFishing'))
+Subset(MSE, Sims = 1:10, Years = 2000:2040)
+Hist(MSE)            # the hist object
+```
+
+`Subset(object, Sims, Years, MPs, Fleets, Stocks)`
+: keep part of an `om`, `hist` or `mse` object
+
+`CombineMSE(MSE_List)`
+: join MSEs run with different simulations
+
+`CombineMP(MSE_List)`
+: join MSEs run with different MPs
+
+`ReduceNSim(Hist, nSim)`
+: keep the first `nSim` simulations of an `om` or `hist`
+::::
+
+:::: {.cs-panel}
+<h3>Work With Arrays</h3>
+
+```r
+arr <- Landings(MSE, df = FALSE)
+dimnames(arr)        # named dimensions
+SumOverFleet(arr)
+Array2DF(arr)
+```
+
+`SumOverAge()`, `SumOverArea()`, `SumOverFleet()`, `SumOverStock()`, `SumOverYear()`
+: sum over a dimension
+
+`ArrayMultiply()`, `ArrayDivide()`, `ArraySum()`, `ArraySubtract()`
+: arithmetic that matches dimensions by name
+
+`ExtendSims(array, nSim)`, `ReduceDims()`
+: expand or collapse dimensions identical across simulations
+
+`Array2DF()`, `DF2Array()`
+: convert between arrays and data frames
+::::
+
+:::: {.cs-panel}
+<h3>Object Information</h3>
+
+`nSim()`, `nStock()`, `nFleet()`, `nArea()`
+: dimensions
+
+`StockNames()`, `FleetNames()`
+: names
+
+`Years(MSE, 'Projection')`
+: historical or projection years
+
+`Log(MSE)`
+: assumptions and warnings recorded during the run
+
+`Save(MSE, path)`
+: save to disk (creates the folders)
+
+`S4SlotSizes(MSE)`
+: memory used by each slot
+::::
+
+:::::
+
+<div class="cs-footer">
+<span>openMSE 2.0 · functions on this sheet are in the MSEtool package</span>
+<span>openmse.com</span>
+</div>
+
+::::::

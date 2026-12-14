@@ -8,6 +8,10 @@ it is written as a call to an MSEtool function (`Simulate()`,
 each topic in a `##` section is linked. Code inside headings, code already inside a link, slot notation
 (`OM@Data`) and code blocks are left alone.
 
+Pages with `help-links: all` in their metadata (the cheatsheets) link every
+mention, including calls with arguments (`Simulate(OM)`). A `topic` attribute
+names the help topic or page explicitly: `nSim(OM) <- 100`{topic="nSim"}.
+
 Every link to the help site, including links written by hand, opens in a new
 tab.
 
@@ -22,6 +26,9 @@ local HELP_URL = "https://msetool.openmse.com/reference/"
 local script_dir = PANDOC_SCRIPT_FILE:match("(.*[/\\])") or "./"
 local index = dofile(script_dir .. "msetool-help-index.lua")
 
+local linked -- topics already linked in the current section
+local link_all -- link every mention, including calls with arguments
+
 local function new_tab(link)
   link.attributes["target"] = "_blank"
   link.attributes["rel"] = "noopener"
@@ -34,10 +41,9 @@ local function topic_of(text)
     or text:match("^([%a%.][%w%._]*)%(%)$")
   if name then return name end
   if index.bare[text] then return text end
+  if link_all then return text:match("^([%a%.][%w%._]*)%(") end
   return nil
 end
-
-local linked -- topics already linked in the current section
 
 local inline_filter = {
   traverse = "topdown",
@@ -54,12 +60,14 @@ local inline_filter = {
     return el, false -- never link code that is already inside a link
   end,
   Code = function(el)
-    local topic = topic_of(el.text)
-    if not topic or linked[topic] then return nil end
-    local page = index.topics[topic]
-    if not page then return nil end
+    local explicit = el.attributes["topic"]
+    el.attributes["topic"] = nil
+    local topic = explicit or topic_of(el.text)
+    if not topic or (linked[topic] and not link_all) then return el end
+    local page = index.topics[topic] or explicit
+    if not page then return el end
     linked[topic] = true
-    return new_tab(pandoc.Link({ el }, HELP_URL .. page .. ".html"))
+    return new_tab(pandoc.Link({ el }, HELP_URL .. page .. ".html")), false
   end,
 }
 
@@ -75,10 +83,13 @@ local block_filter = {
   Plain = function(el) return el:walk(inline_filter), false end,
   -- table and figure captions are inline lists inside other blocks
   Table = function(el) return el:walk(inline_filter), false end,
+  -- definition terms are inline lists
+  DefinitionList = function(el) return el:walk(inline_filter), false end,
 }
 
 function Pandoc(doc)
   linked = {}
+  link_all = pandoc.utils.stringify(doc.meta["help-links"] or "") == "all"
   doc.blocks = doc.blocks:walk(block_filter)
   return doc
 end

@@ -1,0 +1,337 @@
+---
+description: >
+  Quick reference for building openMSE operating models from stock
+  assessments, adding fishery data, and conditioning observation error.
+page-layout: full
+toc: false
+help-links: all
+---
+
+# Importing & Conditioning {.unnumbered}
+
+```{css, echo = FALSE, code = readLines("cheatsheet.css")}
+```
+
+```{r}
+#| include: false
+library(openMSE)
+```
+
+::: {.cs-hidden}
+```r
+library(MSEtool)
+```
+:::
+
+:::::: {.cs-sheet}
+
+<div class="cs-header">
+<h1>Importing &amp; Conditioning</h1>
+<div class="cs-header-right">
+<p>Operating models from assessments · fishery data · conditioned observation error</p>
+<a class="cs-download" href="importing-conditioning.pdf" download>Download PDF</a>
+</div>
+</div>
+
+:::: {.cs-panel .cs-wide}
+<h3>From Assessment and Data to Operating Model</h3>
+
+<div class="cs-flow">
+<span class="cs-obj">Assessment output</span>
+<span class="cs-step">`Import()`</span>
+<span class="cs-obj">OM <small>om + Data</small></span>
+<span class="cs-step">`Simulate()`</span>
+<span class="cs-obj">Hist <small>conditioned Obs</small></span>
+<span class="cs-step">`CompareImport()`</span>
+<span class="cs-obj">Check the fit</span>
+</div>
+<div class="cs-flow-notes">
+<span>Observed data in the OM condition the observation models during `Simulate()`</span>
+<span>Projections then generate data with the conditioned error</span>
+</div>
+::::
+
+::::: {.cheatsheet}
+
+:::: {.cs-panel}
+<h3>Import an Assessment</h3>
+
+```r
+OM <- Import('path/to/SS3/run',
+             nSim = 48, pYear = 30)
+CompareImport(OM)
+```
+
+`Import(x)`
+: find the framework from `x` and build the OM with its importer
+
+`CompareImport(OM)`
+: simulate the historical period and compare it with the assessment
+
+<p class="cs-note">Imported OMs include the observed data, so `Simulate()` conditions the observation models on them.</p>
+::::
+
+:::: {.cs-panel .cs-stack}
+<h3>Assessment Frameworks</h3>
+
+`ImportSS(SSDir)`
+: Stock Synthesis 3: an output directory, `Report.sso`, or `r4ss` output
+
+`ImportBAM(Stock)`
+: Beaufort Assessment Model: a `bamExtras` stock, e.g. `'RedSnapper'` (see `ListBAMStocks()`)
+
+`ImportWHAM(x)`
+: Woods Hole Assessment Model fit (`wham::fit_wham()`)
+
+`ImportJJM(x)`
+: Joint Jack Mackerel model report (`ReadJJM()`)
+
+`ImportFRASAM(x)`
+: `frasam` state-space assessment fit
+
+`ImportAssess(NAA, FAA, MAA, WAA, MatAA)`
+: any age-structured assessment, from its estimated numbers-at-age, F-at-age and biology
+::::
+
+:::: {.cs-panel}
+<h3>Stock Synthesis 3</h3>
+
+`ImportSSData(SSDir)`
+: the fishery data only
+
+`ImportSSReport(SSDir)`
+: read the SS3 report(s) once, then pass to `ImportSS()`
+
+`GetSSRefPoints(SSDir)`
+: SS3 reference points
+
+<p class="cs-note">A vector of `SSDir` paths imports one simulation per SS3 run. Set `R0Units`, `LengthUnits` and `WeightUnits`; SS3 does not report them. Requires the `r4ss` package.</p>
+::::
+
+:::: {.cs-panel}
+<h3>Import Options</h3>
+
+`nSim`, `pYear`
+: simulations; projection years
+
+`StockName`, `FleetNames`
+: names for the imported stock and fleets
+
+`MPStartYear`, `InterimAdvice`
+: first year MPs are applied; catch or effort before then
+
+`Seed`
+: random seed of the OM
+
+`populate = FALSE`
+: return the OM before it is populated
+
+`ProcError`
+: process error in a state-space assessment (WHAM, JJM, frasam, `ImportAssess()`)
+::::
+
+:::: {.cs-panel}
+<h3>Process Error</h3>
+
+State-space assessments estimate process error, so numbers-at-age cannot be reproduced from F and M alone:
+
+`'none'`
+: F and M as estimated; numbers-at-age diverge
+
+`'N'`
+: deviations in numbers-at-age (`ProcessError()`); reproduces numbers, catch and F
+
+`'M'`
+: adjust M to reproduce numbers-at-age
+
+`'MF'`
+: adjust M and F to reproduce numbers- and catch-at-age
+::::
+
+:::: {.cs-panel}
+<h3>Convert Legacy Objects</h3>
+
+`Convert(x)`
+: convert any legacy (v3) object: `OM`, `MOM`, `Stock`, `Fleet`, `Obs`, `Imp`, `Data`
+
+`ConvertOM(OM, CurrentYear)`
+: legacy `OM` to `om`
+
+`ConvertData(x)`
+: legacy `Data` to `data`
+::::
+
+:::: {.cs-panel}
+<h3>The Data Object</h3>
+
+```r
+# landings, cpue: matrices with
+# dimnames list(Year = yrs, Fleet = 'Trawl')
+MyData <- Data(
+  Name     = 'My Fishery',
+  Years    = yrs,
+  Landings = CatchData(Name  = 'Trawl',
+                       Value = landings,
+                       Units = 'Biomass'),
+  CPUE     = IndicesData(Name  = 'Trawl',
+                         Value = cpue,
+                         Units = 'Biomass'))
+PlotData(MyData)
+```
+
+`Landings`, `Discards`
+: `CatchData()`: `Value` is `Year × Fleet`
+
+`CPUE`, `Survey`
+: `IndicesData()`: `Value` is `Year × Index`
+
+`LandingsAtAge`, `SurveyAtAge`, …
+: `CompData()`: `Value` is `Year × Fleet × Class`
+
+`Effort`
+: `EffortData()`: `Value` is `Year × Fleet`
+
+<p class="cs-note">A `CPUE` index is matched to the fleet with the same `Name`. An optional `CV` is an array the same shape as `Value`. Catch in biomass must be in the OM's `Weight` units; values are not rescaled.</p>
+::::
+
+:::: {.cs-panel}
+<h3>Add Data to an OM</h3>
+
+```r
+Data(OM) <- MyData         # one stock or complex
+Data(OM) <- list(D1, D2)   # one per complex
+Hist <- Simulate(OM)
+```
+
+`PlotData()`, `PlotCPUE()`, `PlotSurvey()`
+: plot a `data` object
+
+`DataTrim(Data, Year)`
+: keep the years up to `Year`
+
+`AnnualData(Data)`
+: aggregate seasonal data to annual
+
+`CheckCatch(Data)`
+: check catch data are present and units match
+::::
+
+:::: {.cs-panel}
+<h3>Add an Index</h3>
+
+```r
+# survey: values named by year
+OM <- AddIndex(OM, Value = survey,
+               Name = 'Acoustic', CV = 0.2,
+               Selectivity = 'SBiomass')
+```
+
+`AddIndex(OM, Value)`
+: add an index and its observation model in one step
+
+`AddAgeIndices(OM, Value)`
+: one index per age class, from a `Year × Age` matrix
+
+<p class="cs-note">`Selectivity`: `'Biomass'`, `'SBiomass'` or values named by age. Required unless the index is named after a fleet, which then uses that fleet's selectivity.</p>
+::::
+
+:::: {.cs-panel}
+<h3>Composition Data</h3>
+
+```r
+# caa: Year x Fleet x Class array of counts
+LandingsAtAge(MyData) <- CompData(
+  Name    = 'Trawl',
+  Value   = caa,
+  Classes = 0:20,
+  Units   = 'years')
+```
+
+<p class="cs-note">Use `NA` for years without samples. Size compositions take a list of class vectors in `Classes`, one per fleet.</p>
+::::
+
+:::: {.cs-panel}
+<h3>Interim Years</h3>
+
+When MPs start some years after the last historical year:
+
+```r
+MPStartYear(OM) <- 2028
+InterimAdvice(OM) <- data.frame(
+  Year = 2026:2027, Type = 'TAC',
+  Mean = 3000, CV = 0.1)
+```
+
+`InterimAdvice(OM)`
+: `Year`, `Type` (`'TAC'` or `'Effort'`), `Mean`, optional `CV`, `Fleet` and `Complex`
+::::
+
+:::: {.cs-panel}
+<h3>What Is Conditioned</h3>
+
+`Simulate()` compares the observed data with the simulated fishery and sets the observation models:
+
+`Landings`, `Discards`, `Effort`
+: bias and CV of the observation error
+
+`CPUE`, `Survey`
+: residual SD and autocorrelation (`AC`); hyperstability `Beta`
+
+`LandingsAtAge`, …
+: `SampleSize`, effective sample size (`ESS`) and bias by class (`Shift`)
+
+Projection years then use the conditioned error. Values you set in an `Obs` model (e.g. `Bias`) are kept; leave them empty to use the conditioned values.
+
+`SimControl(ConditionObs = TRUE)`
+: switch conditioning on or off
+
+`SimControl(EstimateBeta = TRUE)`
+: estimate `Beta` for each index (fixed at 1 by default)
+::::
+
+:::: {.cs-panel}
+<h3>Check the Fit</h3>
+
+```r
+IndexFitTable(Hist, type = 'CPUE')
+PlotIndexFit(Hist, type = 'Survey')
+Obs(Hist@OM)[[1]][[1]]      # conditioned Obs
+```
+
+`IndexFitTable(Hist)`
+: `Beta`, `SD`, `AC` and fit diagnostics for each index
+
+`PlotIndexFit(Hist)`
+: observed and simulated indices
+
+`ConditioningTable(Hist)`, `PlotConditioning(Hist)`
+: observation error estimated for each data series, and how
+
+`CalcIndexResiduals(ObservedIndex, SimulatedIndex)`
+: index residuals and their statistics
+
+`Log(Hist)`
+: assumptions and warnings recorded while conditioning
+::::
+
+:::: {.cs-panel}
+<h3>Multiple Stocks and Fleets</h3>
+
+`CombineOMs(OM_List)`
+: join imported single-stock OMs (with the same fleets)
+
+`StandardizeEffort(OM)`
+: make each fleet's effort identical across stocks and fit stock targeting
+
+`FitStockTargeting(OM)`
+: fit how each fleet's effort is split among stocks
+::::
+
+:::::
+
+<div class="cs-footer">
+<span>openMSE 2.0 · functions on this sheet are in the MSEtool package</span>
+<span>openmse.com</span>
+</div>
+
+::::::

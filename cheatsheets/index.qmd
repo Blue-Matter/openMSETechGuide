@@ -1,0 +1,14 @@
+# Cheatsheets {#sec-cheatsheets .unnumbered}
+
+The cheatsheets are two-page quick references to the main `openMSE` functions and workflows. Each one links to the full documentation of every function it lists, and can be downloaded as a PDF for printing (A4 landscape).
+
+| Cheatsheet | Covers | PDF |
+|:--|:--|:--|
+| [openMSE at a Glance](openMSE-at-a-glance.qmd) | The workflow, object classes, operating model components, simulating, projecting, and results | [PDF](openMSE-at-a-glance.pdf) |
+| [Building Operating Models](building-operating-models.qmd) | Stock, fleet, observation, and implementation components and their parameters | [PDF](building-operating-models.pdf) |
+| [Importing & Conditioning](importing-conditioning.qmd) | Importing assessments, adding data and indices, and checking the conditioning | [PDF](importing-conditioning.pdf) |
+| [Exploring Results](exploring-results.qmd) | Extracting, summarising, plotting, and reshaping `hist` and `mse` objects | [PDF](exploring-results.pdf) |
+| [Management Procedures](management-procedures.qmd) | Writing management procedures, the `data` object, and advice | [PDF](management-procedures.pdf) |
+| [Evaluating & Diagnosing](evaluating-diagnosing.qmd) | Performance metrics, trade-offs, Slick, and convergence diagnostics | [PDF](evaluating-diagnosing.pdf) |
+| [Tuning Management Procedures](tuning.qmd) | Tuning management procedures to performance targets | [PDF](tuning.pdf) |
+| [Migrating to openMSE 2.0](migrating.qmd) | New classes, converting objects, and equivalent functions | [PDF](migrating.pdf) |

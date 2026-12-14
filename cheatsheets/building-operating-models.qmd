@@ -1,0 +1,356 @@
+---
+description: >
+  Quick reference for building openMSE operating models: stocks, fleets,
+  observation and implementation models, and multi-stock OMs.
+page-layout: full
+toc: false
+help-links: all
+---
+
+# Building Operating Models {.unnumbered}
+
+```{css, echo = FALSE, code = readLines("cheatsheet.css")}
+```
+
+```{r}
+#| include: false
+library(openMSE)
+```
+
+::: {.cs-hidden}
+```r
+library(MSEtool)
+```
+:::
+
+:::::: {.cs-sheet}
+
+<div class="cs-header">
+<h1>Building Operating Models</h1>
+<div class="cs-header-right">
+<p>Stocks · fleets · observation &amp; implementation models · multi-stock OMs</p>
+<a class="cs-download" href="building-operating-models.pdf" download>Download PDF</a>
+</div>
+</div>
+
+:::: {.cs-panel .cs-wide}
+<h3>Structure of an Operating Model</h3>
+
+<div class="cs-tree">
+<span class="cs-obj">Stock</span>
+<span class="cs-index">[[stock]]</span>
+<span class="cs-parts">`Ages()` `Length()` `Weight()` `NaturalMortality()` `Maturity()` `Fecundity()` `SRR()` `Spatial()` `Depletion()` `ProcessError()`</span>
+<span class="cs-obj">Fleet</span>
+<span class="cs-index">[[stock]][[fleet]]</span>
+<span class="cs-parts">`Effort()` `Catchability()` `Selectivity()` `Retention()` `DiscardMortality()`</span>
+<span class="cs-obj">Obs</span>
+<span class="cs-index">[[complex]][[fleet]]</span>
+<span class="cs-parts">`Landings` `Discards` `CPUE` `Survey` `Effort` `LandingsAtAge` `LandingsAtSize` `SurveyAtAge` …</span>
+<span class="cs-obj">Imp</span>
+<span class="cs-index">[[complex]][[fleet]]</span>
+<span class="cs-parts">`TAC` `Effort` `Size`</span>
+</div>
+::::
+
+::::: {.cheatsheet}
+
+:::: {.cs-panel}
+<h3>Create an OM</h3>
+
+```r
+MyOM <- OM(Name        = 'My OM',
+           nSim        = 48,
+           nYear       = 30,
+           pYear       = 20,
+           CurrentYear = 2025,
+           Stock = ButterfishExStock,
+           Fleet = AsympExFleet,
+           Obs   = AgeStructuredObs,
+           Imp   = FullComplianceImp)
+```
+
+`nSim`, `nYear`, `pYear`
+: simulations; historical, projection years
+
+`CurrentYear`, `Seasons`
+: last historical year; time steps per year
+
+`Interval`, `DataLag`
+: management interval; data lag (years)
+
+`MPStartYear`, `maxF`, `Seed`
+: first MP year; maximum F; random seed
+::::
+
+:::: {.cs-panel}
+<h3>Parameter Values</h3>
+
+Parameters accept the same forms throughout:
+
+`0.2`
+: fixed for all simulations
+
+`c(0.1, 0.3)`
+: sampled uniformly for each simulation (unless `nSim = 2`)
+
+`runif(nSim, …)`
+: one value per simulation (length `nSim`)
+
+`array` `Sim × Year`
+: varying by simulation and year
+
+`LinfSD = 0.05`
+: adds a random walk over years to `Linf` (any parameter + `SD`)
+
+`Model` is found from the parameter names; `LengthModels()`, `SelectivityModels()`, `SRRModels()`, … list the models and their parameters.
+::::
+
+:::: {.cs-panel .cs-stack}
+<h3>Stock Components</h3>
+
+`Ages(MaxAge)`
+: age classes; `MinAge`, `PlusGroup`
+
+`Length(Pars, CVatAge)`
+: `vonBert` (`Linf`, `K`, `t0`), `Richards`, `Gompertz`, `Brody`
+
+`Weight(Pars)`
+: `WeightatMeanLength` (`alpha`, `beta`), …
+
+`NaturalMortality(Pars)`
+: `MortalityAtAge` (`M`), `LorenzenMortalityLength`, …
+
+`Maturity(Pars)`
+: `MaturityAtLength` (`L50`, `L50_95`), `MaturityAtAge`, …
+
+`Fecundity(Pars)`
+: `FecundityAtLength`, `FecundityAtAge`, …
+
+`SRR(Pars, R0, SD, AC)`
+: `BevertonHolt` (`h`), `Ricker` (`hR`), `HockeyStick` (`Shinge`)
+
+`Spatial(UnfishedDist, ProbStaying, RelativeSize)`
+: areas and movement
+
+`Depletion(Final, Reference)`
+: depletion in the last historical year (`'B0'` or `'SB0'`)
+
+`ProcessError(SD, AC)`
+: optional process error in numbers-at-age
+::::
+
+:::: {.cs-panel}
+<h3>Build a Stock</h3>
+
+```r
+MyStock <- Stock(Name       = 'My Stock',
+                 CommonName = 'Butterfish')
+Ages(MyStock) <- Ages(MaxAge = 8)
+Length(MyStock) <- Length(
+  Pars    = list(Linf = c(38, 42),
+                 K    = c(0.16, 0.24),
+                 t0   = -0.03),
+  CVatAge = 0.1, Units = 'cm')
+Weight(MyStock) <- Weight(
+  Pars  = list(alpha = 1.6e-05, beta = 3.1),
+  Units = 'kg')
+NaturalMortality(MyStock) <- NaturalMortality(
+  Pars = list(M = c(0.7, 0.9)))
+Maturity(MyStock) <- Maturity(
+  Pars = list(L50 = c(9, 11), L50_95 = 3))
+SRR(MyStock) <- SRR(
+  Pars = list(h = c(0.6, 0.9)),
+  R0 = 1000, SD = c(0.5, 0.8), AC = 0.3)
+Depletion(MyStock) <- Depletion(
+  Final = c(0.2, 0.5))
+PlotStock(MyStock)
+```
+::::
+
+:::: {.cs-panel}
+<h3>Multiple Stocks</h3>
+
+```r
+OM <- OM(
+  Stock = list(AlbacoreExStock, ButterfishExStock),
+  Fleet = list(list(AsympExFleet, DomeExFleet),
+               list(AsympExFleet, DomeExFleet)),
+  Obs   = DataRichObs,
+  Imp   = FullComplianceImp,
+  Complexes = list(Tuna = 1, Other = 2))
+```
+
+A single object is recycled across stocks and fleets.
+
+`Complexes`
+: stocks managed and observed together; `Obs` and `Imp` are indexed by complex
+
+`Herm(From, To, Frac)`
+: sex change from one stock to another (`HermOM`)
+
+`CatchFrac`, `FleetAllocation`
+: historical catch split among fleets; TAC split in projections
+::::
+
+:::: {.cs-panel .cs-stack}
+<h3>Fleet Components</h3>
+
+`Effort(Effort)`
+: historical effort: a `Sim × Year` array or control points
+
+`Catchability(Efficiency, qCV, qInc)`
+: catchability, variability, trend; solved from `Depletion`
+
+`Selectivity(Pars, isRel)`
+: `DoubleNormal` (`L5`, `LFS`, `Vmaxlen`), `SelectivityAtLength`, `SelectivityAtAge`, …
+
+`Retention(Pars, isRel)`
+: `DoubleNormalRetention` (`LR5`, `LFR`, `Rmaxlen`), `RetentionAtLength`, …
+
+`DiscardMortality(MeanAtAge)`
+: fraction of discards that die
+
+<p class="cs-note">With `isRel = TRUE`, length parameters are multiples of the stock's length at 50% maturity.</p>
+::::
+
+:::: {.cs-panel}
+<h3>Build a Fleet</h3>
+
+```r
+MyFleet <- Fleet(Name = 'Trawl')
+Effort(MyFleet) <- Effort(
+  Effort = data.frame(Year  = c(0, 0.5, 1),
+                      Lower = c(0, 0.6, 0.8),
+                      Upper = c(0, 0.8, 1),
+                      CV    = 0.1))
+Selectivity(MyFleet) <- Selectivity(
+  Pars  = list(L5 = 0.4, LFS = 0.8,
+               Vmaxlen = c(0.4, 1)),
+  isRel = TRUE)
+PlotFleet(MyFleet)
+```
+
+<p class="cs-note">`Year`: calendar years, or fractions of the historical period (0 = first, 1 = last). Effort is sampled between `Lower` and `Upper`, then scaled to 1 in the last year.</p>
+::::
+
+:::: {.cs-panel}
+<h3>Observation Models</h3>
+
+```r
+MyObs <- Obs('My Obs')
+Landings(MyObs) <- CatchObs(CV   = c(0.1, 0.2),
+                            Bias = c(0.8, 1))
+Survey(MyObs) <- IndicesObs(CV = c(0.15, 0.3),
+                            Selectivity = 'Biomass')
+LandingsAtAge(MyObs) <- CompObs(
+  SampleSize = c(200, 400),
+  ESS        = c(50, 100))
+```
+
+`CatchObs()`
+: `Landings`, `Discards`
+
+`IndicesObs()`
+: `CPUE`, `Survey`
+
+`CompObs()`
+: `LandingsAtAge`, `LandingsAtSize`, …
+
+`EffortObs()`
+: `Effort`
+
+Examples: `AgeStructuredObs`, `LengthStructuredObs`, `CatchAndSurveyObs`, `CommercialFleetObs`, `DataRichObs`.
+::::
+
+:::: {.cs-panel}
+<h3>Implementation Models</h3>
+
+```r
+MyImp <- Imp('My Imp',
+  TAC  = ImpSlot(Mean = c(1, 1.2), SD = 0.1),
+  Size = ImpSlot(Compliance = 0.6))
+```
+
+`TAC`, `Effort`
+: realised / advised ratio: `Mean` (bias) and `SD`
+
+`Size`
+: `Compliance` with size limits
+
+Examples: `FullComplianceImp`, `OverageImp`, `UnderageImp`, `PartialSizeComplianceImp`.
+::::
+
+:::: {.cs-panel}
+<h3>Access &amp; Modify</h3>
+
+```r
+st <- Stock(OM)[[1]]             # always a list
+fl <- Fleet(OM)[[1]][[2]]        # [[stock]][[fleet]]
+
+Pars(Length(st))                 # inspect
+M <- NaturalMortality(st)
+Pars(M) <- list(M = 0.3)
+NaturalMortality(st) <- M
+Stock(OM)[[1]] <- st             # assign back
+```
+
+`StockNames()`, `FleetNames()`
+: names
+
+`nStock()`, `nFleet()`, `nArea()`
+: dimensions
+
+`Years(OM, 'Historical')`
+: historical or projection years
+
+`Length(OM)`, `Selectivity(OM)`, …
+: the component for every stock
+
+<p class="cs-note">Setters also work on the OM, e.g. `Length(OM) <- x`; with several stocks (or fleets), `x` is a list named by stock (or fleet).</p>
+::::
+
+:::: {.cs-panel .cs-stack}
+<h3>Check &amp; Visualise</h3>
+
+`CheckOM(OM)`
+: report missing components
+
+`PopulateOM(OM)`
+: sample parameters for every simulation and year
+
+`PlotStock()`, `PlotFleet()`
+: all schedules of a stock or fleet
+
+`PlotLength()`, `PlotWeight()`, `PlotMaturity()`, `PlotNaturalMortality()`, `PlotFecundity()`, `PlotSRR()`, `PlotRecDevs()`, `PlotSpatial()`, `PlotDepletion()`, `PlotALK()`
+: stock schedules
+
+`PlotSelectivity()`, `PlotRetention()`, `PlotDiscardMortality()`, `PlotEffort()`, `PlotCatchability()`
+: fleet schedules
+
+Each accepts a stock, fleet or OM, e.g. `PlotSelectivity(OM)` for all fleets.
+::::
+
+:::: {.cs-panel}
+<h3>Combine &amp; Subset</h3>
+
+`AddFleet(OM, FleetName, Fleet)`
+: add a fleet
+
+`CombineFleets(OM)`
+: merge fleets, preserving total F
+
+`CombineOMs(OM_List)`
+: join OMs with the same fleets into a multi-stock OM
+
+`Subset(OM, Stocks = 1)`
+: keep some `Sims`, `Years`, `Stocks` or `Fleets`
+::::
+
+:::::
+
+<div class="cs-footer">
+<span>openMSE 2.0 · functions on this sheet are in the MSEtool package</span>
+<span>openmse.com</span>
+</div>
+
+::::::

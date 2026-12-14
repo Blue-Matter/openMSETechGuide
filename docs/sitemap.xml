@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://docs.openMSE.com/index.html</loc>
-    <lastmod>2026-12-09T19:54:23.349Z</lastmod>
+    <lastmod>2026-12-14T16:46:30.232Z</lastmod>
   </url>
   <url>
     <loc>https://docs.openMSE.com/start-overview.html</loc>
@@ -169,11 +169,47 @@
     <lastmod>2026-12-08T23:53:52.966Z</lastmod>
   </url>
   <url>
+    <loc>https://docs.openMSE.com/cheatsheets/index.html</loc>
+    <lastmod>2026-12-14T16:37:57.492Z</lastmod>
+  </url>
+  <url>
+    <loc>https://docs.openMSE.com/cheatsheets/openMSE-at-a-glance.html</loc>
+    <lastmod>2026-12-14T16:42:27.872Z</lastmod>
+  </url>
+  <url>
+    <loc>https://docs.openMSE.com/cheatsheets/building-operating-models.html</loc>
+    <lastmod>2026-12-14T16:42:27.870Z</lastmod>
+  </url>
+  <url>
+    <loc>https://docs.openMSE.com/cheatsheets/importing-conditioning.html</loc>
+    <lastmod>2026-12-14T16:42:27.871Z</lastmod>
+  </url>
+  <url>
+    <loc>https://docs.openMSE.com/cheatsheets/exploring-results.html</loc>
+    <lastmod>2026-12-14T16:42:27.871Z</lastmod>
+  </url>
+  <url>
+    <loc>https://docs.openMSE.com/cheatsheets/management-procedures.html</loc>
+    <lastmod>2026-12-14T16:42:27.872Z</lastmod>
+  </url>
+  <url>
+    <loc>https://docs.openMSE.com/cheatsheets/evaluating-diagnosing.html</loc>
+    <lastmod>2026-12-14T16:42:27.871Z</lastmod>
+  </url>
+  <url>
+    <loc>https://docs.openMSE.com/cheatsheets/tuning.html</loc>
+    <lastmod>2026-12-14T16:42:27.872Z</lastmod>
+  </url>
+  <url>
+    <loc>https://docs.openMSE.com/cheatsheets/migrating.html</loc>
+    <lastmod>2026-12-14T16:42:27.872Z</lastmod>
+  </url>
+  <url>
     <loc>https://docs.openMSE.com/app-acknowledgements.html</loc>
     <lastmod>2026-12-08T23:37:27.854Z</lastmod>
   </url>
   <url>
     <loc>https://docs.openMSE.com/app-changes.html</loc>
-    <lastmod>2026-12-08T23:37:27.522Z</lastmod>
+    <lastmod>2026-12-14T16:38:05.105Z</lastmod>
   </url>
 </urlset>

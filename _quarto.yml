@@ -2,6 +2,8 @@ project:
   type: book
   output-dir: docs
   post-render: fix-chapter-refs.R
+  resources:
+    - cheatsheets/*.pdf
 
 book:
   title: "openMSE Technical Manual"
@@ -68,6 +70,16 @@ book:
         - tech-advice-singlestock.qmd
         - tech-advice-multifleet.qmd
         - tech-stock-targeting.qmd
+    - part: cheatsheets/index.qmd
+      chapters:
+        - cheatsheets/openMSE-at-a-glance.qmd
+        - cheatsheets/building-operating-models.qmd
+        - cheatsheets/importing-conditioning.qmd
+        - cheatsheets/exploring-results.qmd
+        - cheatsheets/management-procedures.qmd
+        - cheatsheets/evaluating-diagnosing.qmd
+        - cheatsheets/tuning.qmd
+        - cheatsheets/migrating.qmd
   appendices:
     - app-acknowledgements.qmd
     - app-changes.qmd

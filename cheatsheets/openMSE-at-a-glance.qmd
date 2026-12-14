@@ -1,0 +1,361 @@
+---
+description: >
+  Quick reference for building operating models, running closed-loop
+  simulations, and evaluating management procedures with openMSE.
+page-layout: full
+toc: false
+help-links: all
+---
+
+# openMSE at a glance {.unnumbered}
+
+```{css, echo = FALSE, code = readLines("cheatsheet.css")}
+```
+
+```{r}
+#| include: false
+library(openMSE)
+```
+
+::: {.cs-hidden}
+```r
+library(MSEtool)
+```
+:::
+
+:::::: {.cs-sheet}
+
+<div class="cs-header">
+<h1>openMSE at a glance</h1>
+<div class="cs-header-right">
+<p>Build operating models · simulate the fishery · test management procedures · evaluate performance</p>
+<a class="cs-download" href="openMSE-at-a-glance.pdf" download>Download PDF</a>
+</div>
+</div>
+
+:::: {.cs-panel .cs-wide}
+<h3>The openMSE Workflow</h3>
+
+<div class="cs-flow">
+<span class="cs-obj">Stock · Fleet · Obs · Imp</span>
+<span class="cs-step">`OM()`</span>
+<span class="cs-obj">OM <small>om</small></span>
+<span class="cs-step">`Simulate()`</span>
+<span class="cs-obj">Hist <small>hist</small></span>
+<span class="cs-step">`Project()`</span>
+<span class="cs-obj">MSE <small>mse</small></span>
+<span class="cs-step">`PM_*()`{topic="PM"}</span>
+<span class="cs-obj">Performance &amp; trade-offs</span>
+</div>
+<div class="cs-flow-notes">
+<span>`runMSE(OM, MPs)` runs `Simulate()` and `Project()` in one step</span>
+<span>`Hist(MSE)` recovers the `hist` object to test more MPs</span>
+</div>
+::::
+
+::::: {.cheatsheet}
+
+:::: {.cs-panel}
+<h3>Get Started</h3>
+
+```r
+library(openMSE)
+
+OM   <- SingleStockOM
+Hist <- Simulate(OM)
+MPs  <- c('CurrentCatch', 'NoFishing')
+MSE  <- Project(Hist, MPs = MPs)
+PlotSBiomass(MSE, relative = 'B0')
+```
+
+Example operating models:
+
+`SingleStockOM`
+: one stock, one fleet
+
+`TwoFleetOM`
+: one stock, two fleets
+
+`MultiStockOM`
+: two stocks, multiple fleets
+
+`ComplexOM`
+: stocks managed as a complex
+
+`SeasonalSpatialOM`
+: seasonal time steps, two areas
+
+`HermOM`
+: hermaphroditic stock (sex change)
+::::
+
+:::: {.cs-panel}
+<h3>Core Objects</h3>
+
+| Object | Created by | Contains |
+|:--|:--|:--|
+| `om` | `OM()`, `Import()` | Stock, fleet, observation and implementation models; `nSim`, `nYear`, `pYear` |
+| `hist` | `Simulate()` | Historical dynamics, reference points, simulated data |
+| `mse` | `Project()`, `runMSE()` | Historical and projected dynamics for each MP |
+| `data` | `Simulate()`, `Data()` | Fishery data passed to MPs |
+| `advice` | an MP, `Advice()` | Management advice, e.g. a TAC |
+| `pm` | `PM_*()`{topic="PM"}, `NewPM()` | Performance metric results |
+::::
+
+:::: {.cs-panel}
+<h3>Build an Operating Model</h3>
+
+```r
+MyOM <- OM(Name  = 'My OM',
+           nSim  = 48,
+           nYear = 30,
+           pYear = 20,
+           Stock = ButterfishExStock,
+           Fleet = AsympExFleet,
+           Obs   = AgeStructuredObs,
+           Imp   = FullComplianceImp)
+CheckOM(MyOM)  # missing components
+MyOM           # print a summary
+```
+
+`nSim`, `nYear`, `pYear`: number of simulations, historical years and projection years.
+
+Set components with their constructors:
+
+```r
+MyStock <- ButterfishExStock
+Length(MyStock) <- Length(
+  Pars = list(Linf = c(38, 42),
+              K    = 0.2,
+              t0   = 0),
+  Units = 'cm')
+PlotLength(MyStock)
+```
+
+<p class="cs-note">A value given as `c(lower, upper)` is sampled uniformly for each simulation (unless `nSim = 2`).</p>
+::::
+
+:::: {.cs-panel}
+<h3>Components &amp; Examples</h3>
+
+`Stock()`
+: `Ages()`, `Length()`, `Weight()`, `NaturalMortality()`, `Maturity()`, `Fecundity()`, `SRR()`, `Spatial()`, `Depletion()`
+
+`Fleet()`
+: `Effort()`, `Catchability()`, `Selectivity()`, `Retention()`, `DiscardMortality()`
+
+`Obs()`
+: observation error for catch, indices, compositions
+
+`Imp()`
+: implementation error for TACs, effort, size limits
+
+Every component has a getter and setter: `nSim(OM) <- 100`{topic="nSim"}, `Stock(OM) <- MyStock`{topic="Stock"}.
+
+Examples: `AlbacoreExStock`, `ButterfishExStock`, `GrouperFemaleExStock`, `AsympExFleet`, `DomeExFleet`, `AgeStructuredObs`, `DataRichObs`, `CatchAndSurveyObs`, `FullComplianceImp`, `OverageImp`.
+::::
+
+:::: {.cs-panel}
+<h3>Other Ways to Get an OM</h3>
+
+`Import(x)`
+: from a stock assessment: SS3, BAM, WHAM, JJM or frasam
+
+`CompareImport(OM)`
+: check the OM reproduces the assessment
+
+`Convert(OM)`
+: from a legacy (v3) `OM` object
+
+`CombineOMs(OM_List)`
+: combine OMs into a multi-stock OM
+
+`AddFleet(OM, FleetName)`
+: add a fleet to an OM
+
+`Subset(OM, Sims = 1:10)`
+: subset simulations, years, fleets or stocks
+::::
+
+:::: {.cs-panel}
+<h3>Simulate the Historical Period</h3>
+
+```r
+Hist <- Simulate(OM)
+Hist <- Simulate(OM, nSim = 10)  # test run
+Hist                             # summary
+```
+
+`SetupParallel()`
+: start workers, then use `parallel = TRUE`
+
+`SimControl()`
+: switch simulation steps on or off: `control = SimControl(MSYRefs = FALSE)`{topic="SimControl"}
+::::
+
+:::: {.cs-panel}
+<h3>Project Management Procedures</h3>
+
+```r
+MPs <- c('CurrentCatch', 'IndexTarget')
+MSE <- Project(Hist, MPs = MPs)
+MSE <- runMSE(OM, MPs = MPs)
+
+# test more MPs later
+MSE2 <- Project(Hist(MSE), MPs = 'NoFishing')
+```
+
+`ExampleMPs()`
+: simple example MPs
+
+`ReferenceMPs()`
+: `refFMSY`, `refFCurr`, `NoFishing`, …
+::::
+
+:::: {.cs-panel}
+<h3>Write a Management Procedure</h3>
+
+An MP is a function of a `data` object that returns an `advice` object:
+
+```r
+FixedTAC <- function(Data) {
+  Advice(TAC = 5000)
+}
+class(FixedTAC) <- 'mp'
+
+MSE <- Project(Hist, MPs = 'FixedTAC')
+```
+
+`Data@Landings`, `Data@CPUE`, `Data@Survey`, `Data@LandingsAtAge`, … hold the data available to the MP; `Advice()` also sets effort, closures and size limits.
+::::
+
+:::: {.cs-panel}
+<h3>Extract Results</h3>
+
+Each returns a data frame with columns `Sim`, `Stock`, `Year`, `Period`, `Value` (and `MP` for `mse` objects):
+
+`Biomass()`, `SBiomass()`, `SProduction()`
+: total & spawning biomass, spawning production
+
+`Number()`
+: numbers
+
+`Landings()`, `Discards()`, `Removals()`
+: catch by type
+
+`FDead()`, `FRetain()`
+: fishing mortality
+
+`Effort()`
+: fishing effort by fleet
+
+`B_B0()`, `SB_SB0()`, `SB_SBMSY()`, `F_FMSY()`
+: relative to reference points
+
+`B0()`, `SB0()`, `BMSY()`, `FMSY()`
+: reference points (`hist`)
+
+`TACs(MSE)`
+: TAC advice from each MP
+
+Common arguments: `byAge`, `byArea`, `byFleet`, `df = FALSE` (return the array).
+::::
+
+:::: {.cs-panel}
+<h3>Plot</h3>
+
+`plot(Hist)`{topic="plot_hist"}, `plot(MSE)`{topic="plot_hist"}
+: overview plots
+
+`PlotSBiomass()`, `PlotBiomass()`
+: biomass; `relative = 'B0'` or `'BMSY'` for relative values
+
+`PlotLandings()`, `PlotRemovals()`, `PlotF()`, `PlotEffort()`
+: catch, fishing mortality and effort
+
+`PlotStock()`, `PlotFleet()`
+: component schedules
+
+`PlotLength()`, `PlotSelectivity()`, …
+: individual schedules
+::::
+
+:::: {.cs-panel}
+<h3>Evaluate Performance</h3>
+
+```r
+pm <- PM_SBSBMSY(MSE)   # P(SB > SBMSY)
+pm@Mean                 # by stock and MP
+```
+
+`PM_SBSBMSY()`, `PM_FFMSY()`
+: stock status
+
+`PM_Yield()`, `PM_RelYield()`
+: yield
+
+`PM_AAVY()`, `PM_AAVE()`
+: variability in TAC / effort
+
+`PM_Rebuild()`, `PM_Safety()`
+: rebuilding, limit-reference-point risk
+
+`NewPM()`
+: build a custom metric
+
+`MSE2Slick(MSE)`
+: export to the Slick results viewer
+::::
+
+:::: {.cs-panel}
+<h3>Diagnose a Run</h3>
+
+`SummarizeConvergence(MSE)`
+: effort solver failures by MP
+
+`MPFailureRate(MSE)`
+: proportion of failed MP applications
+
+`TACAttainment(MSE)`
+: TACs not caught, and why
+
+`MaxFEffect(MSE)`
+: where the F cap (`maxF`) reduced fishing
+
+`PPD(MSE)`
+: data generated for each MP in the projections
+
+`Log(MSE)`
+: warnings and assumptions recorded during the run
+::::
+
+:::: {.cs-panel}
+<h3>Arrays</h3>
+
+Results are stored as named arrays with dimensions `Sim`, `Stock`, `Age`, `Year`, `Fleet`, `Area`, `MP`.
+
+```r
+arr <- Landings(Hist, df = FALSE)
+dimnames(arr)
+Array2DF(arr)
+```
+
+<p class="cs-note">Values identical across simulations are stored once (`Sim` of length 1). Use `Extend = TRUE` in the extractors, or `Extend()`, to expand to every simulation.</p>
+::::
+
+:::: {.cs-panel}
+<h3>Get Help</h3>
+
+- `?Simulate`{topic="Simulate"}, `?om-class`{topic="om-class"} – function and object documentation
+- [docs.openmse.com](https://docs.openmse.com) – the openMSE technical manual
+- [msetool.openmse.com](https://msetool.openmse.com/reference/) – function reference
+::::
+
+:::::
+
+<div class="cs-footer">
+<span>openMSE 2.0 · functions on this sheet are in the MSEtool package</span>
+<span>openmse.com</span>
+</div>
+
+::::::

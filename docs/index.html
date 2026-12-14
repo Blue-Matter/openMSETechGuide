@@ -5,7 +5,7 @@
 <meta name="generator" content="quarto-1.9.38">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <meta name="author" content="Adrian Hordyk, Quang Huynh, and Tom Carruthers">
-<meta name="dcterms.date" content="2026-12-09">
+<meta name="dcterms.date" content="2026-12-14">
 <meta name="description" content="Management Strategy Evaluation with openMSE">
 <title>openMSE Technical Manual</title>
 <style>
@@ -424,13 +424,72 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
- <span class="menu-text">Appendices</span></a>
+            <a href="./cheatsheets/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cheatsheets</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
       <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cheatsheets/openMSE-at-a-glance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">openMSE at a glance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cheatsheets/building-operating-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Building Operating Models</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cheatsheets/importing-conditioning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Importing &amp; Conditioning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cheatsheets/exploring-results.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exploring Results</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cheatsheets/management-procedures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Management Procedures</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cheatsheets/evaluating-diagnosing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Evaluating &amp; Diagnosing</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cheatsheets/tuning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tuning Management Procedures</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cheatsheets/migrating.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Migrating to openMSE 2.0</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 ">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./app-acknowledgements.html" class="sidebar-item-text sidebar-link">
@@ -495,7 +554,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 9, 2026</p>
+      <p class="date">December 14, 2026</p>
     </div>
   </div>
   
@@ -520,7 +579,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>This manual is the technical guide to using <code>openMSE</code>. For general information about <code>openMSE</code>, visit <a href="https://openmse.com">openMSE.com</a>.</p>
+<p>This manual is the technical guide to using <code>openMSE</code>. For general information about <code>openMSE</code>, visit <a href="https://openmse.com">openMSE.com</a>. Two-page quick references to the main functions are in the <a href="./cheatsheets/index.html">Cheatsheets</a>.</p>
 </div>
 </div>
 <p>MSE is a simulation approach for evaluating how well candidate management procedures are expected to meet a set of management objectives. A management procedure is a predefined rule that specifies how fishery data are used to generate management advice, such as a total allowable catch, an effort limit, or a size limit.</p>
@@ -563,7 +622,7 @@ Figure&nbsp;1.1: The closed loop simulation used to evaluate a management proced
 <p>The core developers of <code>openMSE</code> are Adrian Hordyk, Quang Huynh, and Tom Carruthers at <a href="https://www.bluematterscience.com/">Blue Matter Science</a>.</p>
 </section><section id="how-this-manual-is-organised" class="level2" data-number="1.2"><h2 data-number="1.2" class="anchored" data-anchor-id="how-this-manual-is-organised">
 <span class="header-section-number">1.2</span> How This Manual Is Organised</h2>
-<p>The manual is divided into six parts:</p>
+<p>The manual is divided into seven parts:</p>
 <ul>
 <li>
 <a href="start-overview.html">Getting Started</a>: the main objects and functions, and a complete MSE using a built-in operating model. Start here if you are new to <code>openMSE</code>.</li>
@@ -577,6 +636,8 @@ Figure&nbsp;1.1: The closed loop simulation used to evaluate a management proced
 <a href="concept-overview.html">Conceptual Details</a>: how the operating model works, described without equations.</li>
 <li>
 <a href="tech-overview.html">Technical Details</a>: the full mathematical specification of the operating model, the observation model, reference points, and the implementation of management advice.</li>
+<li>
+<a href="cheatsheets/index.html">Cheatsheets</a>: two-page quick references to the main functions, with PDFs for printing.</li>
 </ul>
 <p>New users should work through Getting Started first, then follow the parts that match their application.</p>
 </section><section id="prerequisites" class="level2" data-number="1.3"><h2 data-number="1.3" class="anchored" data-anchor-id="prerequisites">

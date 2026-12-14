@@ -1,0 +1,226 @@
+---
+description: >
+  Quick reference for tuning openMSE management procedures to meet
+  management objectives with TuneMP().
+page-layout: full
+toc: false
+help-links: all
+---
+
+# Tuning Management Procedures {.unnumbered}
+
+```{css, echo = FALSE, code = readLines("cheatsheet.css")}
+```
+
+```{r}
+#| include: false
+library(openMSE)
+```
+
+::: {.cs-hidden}
+```r
+library(MSEtool)
+```
+:::
+
+:::::: {.cs-sheet}
+
+<div class="cs-header">
+<h1>Tuning Management Procedures</h1>
+<div class="cs-header-right">
+<p>Objectives · constraints · configurations · results</p>
+<a class="cs-download" href="tuning.pdf" download>Download PDF</a>
+</div>
+</div>
+
+:::: {.cs-panel .cs-wide}
+<h3>How Tuning Works</h3>
+
+<div class="cs-flow">
+<span class="cs-obj">MP <small>with tunepar</small></span>
+<span class="cs-step">`Project()`</span>
+<span class="cs-obj">Metrics <small>objective, constraints</small></span>
+<span class="cs-step">`TuneMP()`</span>
+<span class="cs-obj">Tuned MP <small>Tuned@MP</small></span>
+</div>
+<div class="cs-flow-notes">
+<span>`TuneMP()` searches for the value of `tunepar` that maximises the objective while meeting every constraint</span>
+<span>Every candidate uses the same process and observation errors</span>
+</div>
+::::
+
+::::: {.cheatsheet}
+
+:::: {.cs-panel}
+<h3>Tune an MP</h3>
+
+```r
+# largest tunepar with P(SB > SBMSY) >= 0.6
+Tuned <- TuneMP(Hist, IndexTarget,
+  Objective   = NULL,
+  Constraints = TuneConstraint(PM_SBSBMSY, Min = 0.6))
+
+# maximise landings, subject to constraints
+Tuned <- TuneMP(Hist, IndexTarget,
+  Objective   = TuneObjective(PM_Landings),
+  Constraints = list(
+    TuneConstraint(PM_SBSBMSY, Min = 0.6),
+    TuneConstraint(PM_Safety, Lim = 0.4, Min = 0.9)))
+```
+
+`TuneMP(Hist, MP, Objective, Constraints)`
+: tune the MP; `Objective = NULL` maximises `tunepar` itself
+::::
+
+:::: {.cs-panel}
+<h3>Objective and Constraints</h3>
+
+`TuneObjective(PM, ...)`
+: the metric to maximise (default `PM_Landings`)
+
+`TuneConstraint(PM, ..., Min, Max)`
+: a metric that must be at least `Min` and/or at most `Max`
+
+`...`
+: arguments for the metric, e.g. `Years`, `Lim`, `Ref`
+
+`Value`
+: `'Mean'` (probability) or `'Stat'` (the statistic)
+
+`StockSummary`
+: combine over stocks: `'sum'`, `'mean'`, `'min'`, `'max'`; `'worst'` for constraints
+
+`HistSummary`
+: combine over `Hist` objects: `'weighted'`, `'pooled'`, `'min'`, `'max'`; `'worst'` for constraints
+::::
+
+:::: {.cs-panel}
+<h3>Use the Result</h3>
+
+```r
+Tuned                          # tuned value and metrics
+MSE <- Project(Hist,
+  MPs = list(IT_Tuned = Tuned@MP))
+TuneTable(Tuned, 'History')
+```
+
+`Tuned@MP`
+: the tuned MP, ready for `Project()`
+
+`Tuned@Status`
+: how the search ended (see below)
+
+`TuneTable(x, What)`
+: `'Constraints'` (default), `'Configs'`, `'History'`, `'Validation'`, `'Excluded'`
+::::
+
+:::: {.cs-panel}
+<h3>Status</h3>
+
+`'boundary'`
+: the objective still increases where a constraint is breached; tuned to that boundary
+
+`'interior'`
+: the objective peaks inside the feasible range
+
+`'at_bound'`
+: still increasing at the end of the search range: widen `Interval`
+
+`'infeasible'`
+: no value met every constraint; the closest is returned
+::::
+
+:::: {.cs-panel}
+<h3>Configurations</h3>
+
+Choose other MP arguments at the same time:
+
+```r
+Tuned <- TuneMP(Hist, IndexTarget,
+  Constraints = TuneConstraint(PM_SBSBMSY, Min = 0.6),
+  Configs = list(Smooth = c(TRUE, FALSE),
+                 RecentYears = 1:2))
+TuneTable(Tuned, 'Configs')
+```
+
+<p class="cs-note">All combinations are compared at their approximately tuned value, then the best (`nRefine`) are tuned fully. Wrap vector-valued candidates in `list()`.</p>
+::::
+
+:::: {.cs-panel}
+<h3>Several Operating Models</h3>
+
+```r
+Tuned <- TuneMP(list(Base = Hist, LowM = HistLowM),
+  IndexTarget,
+  Constraints = TuneConstraint(PM_SBSBMSY, Min = 0.6,
+                               HistSummary = 'worst'),
+  ValidationHist = list(HighSteep = HistHS))
+TuneTable(Tuned, 'Validation')
+```
+
+`HistSummary`, `HistWeights`
+: combine metrics across the reference set
+
+`ValidationHist`
+: report the tuned MP's performance on other OMs
+::::
+
+:::: {.cs-panel}
+<h3>Search Settings</h3>
+
+`TuneControl(Interval, nGrid)`
+: starting range of `tunepar` (default `c(0.1, 10)`) and grid size
+
+`Expand`, `MaxExpand`
+: extend the range when needed
+
+`Direction`
+: `'decreasing'` if larger values give lower catch
+
+`TolTune`, `TolPM`, `MaxIter`
+: when to stop refining
+
+`MaxFailRate`
+: largest fraction of failed simulations allowed
+
+`KeepMSE`, `DryRun`
+: keep every `mse`; only estimate the run time
+::::
+
+:::: {.cs-panel}
+<h3>Tunable MPs</h3>
+
+`IndexRate`, `IndexTarget`, `SurplusProduction`
+: built-in MPs with a `tunepar` argument
+
+`TuneArg`
+: tune a different numeric argument
+
+Add `tunepar` to your own MP:
+
+```r
+MyMP <- function(Data, tunepar = 1) {
+  Advice(TAC = tunepar * mean(tail(
+    Data@Landings@Value[, 1], 3)))
+}
+class(MyMP) <- 'mp'
+```
+::::
+
+:::: {.cs-panel}
+<h3>Practical Tips</h3>
+
+- Check the run time first with `TuneControl(DryRun = TRUE)`.
+- Run in parallel: `SetupParallel()`, then `parallel = TRUE`.
+- With many configurations, use `nSimConfig` to compare them on fewer simulations.
+- Selecting configurations on the tuning OMs is optimistic; use `ValidationHist`.
+::::
+
+:::::
+
+<div class="cs-footer">
+<span>openMSE 2.0 · functions on this sheet are in the MSEtool package</span>
+<span>openmse.com</span>
+</div>
+
+::::::

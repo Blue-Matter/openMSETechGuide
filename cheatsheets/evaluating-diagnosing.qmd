@@ -1,0 +1,262 @@
+---
+description: >
+  Quick reference for calculating performance metrics, comparing management
+  procedures, exporting to Slick, and diagnosing openMSE runs.
+page-layout: full
+toc: false
+help-links: all
+---
+
+# Evaluating & Diagnosing {.unnumbered}
+
+```{css, echo = FALSE, code = readLines("cheatsheet.css")}
+```
+
+```{r}
+#| include: false
+library(openMSE)
+```
+
+::: {.cs-hidden}
+```r
+library(MSEtool)
+```
+:::
+
+:::::: {.cs-sheet}
+
+<div class="cs-header">
+<h1>Evaluating &amp; Diagnosing</h1>
+<div class="cs-header-right">
+<p>Performance metrics · trade-offs · Slick · run diagnostics</p>
+<a class="cs-download" href="evaluating-diagnosing.pdf" download>Download PDF</a>
+</div>
+</div>
+
+:::: {.cs-panel .cs-wide}
+<h3>From MSE to Decision</h3>
+
+<div class="cs-flow">
+<span class="cs-obj">MSE <small>mse</small></span>
+<span class="cs-step">`PM_*()`{topic="PM"}</span>
+<span class="cs-obj">Metric <small>pm</small></span>
+<span class="cs-step">`PlotTradeoff()`</span>
+<span class="cs-obj">Compare MPs</span>
+<span class="cs-step">`MSE2Slick()`</span>
+<span class="cs-obj">Slick App</span>
+</div>
+<div class="cs-flow-notes">
+<span>Check the run first: `SummarizeConvergence()`, `TACAttainment()`, `Log()`</span>
+<span>Pass a list of `mse` objects to pool simulations or compare OMs</span>
+</div>
+::::
+
+::::: {.cheatsheet}
+
+:::: {.cs-panel}
+<h3>Calculate a Metric</h3>
+
+```r
+yrs <- PMYears(MSE, 'first', n = 10)
+pm  <- PM_SBSBMSY(MSE, Years = yrs)
+pm          # summary by stock and MP
+Mean(pm)    # mean probability by MP
+```
+
+`Stat()`
+: the statistic for each simulation, averaged over `Years`
+
+`Prob()`
+: proportion of `Years` meeting the objective, by simulation
+
+`Mean()`
+: `Prob` averaged over simulations
+
+`Caption()`, `MPs()`
+: description; MPs evaluated
+::::
+
+:::: {.cs-panel}
+<h3>Common Arguments</h3>
+
+`Years`
+: calendar years to evaluate; default: all projection years
+
+`PMYears(MSE, Window, n)`
+: years MPs are active, or a `'first'`, `'last'` or `'middle'` window of `n` years
+
+`Ref`, `Lim`
+: threshold of the metric, e.g. `Ref = 0.5`
+
+`Reference`, `type`
+: relative to `'MSY'` or `'Unfished'`; `'Equilibrium'` or `'Dynamic'` unfished
+
+`Definition`
+: status on `'SBiomass'` or `'SProduction'`
+
+`Stocks`
+: stocks to sum catch over (default: each complex)
+::::
+
+:::: {.cs-panel .cs-stack}
+<h3>Stock Status</h3>
+
+`PM_SBSBMSY()`, `PM_SPSPMSY()`, `PM_FFMSY()`
+: probability SB, SP above or F below the MSY level
+
+`PM_Status()`, `PM_Red()`
+: probability of the green (SB > SBMSY and F < FMSY) or red Kobe quadrant
+
+`PM_Kobe(MSE, Quadrant)`
+: probability of any Kobe quadrant
+
+`PM_SBSB0()`, `PM_SPSP0()`
+: relative to unfished
+
+`PM_MinStatus()`
+: lowest annual status in each simulation
+::::
+
+:::: {.cs-panel .cs-stack}
+<h3>Risk and Rebuilding</h3>
+
+`PM_SBSBlim(MSE, Lim)`, `PM_SPSPlim(MSE, Lim)`
+: probability above a limit, e.g. `Lim = 0.4` (× SBMSY)
+
+`PM_Safety(MSE, Lim)`
+: probability above a limit, on SB or SP
+
+`PM_Rebuild(MSE, Year, Target)`
+: probability of reaching `Target` by `Year`
+::::
+
+:::: {.cs-panel .cs-stack}
+<h3>Catch and Stability</h3>
+
+`PM_Yield()`, `PM_Landings()`, `PM_Removals()`
+: mean catch
+
+`PM_LogYield()`, `PM_RelYield()`
+: catch on the log scale; relative to a reference catch
+
+`PM_AAVY(MSE, Type)`, `PM_AAVE()`
+: average annual variability in TAC (or catch) and effort
+
+`PM_Stability(MSE, Threshold)`
+: probability the change in TAC is below `Threshold`
+
+`PM_TACAttained()`, `PM_TACLimited()`
+: TAC caught; TAC changes at the MP's limit
+::::
+
+:::: {.cs-panel}
+<h3>Custom Metrics</h3>
+
+```r
+PM_MinSB <- function(object, Years = NULL) {
+  df <- SB_SBMSY(object, Reduce = FALSE)
+  df <- df[df$Period == 'Projection', ]
+  df <- dplyr::summarise(
+    dplyr::group_by(df, Sim, Stock, MP),
+    Value = min(Value), Year = max(Year),
+    .groups = 'drop')
+  NewPM(df, Name = 'MinSB', Ref = 0.5, Op = `>`,
+        Caption = 'P(min SB/SBMSY > 0.5)')
+}
+class(PM_MinSB) <- 'pm'
+```
+
+`NewPM(df, Name, Ref, Op)`
+: a `pm` from a data frame with `Sim`, `Stock`, `Year`, `MP`, `Value`
+::::
+
+:::: {.cs-panel}
+<h3>Compare MPs</h3>
+
+```r
+PlotTradeoff(MSE, xPI = 1, yPI = 2)
+PlotKobe(MSE)
+PlotPMTimeseries(MSE, PI = 'F_FMSY')
+```
+
+`PlotTradeoff()`
+: one metric against another
+
+`PlotPMBoxplot()`, `PlotQuilt()`, `PlotSpider()`
+: metrics by MP: distributions, table, radar
+
+`PlotKobe()`
+: SB/SBMSY against F/FMSY
+
+`PlotPMTimeseries()`
+: status or catch over time by MP
+
+<p class="cs-note">Plots use the `Slick` package. `PMs` selects the metrics (default `DefaultSlickPMs()`).</p>
+::::
+
+:::: {.cs-panel}
+<h3>Slick</h3>
+
+```r
+PMs <- list(
+  PM_Status, PM_AAVY,
+  list(PM = PM_Yield, Code = 'Yield_Short',
+       Args = list(Years = 2027:2036)))
+slick <- MSE2Slick(list(Base = MSE, LowM = MSE2),
+                   PMs = PMs, Title = 'My MSE')
+Slick::App(slick = slick)
+```
+
+`MSE2Slick(MSE, PMs)`
+: convert one `mse` or a named list (one per OM) to a `Slick` object
+
+`DefaultSlickPMs()`
+: the default metrics
+::::
+
+:::: {.cs-panel}
+<h3>Diagnose the Run</h3>
+
+`SummarizeConvergence(MSE)`
+: effort and TAC solver failures
+
+`MPFailureRate(MSE)`
+: failure rate by MP
+
+`TACAttainment(MSE)`, `PM_TACAttained(MSE)`
+: TACs not caught, and why
+
+`MaxFEffect(MSE)`
+: where the F cap (`maxF`) reduced fishing
+
+`PlotConditioning(MSE)`
+: projected data against the historical data and its error
+
+`Log(MSE)`
+: assumptions and warnings recorded during the run
+::::
+
+:::: {.cs-panel}
+<h3>Several Runs</h3>
+
+`PM_Status(list(MSE1, MSE2))`
+: pool the simulations of several runs with the same MPs
+
+`CombineMSE(MSE_List)`
+: join runs with different simulations
+
+`CombineMP(MSE_List)`
+: join runs with different MPs
+
+`Subset(MSE, MPs)`
+: drop MPs, e.g. those that failed too often
+::::
+
+:::::
+
+<div class="cs-footer">
+<span>openMSE 2.0 · functions on this sheet are in the MSEtool package</span>
+<span>openmse.com</span>
+</div>
+
+::::::

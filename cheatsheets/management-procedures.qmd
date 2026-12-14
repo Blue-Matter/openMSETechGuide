@@ -1,0 +1,281 @@
+---
+description: >
+  Quick reference for writing, configuring, testing and running management
+  procedures (MPs) in openMSE.
+page-layout: full
+toc: false
+help-links: all
+---
+
+# Management Procedures {.unnumbered}
+
+```{css, echo = FALSE, code = readLines("cheatsheet.css")}
+```
+
+```{r}
+#| include: false
+library(openMSE)
+```
+
+::: {.cs-hidden}
+```r
+library(MSEtool)
+```
+:::
+
+:::::: {.cs-sheet}
+
+<div class="cs-header">
+<h1>Management Procedures</h1>
+<div class="cs-header-right">
+<p>Write · configure · test · run management procedures</p>
+<a class="cs-download" href="management-procedures.pdf" download>Download PDF</a>
+</div>
+</div>
+
+:::: {.cs-panel .cs-wide}
+<h3>How an MP Works in the Projections</h3>
+
+<div class="cs-flow">
+<span class="cs-obj">Data <small>data</small></span>
+<span class="cs-step">`MP(Data)`</span>
+<span class="cs-obj">Advice <small>advice</small></span>
+<span class="cs-step">`Imp()`</span>
+<span class="cs-obj">Fishery <small>TAC, effort, size limits</small></span>
+<span class="cs-step">`Obs()`</span>
+<span class="cs-obj">New data</span>
+</div>
+<div class="cs-flow-notes">
+<span>The MP is called every `Interval` years; its advice applies until it returns new advice</span>
+<span>The same MP runs on real data: `MyMP(MyData)`</span>
+</div>
+::::
+
+::::: {.cheatsheet}
+
+:::: {.cs-panel}
+<h3>Write an MP</h3>
+
+An MP is a function of a `data` object that returns an `advice` object:
+
+```r
+IndexRatio <- function(Data) {
+  I <- na.omit(Data@Survey@Value[, 1])
+  n <- length(I)
+  ratio <- mean(I[n - 0:2]) / mean(I[n - 5:3])
+  Advice(TAC = LastTAC(Data) * ratio)
+}
+class(IndexRatio) <- 'mp'
+```
+
+- Give it class `'mp'`; other arguments need defaults.
+- `Advice()` with no arguments repeats the previous advice.
+- `LastTAC()` returns the last TAC, or the last catch before the first TAC.
+::::
+
+:::: {.cs-panel}
+<h3>What the MP Sees</h3>
+
+`Data@Years`
+: years with data (up to the data year)
+
+`Data@Landings@Value`, `Data@Discards@Value`
+: catch, `Year × Fleet`
+
+`Data@CPUE@Value`, `Data@Survey@Value`
+: indices, `Year × Index`
+
+`Data@LandingsAtAge@Value`, …
+: compositions, `Year × Fleet × Class`; classes in `@Classes`
+
+`Data@Effort@Value`
+: effort, `Year × Fleet`
+
+`Data@Misc`
+: the `Misc` list returned in the last `Advice()`
+::::
+
+:::: {.cs-panel}
+<h3>Data Helpers</h3>
+
+`LastTAC(Data)`
+: the most recent TAC
+
+`LastHistYearInd(Data)`
+: row of the last historical year
+
+`ProjectionYear(Data)`
+: number of projection years so far (0 in the historical period)
+
+`AnnualData(Data)`
+: aggregate seasonal data to annual
+
+`CheckCatch(Data)`
+: check catch data are present and units match
+::::
+
+:::: {.cs-panel .cs-stack}
+<h3>Advice</h3>
+
+`Advice(TAC, TACType, TACUnit)`
+: total allowable catch; `TACType = 'Removals'` or `'Landings'`; one value (split by `FleetAllocation()`) or one per fleet
+
+`Advice(Effort, EffType)`
+: effort relative to the last historical year (`EffType = 'Rel'`) or absolute (`'Abs'`); with a TAC, a cap on effort
+
+`Advice(Closure)`
+: spatial closures by area (0 = closed)
+
+`Advice(Selectivity, Retention, DiscardMortality)`
+: size limits and gear changes, as `Selectivity()`, `Retention()`, `DiscardMortality()` objects
+
+`Advice(BagLimit, LimitType)`
+: recreational bag limits, per angler or boat
+::::
+
+:::: {.cs-panel}
+<h3>Built-in MPs</h3>
+
+`CurrentCatch`, `CurrentLandings`, `CurrentEffort`, `AverageCatch`
+: status quo catch, landings or effort; recent mean catch
+
+`IndexRate`, `IndexTarget`
+: TAC from relative abundance indices
+
+`SurplusProduction`
+: fit a surplus production model, then set the TAC with an HCR
+
+`refFMSY`, `refFMSY75`, `refFCurr`, `refMSY`, `NoFishing`
+: reference MPs with perfect information (`ReferenceMPs()`)
+::::
+
+:::: {.cs-panel}
+<h3>Index-Based MPs</h3>
+
+`IndexRate(Data)`
+: TAC = index × catch-per-index rate from `CalibYears`, scaled by an HCR
+
+`IndexTarget(Data)`
+: TAC = reference catch × HCR multiplier set by index / `IndexTarget`
+
+Main arguments:
+
+`IndexSource`, `Indices`
+: `'Survey'`, `'CPUE'` or both; which indices
+
+`IndexTarget`
+: target index level (default: the last historical level)
+
+`HCRControlPointsIndex`, `HCRControlPointsRate`
+: harvest control rule
+
+`DeltaDown`, `DeltaUp`, `TACRange`
+: limits on TAC changes
+::::
+
+:::: {.cs-panel}
+<h3>Variants of an MP</h3>
+
+```r
+IT_Precaution <- SetMPArgs(IndexTarget,
+  HCRControlPointsIndex = c(0.5, 1, 2),
+  HCRControlPointsRate  = c(0, 1, 1.2))
+
+MSE <- Project(Hist, MPs = list(
+  IT_Precaution = IT_Precaution,
+  IR_5 = SetMPArgs(IndexRate, CalibYears = 5),
+  'IndexTarget'))
+```
+
+`SetMPArgs(MP, ...)`
+: copy of an MP with new argument defaults
+::::
+
+:::: {.cs-panel}
+<h3>Building Blocks</h3>
+
+`HockeyStickHCR(TrialRate, Est, Ref)`
+: hockey-stick harvest control rule
+
+`ConstrainTAC(PrevTAC, Mod, DeltaDown, DeltaUp, TACRange)`
+: limit the change in TAC
+
+`SmoothSeries(x)`
+: loess smoother for an index
+
+`FilterTAC(TAC)`
+: replace negative or non-finite TACs with `NA`
+
+`FitSP(Data)`
+: fit a surplus production model; `SPEstimates(MSE)` returns the estimates from `SurplusProduction`
+::::
+
+:::: {.cs-panel}
+<h3>Management Timing</h3>
+
+```r
+Interval(OM) <- 2                  # every 2 years
+Interval(OM) <- c(2, IndexRate = 1) # by MP
+DataLag(OM)  <- 1
+ManagementScheduleTable(OM)
+```
+
+`MPStartYear()`, `InterimAdvice()`
+: first year MPs are applied; catch or effort before then
+
+`FleetAllocation()`, `EffortAllocation()`
+: split a TAC or absolute effort among fleets
+::::
+
+:::: {.cs-panel}
+<h3>MP Attributes</h3>
+
+```r
+attr(MyMP, 'Interval') <- 3
+attr(MyMP, 'EverySeason') <- TRUE
+```
+
+`Interval`
+: years between calls for this MP (unless set by MP name in `Interval(OM)`)
+
+`EverySeason`
+: call the MP every time step in a seasonal OM
+::::
+
+:::: {.cs-panel}
+<h3>Legacy MPs</h3>
+
+```r
+library(DLMtool)
+MSE <- Project(Hist, MPs = c('AvC', 'Islope1'))
+```
+
+MPs of class `'MP'` from DLMtool and SAMtool run on legacy `Data` converted from the simulated data. MPs that use life-history data (e.g. `Data@Mort`, `Data@vbK`) need `LifeHistoryObs()` in the OM's `Obs`.
+::::
+
+:::: {.cs-panel}
+<h3>Test and Run</h3>
+
+```r
+IndexRatio(Hist@Data[[1]][[1]])   # simulated data
+IndexRatio(MyData)                # real data
+
+MSE <- Project(Hist, MPs = c('IndexRatio', 'IndexTarget'))
+TACs(MSE)
+```
+
+`parallel = TRUE`
+: run in parallel after `SetupParallel()`
+
+`TuneMP(Hist, MP, Objective)`
+: tune an MP's argument to meet an objective
+::::
+
+:::::
+
+<div class="cs-footer">
+<span>openMSE 2.0 · functions on this sheet are in the MSEtool package</span>
+<span>openmse.com</span>
+</div>
+
+::::::

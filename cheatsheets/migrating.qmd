@@ -1,0 +1,242 @@
+---
+description: >
+  Quick reference for moving openMSE 1.x (MSEtool 3) objects and code to
+  openMSE 2.0: new classes, conversion, and equivalent functions.
+page-layout: full
+toc: false
+help-links: all
+---
+
+# Migrating to openMSE 2.0 {.unnumbered}
+
+```{css, echo = FALSE, code = readLines("cheatsheet.css")}
+```
+
+```{r}
+#| include: false
+library(openMSE)
+```
+
+::: {.cs-hidden}
+```r
+library(MSEtool)
+```
+:::
+
+:::::: {.cs-sheet}
+
+<div class="cs-header">
+<h1>Migrating to openMSE 2.0</h1>
+<div class="cs-header-right">
+<p>New classes · converting objects · equivalent code</p>
+<a class="cs-download" href="migrating.pdf" download>Download PDF</a>
+</div>
+</div>
+
+:::: {.cs-panel .cs-wide}
+<h3>New Classes</h3>
+
+| openMSE 1.x | 2.0 | openMSE 1.x | 2.0 | openMSE 1.x | 2.0 | openMSE 1.x | 2.0 |
+|:--|:--|:--|:--|:--|:--|:--|:--|
+| `OM`, `MOM` | `om` | `Fleet` | `fleet` | `Data` | `data` | `Hist`, `multiHist` | `hist` |
+| `Stock` | `stock` | `Obs` | `obs` | `MP` | `mp` | `MSE`, `MMSE` | `mse` |
+| | | `Imp` | `imp` | `Rec` | `advice` | `PMobj` | `pm` |
+
+One `om` class covers single- and multi-stock, multi-fleet models, so `MOM`, `multiHist`, `MMSE` and `multiMSE()` are no longer needed.
+::::
+
+::::: {.cheatsheet}
+
+:::: {.cs-panel}
+<h3>Your Old Code Still Runs</h3>
+
+- `runMSE()`, `Simulate()` and `Project()` use the legacy engine for legacy objects.
+- Legacy MPs (class `'MP'`, e.g. from DLMtool) can be projected on new `hist` objects.
+- Superseded functions (e.g. `SS2OM()`, `XL2OM()`, `Kplot()`) work in MSEtool 4.0 and will be removed in a future release.
+::::
+
+:::: {.cs-panel}
+<h3>Convert Objects</h3>
+
+```r
+OM   <- Convert(MyLegacyOM)
+Hist <- Simulate(OM)
+MSE  <- Project(Hist, MPs = c('CurrentCatch', 'AvC'))
+```
+
+`Convert(x)`
+: legacy `OM`, `MOM`, `Stock`, `Fleet`, `Obs`, `Imp` or `Data` to the new class
+
+`ConvertOM(OM, CurrentYear)`
+: also set the last historical year
+
+`ConvertStock()`, `ConvertFleet()`, `ConvertObs()`, `ConvertImp()`, `ConvertData()`, `ConvertMOM()`
+: convert one class
+::::
+
+:::: {.cs-panel}
+<h3>Workflow</h3>
+
+| openMSE 1.x | 2.0 |
+|:--|:--|
+| `runMSE(OM, Hist = TRUE)` | `Simulate(OM)` |
+| `runMSE(OM, MPs)` | `runMSE(OM, MPs)` |
+| `Project(Hist, MPs)` | `Project(Hist, MPs)` |
+| `multiMSE(MOM, MPs)` | `runMSE()` on a multi-stock `om` |
+| `MSE@Hist` | `Hist(MSE)` |
+::::
+
+:::: {.cs-panel}
+<h3>OM Settings</h3>
+
+| openMSE 1.x | 2.0 |
+|:--|:--|
+| `OM@nsim` | `nSim(OM)` |
+| `OM@nyears`, `OM@proyears` | `nYear(OM)`, `pYear(OM)` |
+| `OM@CurrentYr` | `CurrentYear(OM)` |
+| `OM@interval` | `Interval(OM)` |
+| `OM@seed`, `OM@maxF` | `Seed(OM)`, `maxF(OM)` |
+| `OM@cpars` | arrays in the components (`Sim × Year`, …) |
+::::
+
+:::: {.cs-panel .cs-stack}
+<h3>Stock Parameters</h3>
+
+`maxage`
+: `Ages(MaxAge)`
+
+`Linf`, `K`, `t0`, `Linfsd`, `Ksd`, `LenCV`
+: `Length(Pars, CVatAge)`
+
+`a`, `b`
+: `Weight(Pars = list(alpha, beta))`{topic="Weight"}
+
+`M`, `Msd`
+: `NaturalMortality(Pars = list(M, Msd))`{topic="NaturalMortality"}
+
+`L50`, `L50_95`
+: `Maturity(Pars = list(L50, L50_95))`{topic="Maturity"}
+
+`h`, `SRrel`, `R0`, `Perr`, `AC`
+: `SRR(Pars = list(h), Model, R0, SD, AC)`{topic="SRR"}
+
+`D`
+: `Depletion(Final)`
+
+`Frac_area_1`, `Prob_staying`, `Size_area_1`
+: `Spatial(UnfishedDist, ProbStaying, RelativeSize)`
+::::
+
+:::: {.cs-panel .cs-stack}
+<h3>Fleet, Obs and Imp Parameters</h3>
+
+`EffYears`, `EffLower`, `EffUpper`
+: `Effort(Effort = data.frame(Year, Lower, Upper, CV))`{topic="Effort"}
+
+`qcv`, `qinc`
+: `Catchability(qCV, qInc)`
+
+`L5`, `LFS`, `Vmaxlen`, `isRel`
+: `Selectivity(Pars, isRel)`
+
+`LR5`, `LFR`, `Rmaxlen`
+: `Retention(Pars)`
+
+`Cobs`, `Cbiascv`
+: `Landings(Obs) <- CatchObs(CV, Bias)`{topic="CatchObs"}
+
+`TACFrac`, `TACSD`; `TAEFrac`, `TAESD`
+: `Imp(TAC = ImpSlot(Mean, SD))`{topic="Imp"}; `Imp(Effort = ImpSlot(Mean, SD))`{topic="Imp"}
+::::
+
+:::: {.cs-panel}
+<h3>Data</h3>
+
+A `data` object holds **one simulation**; the legacy `Data@Cat[x, ]` is `Data@Landings@Value`.
+
+| openMSE 1.x | 2.0 |
+|:--|:--|
+| `Data@Year` | `Data@Years` |
+| `Data@Cat` | `Data@Landings@Value` (`Year × Fleet`) |
+| `Data@Ind`, `Data@AddInd` | `Data@CPUE@Value`, `Data@Survey@Value` |
+| `Data@CAA`, `Data@CAL` | `Data@LandingsAtAge@Value`, `@LandingsAtSize` |
+| `Data@Mort`, `Data@vbK`, … | `Data@LifeHistory@NaturalMortality`, `@Length`, … |
+| `Data@MPrec` | `LastTAC(Data)` |
+::::
+
+:::: {.cs-panel}
+<h3>Management Procedures</h3>
+
+```r
+# openMSE 1.x
+MyMP <- function(x, Data, reps = 1) {
+  Rec <- new('Rec')
+  Rec@TAC <- mean(Data@Cat[x, ], na.rm = TRUE)
+  Rec
+}
+class(MyMP) <- 'MP'
+
+# openMSE 2.0
+MyMP <- function(Data) {
+  Advice(TAC = mean(Data@Landings@Value, na.rm = TRUE))
+}
+class(MyMP) <- 'mp'
+```
+
+| `Rec` slot | `Advice()` argument |
+|:--|:--|
+| `TAC`, `Effort` | `TAC`, `Effort` |
+| `Spatial` | `Closure` |
+| `L5`, `LFS`, `Vmaxlen` | `Selectivity = Selectivity(...)` |
+| `LR5`, `LFR`, `Rmaxlen` | `Retention = Retention(...)` |
+::::
+
+:::: {.cs-panel}
+<h3>Results</h3>
+
+| openMSE 1.x | 2.0 |
+|:--|:--|
+| `MSE@SB_SBMSY`, `MSE@F_FMSY` | `SB_SBMSY(MSE)`, `F_FMSY(MSE)` |
+| `MSE@SSB`, `MSE@B` | `SBiomass()`, `Biomass()` |
+| `MSE@Catch`, `MSE@Removals` | `Landings()`, `Removals()` |
+| `MSE@TAC`, `MSE@Effort` | `TACs()`, `Effort()` |
+| `Hist@TSdata` | `Biomass(Hist)`, `Landings(Hist)`, … |
+| `Hist@Ref` | `MSYRefs(Hist)`, `B0(Hist)`, … |
+| `MSE@PPD` | `PPD()` |
+::::
+
+:::: {.cs-panel}
+<h3>Performance Metrics</h3>
+
+| openMSE 1.x | 2.0 |
+|:--|:--|
+| `P10`, `P50` | `PM_SBSBlim(MSE, Lim = 0.1)`{topic="PM_SBSBlim"}, `Lim = 0.5` |
+| `P100` | `PM_SBSBMSY()` |
+| `PNOF` | `PM_FFMSY()` |
+| `LTY`, `STY`, `Yield` | `PM_RelYield(MSE, Ref, Years)`{topic="PM_RelYield"} (relative to MSY) |
+| `AAVY` | `PM_AAVY()` |
+| `summary(MSE)` | print a `pm` object |
+::::
+
+:::: {.cs-panel}
+<h3>Importers and Plots</h3>
+
+| openMSE 1.x | 2.0 |
+|:--|:--|
+| `SS2OM()`, `SS2MOM()` | `ImportSS()` |
+| `SS2Data()` | `ImportSSData()` |
+| `BAM2MOM()`, `WHAM2OM()` | `ImportBAM()`, `ImportWHAM()` |
+| `Assess2OM()` | `ImportAssess()` |
+| `XL2OM()`, `OMinit()` | `OM()` and the component constructors |
+| `Kplot()`, `TradePlot()` | `PlotKobe()`, `PlotTradeoff()` |
+| `plot(MSE)`, `Pplot()` | `PlotDynamics()`, `PlotSBiomass()` |
+::::
+
+:::::
+
+<div class="cs-footer">
+<span>openMSE 2.0 · functions on this sheet are in the MSEtool package</span>
+<span>openmse.com</span>
+</div>
+
+::::::
