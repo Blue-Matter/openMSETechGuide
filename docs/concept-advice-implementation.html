@@ -5,7 +5,7 @@
 <meta name="generator" content="quarto-1.9.38">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <meta name="description" content="Management Strategy Evaluation with openMSE">
-<title>21&nbsp; Implementing Management Advice – openMSE Technical Manual</title>
+<title>20&nbsp; Implementing Management Advice – openMSE Technical Manual</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -42,7 +42,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-4b2a5e20a40c97cbfc3aa2a7aaab6d56.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-097eece25f721550d81a4ba803586053.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -77,7 +77,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./concept-overview.html">Conceptual Details</a></li><li class="breadcrumb-item"><a href="./concept-advice-implementation.html"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Implementing Management Advice</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./concept-overview.html">Conceptual Details</a></li><li class="breadcrumb-item"><a href="./concept-advice-implementation.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Implementing Management Advice</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -107,7 +107,7 @@ ul.task-list li input[type="checkbox"] {
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+ <span class="menu-text">Introduction</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -122,25 +122,25 @@ ul.task-list li input[type="checkbox"] {
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./start-openmse.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Overview of <code>openMSE</code></span></span></a>
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Overview of <code>openMSE</code></span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./start-objects.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The Operating Model: Classes and Components</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The Operating Model: Classes and Components</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./start-example-objects.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Overview of Example Objects</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Overview of Example Objects</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./start-example-mse.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">An Example MSE</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">An Example MSE</span></span></a>
   </div>
 </li>
       </ul>
@@ -157,37 +157,37 @@ ul.task-list li input[type="checkbox"] {
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./mp-data-object.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The <code>Data</code> Object</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The <code>Data</code> Object</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./mp-conditioning-obs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Conditioning <code>Obs</code> Object</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Conditioning <code>Obs</code> Object</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./mp-generate-data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Generating Data</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Generating Data</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./mp-advice-object.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">The <code>Advice</code> Object</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The <code>Advice</code> Object</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./mp-management-procedures.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Management Procedures</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Management Procedures</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./mp-example-mps.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Example Management Procedures</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Example Management Procedures</span></span></a>
   </div>
 </li>
       </ul>
@@ -204,19 +204,19 @@ ul.task-list li input[type="checkbox"] {
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./om-built-in.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Built-In Examples</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Built-In Examples</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./om-import.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Import OM from a Stock Assessment</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Import OM from a Stock Assessment</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./om-condition-rcm.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Condition OM with RCM</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Condition OM with RCM</span></span></a>
   </div>
 </li>
       </ul>
@@ -233,19 +233,19 @@ ul.task-list li input[type="checkbox"] {
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./results-plotting.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Plotting Simulation Output</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Plotting Simulation Output</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./results-performance-metrics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Performance Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Performance Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./results-slick.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Slick</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Slick</span></span></a>
   </div>
 </li>
       </ul>
@@ -262,49 +262,49 @@ ul.task-list li input[type="checkbox"] {
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./concept-schedules.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Specifying Biological and Fleet Schedules</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Specifying Biological and Fleet Schedules</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./concept-populate.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Populating an Operating Model</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Populating an Operating Model</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./concept-simulate-project.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Running the Simulation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Running the Simulation</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./concept-advice-implementation.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Implementing Management Advice</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Implementing Management Advice</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./concept-diagnostics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Checking Simulations and MSE Results</span></span></a>
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Checking Simulations and MSE Results</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./concept-complexes.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Stock Complexes</span></span></a>
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Stock Complexes</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./concept-spatial.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Spatial Structure</span></span></a>
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Spatial Structure</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./concept-ref-points.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Reference Points</span></span></a>
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Reference Points</span></span></a>
   </div>
 </li>
       </ul>
@@ -321,67 +321,67 @@ ul.task-list li input[type="checkbox"] {
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-populate-om.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Populating the Operating Model</span></span></a>
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Populating the Operating Model</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-life-history.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Life History Schedules</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Life History Schedules</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-fleet-schedules.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Fleet Schedules</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Fleet Schedules</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-unfished.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Unfished Conditions</span></span></a>
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Unfished Conditions</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-historical.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Historical Population Dynamics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Historical Population Dynamics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-observations.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Fishery Data and Observations</span></span></a>
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Fishery Data and Observations</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-reference-points.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Reference Points</span></span></a>
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Reference Points</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-advice-implementation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Implementing Management Advice</span></span></a>
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Implementing Management Advice</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-advice-singlestock.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Implementing Advice: One Complex, One Fleet</span></span></a>
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Implementing Advice: One Complex, One Fleet</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-advice-multifleet.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Implementing Advice: One Complex, Multiple Fleets</span></span></a>
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Implementing Advice: One Complex, Multiple Fleets</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-stock-targeting.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Stock Targeting</span></span></a>
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Stock Targeting</span></span></a>
   </div>
 </li>
       </ul>
@@ -476,37 +476,37 @@ ul.task-list li input[type="checkbox"] {
         <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">Table of contents</h2>
    
   <ul>
-<li><a href="#management-intervals-and-interim-advice" id="toc-management-intervals-and-interim-advice" class="nav-link active" data-scroll-target="#management-intervals-and-interim-advice"><span class="header-section-number">21.1</span> Management Intervals and Interim Advice</a></li>
+<li><a href="#management-intervals-and-interim-advice" id="toc-management-intervals-and-interim-advice" class="nav-link active" data-scroll-target="#management-intervals-and-interim-advice"><span class="header-section-number">20.1</span> Management Intervals and Interim Advice</a></li>
   <li>
-<a href="#from-advice-to-effort" id="toc-from-advice-to-effort" class="nav-link" data-scroll-target="#from-advice-to-effort"><span class="header-section-number">21.2</span> From Advice to Effort</a>
+<a href="#from-advice-to-effort" id="toc-from-advice-to-effort" class="nav-link" data-scroll-target="#from-advice-to-effort"><span class="header-section-number">20.2</span> From Advice to Effort</a>
   <ul class="collapse">
-<li><a href="#tac-control" id="toc-tac-control" class="nav-link" data-scroll-target="#tac-control"><span class="header-section-number">21.2.1</span> TAC Control</a></li>
-  <li><a href="#effort-control" id="toc-effort-control" class="nav-link" data-scroll-target="#effort-control"><span class="header-section-number">21.2.2</span> Effort Control</a></li>
-  <li><a href="#bag-limit" id="toc-bag-limit" class="nav-link" data-scroll-target="#bag-limit"><span class="header-section-number">21.2.3</span> Bag Limit</a></li>
+<li><a href="#tac-control" id="toc-tac-control" class="nav-link" data-scroll-target="#tac-control"><span class="header-section-number">20.2.1</span> TAC Control</a></li>
+  <li><a href="#effort-control" id="toc-effort-control" class="nav-link" data-scroll-target="#effort-control"><span class="header-section-number">20.2.2</span> Effort Control</a></li>
+  <li><a href="#bag-limit" id="toc-bag-limit" class="nav-link" data-scroll-target="#bag-limit"><span class="header-section-number">20.2.3</span> Bag Limit</a></li>
   </ul>
 </li>
-  <li><a href="#selectivity-retention-and-discard-mortality" id="toc-selectivity-retention-and-discard-mortality" class="nav-link" data-scroll-target="#selectivity-retention-and-discard-mortality"><span class="header-section-number">21.3</span> Selectivity, Retention, and Discard Mortality</a></li>
-  <li><a href="#area-closures" id="toc-area-closures" class="nav-link" data-scroll-target="#area-closures"><span class="header-section-number">21.4</span> Area Closures</a></li>
+  <li><a href="#selectivity-retention-and-discard-mortality" id="toc-selectivity-retention-and-discard-mortality" class="nav-link" data-scroll-target="#selectivity-retention-and-discard-mortality"><span class="header-section-number">20.3</span> Selectivity, Retention, and Discard Mortality</a></li>
+  <li><a href="#area-closures" id="toc-area-closures" class="nav-link" data-scroll-target="#area-closures"><span class="header-section-number">20.4</span> Area Closures</a></li>
   <li>
-<a href="#implementation-error" id="toc-implementation-error" class="nav-link" data-scroll-target="#implementation-error"><span class="header-section-number">21.5</span> Implementation Error</a>
+<a href="#implementation-error" id="toc-implementation-error" class="nav-link" data-scroll-target="#implementation-error"><span class="header-section-number">20.5</span> Implementation Error</a>
   <ul class="collapse">
-<li><a href="#tac-and-effort" id="toc-tac-and-effort" class="nav-link" data-scroll-target="#tac-and-effort"><span class="header-section-number">21.5.1</span> TAC and Effort</a></li>
-  <li><a href="#selectivity-and-retention" id="toc-selectivity-and-retention" class="nav-link" data-scroll-target="#selectivity-and-retention"><span class="header-section-number">21.5.2</span> Selectivity and Retention</a></li>
+<li><a href="#tac-and-effort" id="toc-tac-and-effort" class="nav-link" data-scroll-target="#tac-and-effort"><span class="header-section-number">20.5.1</span> TAC and Effort</a></li>
+  <li><a href="#selectivity-and-retention" id="toc-selectivity-and-retention" class="nav-link" data-scroll-target="#selectivity-and-retention"><span class="header-section-number">20.5.2</span> Selectivity and Retention</a></li>
   </ul>
 </li>
   <li>
-<a href="#multiple-complexes-sharing-a-fleet" id="toc-multiple-complexes-sharing-a-fleet" class="nav-link" data-scroll-target="#multiple-complexes-sharing-a-fleet"><span class="header-section-number">21.6</span> Multiple Complexes Sharing a Fleet</a>
+<a href="#multiple-complexes-sharing-a-fleet" id="toc-multiple-complexes-sharing-a-fleet" class="nav-link" data-scroll-target="#multiple-complexes-sharing-a-fleet"><span class="header-section-number">20.6</span> Multiple Complexes Sharing a Fleet</a>
   <ul class="collapse">
-<li><a href="#coordinated-advice" id="toc-coordinated-advice" class="nav-link" data-scroll-target="#coordinated-advice"><span class="header-section-number">21.6.1</span> Coordinated Advice</a></li>
-  <li><a href="#reconciling-competing-advice" id="toc-reconciling-competing-advice" class="nav-link" data-scroll-target="#reconciling-competing-advice"><span class="header-section-number">21.6.2</span> Reconciling Competing Advice</a></li>
-  <li><a href="#stock-targeting" id="toc-stock-targeting" class="nav-link" data-scroll-target="#stock-targeting"><span class="header-section-number">21.6.3</span> Stock Targeting</a></li>
+<li><a href="#coordinated-advice" id="toc-coordinated-advice" class="nav-link" data-scroll-target="#coordinated-advice"><span class="header-section-number">20.6.1</span> Coordinated Advice</a></li>
+  <li><a href="#reconciling-competing-advice" id="toc-reconciling-competing-advice" class="nav-link" data-scroll-target="#reconciling-competing-advice"><span class="header-section-number">20.6.2</span> Reconciling Competing Advice</a></li>
+  <li><a href="#stock-targeting" id="toc-stock-targeting" class="nav-link" data-scroll-target="#stock-targeting"><span class="header-section-number">20.6.3</span> Stock Targeting</a></li>
   </ul>
 </li>
   </ul><div class="toc-actions"><ul><li><a href="https://github.com/blue-matter/openMSETechGuide/edit/master/concept-advice-implementation.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./concept-overview.html">Conceptual Details</a></li><li class="breadcrumb-item"><a href="./concept-advice-implementation.html"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Implementing Management Advice</span></a></li></ol></nav><div class="quarto-title">
-<h1 class="title"><span id="sec-advice-implementation" class="quarto-section-identifier"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Implementing Management Advice</span></span></h1>
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./concept-overview.html">Conceptual Details</a></li><li class="breadcrumb-item"><a href="./concept-advice-implementation.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Implementing Management Advice</span></a></li></ol></nav><div class="quarto-title">
+<h1 class="title"><span id="sec-advice-implementation" class="quarto-section-identifier"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Implementing Management Advice</span></span></h1>
 </div>
 
 
@@ -528,65 +528,65 @@ ul.task-list li input[type="checkbox"] {
 <li>Advances the population one time step.</li>
 </ol>
 <p>This chapter describes how step 3 works.</p>
-<p>See <a href="concept-simulate-project.html" class="quarto-xref"><span>Chapter 20</span></a> for the surrounding <a href="https://msetool.openmse.com/reference/Simulate.html" target="_blank" rel="noopener"><code>Simulate()</code></a>/<code>Project()</code> workflow, and <a href="mp-overview.html">Data and Management Procedures</a> for the structure of the <code>Data</code> and <code>Advice</code> objects passed between steps 1 to 3.</p>
-<p>The full specification is given in <a href="tech-advice-implementation.html" class="quarto-xref"><span>Chapter 33</span></a>, which also lists the chapter that applies to each model structure.</p>
-<section id="management-intervals-and-interim-advice" class="level2" data-number="21.1"><h2 data-number="21.1" class="anchored" data-anchor-id="management-intervals-and-interim-advice">
-<span class="header-section-number">21.1</span> Management Intervals and Interim Advice</h2>
+<p>See <a href="concept-simulate-project.html" class="quarto-xref"><span>Chapter 19</span></a> for the surrounding <a href="https://msetool.openmse.com/reference/Simulate.html" target="_blank" rel="noopener"><code>Simulate()</code></a>/<code>Project()</code> workflow, and <a href="mp-overview.html">Data and Management Procedures</a> for the structure of the <code>Data</code> and <code>Advice</code> objects passed between steps 1 to 3.</p>
+<p>The full specification is given in <a href="tech-advice-implementation.html" class="quarto-xref"><span>Chapter 32</span></a>, which also lists the chapter that applies to each model structure.</p>
+<section id="management-intervals-and-interim-advice" class="level2" data-number="20.1"><h2 data-number="20.1" class="anchored" data-anchor-id="management-intervals-and-interim-advice">
+<span class="header-section-number">20.1</span> Management Intervals and Interim Advice</h2>
 <p><code>Interval(OM)</code> sets how frequently the management procedures are run and the advice is updated (e.g.&nbsp;<code>Interval = 3</code> re-runs the MPs every third year). Management advice remains unchanged in the years between the advice updates.</p>
 <p>By default, the MP is first run in the first projection year. Setting <code>MPStartYear(OM)</code> to a later calendar year instead creates an interim period: projection years before it are not run through the MP, and advice is taken directly from <a href="https://msetool.openmse.com/reference/InterimAdvice.html" target="_blank" rel="noopener"><code>InterimAdvice(OM)</code></a>, a user-supplied fixed or stochastic TAC/effort trajectory.</p>
 <p>This is useful when the historical data a model is conditioned on ends well before the candidate MPs take over managing the fishery (for example, an OM conditioned on data to 2024 where the new MPs do not start until 2028). The intervening years are filled in from <code>InterimAdvice</code> (e.g.&nbsp;actual catches that took place in those years). See <a href="https://msetool.openmse.com/reference/OM.html" target="_blank" rel="noopener"><code>?OM</code></a> for the full <code>InterimAdvice</code> data frame format and related arguments.</p>
-</section><section id="from-advice-to-effort" class="level2" data-number="21.2"><h2 data-number="21.2" class="anchored" data-anchor-id="from-advice-to-effort">
-<span class="header-section-number">21.2</span> From Advice to Effort</h2>
+</section><section id="from-advice-to-effort" class="level2" data-number="20.2"><h2 data-number="20.2" class="anchored" data-anchor-id="from-advice-to-effort">
+<span class="header-section-number">20.2</span> From Advice to Effort</h2>
 <p>An MP’s <code>Advice</code> can set any combination of total allowable catch (TAC) limits, effort controls, bag limits, gear changes or retention limits, and area closures. This section covers the catch and effort controls (TAC, effort controls, and bag limits); gear changes, retention limits, and area closures are covered in the two sections that follow.</p>
-<section id="tac-control" class="level3" data-number="21.2.1"><h3 data-number="21.2.1" class="anchored" data-anchor-id="tac-control">
-<span class="header-section-number">21.2.1</span> TAC Control</h3>
+<section id="tac-control" class="level3" data-number="20.2.1"><h3 data-number="20.2.1" class="anchored" data-anchor-id="tac-control">
+<span class="header-section-number">20.2.1</span> TAC Control</h3>
 <p>For a given TAC, the model determines the fishing mortality (and hence the fleet effort) that would produce catch equal to that TAC. This is done by adjusting the candidate effort levels for the fleet (or, with multiple fleets, for each fleet simultaneously) until the resulting catch matches the TAC.</p>
 <p>With one fleet, this is a single-variable optimisation over that fleet’s effort. With multiple fleets sharing the same TAC, a scalar TAC is first allocated across fleets according to <code>FleetAllocation(OM)</code> (or an MP can set each fleet’s TAC directly), and effort for every fleet is then optimised jointly.</p>
-</section><section id="effort-control" class="level3" data-number="21.2.2"><h3 data-number="21.2.2" class="anchored" data-anchor-id="effort-control">
-<span class="header-section-number">21.2.2</span> Effort Control</h3>
+</section><section id="effort-control" class="level3" data-number="20.2.2"><h3 data-number="20.2.2" class="anchored" data-anchor-id="effort-control">
+<span class="header-section-number">20.2.2</span> Effort Control</h3>
 <p>An effort control is applied as an absolute value or relative to the last historical year’s effort.</p>
 <p>If an MP sets both a TAC and an effort limit for the same fleet in the same year, the effort value acts as a hard ceiling on the effort used in the TAC optimisation above; i.e., the fishing effort is determined by whichever control is more limiting.</p>
 <p>If a fleet has neither a TAC nor an effort control set for a given time step, its effort is carried forward unchanged from the previous time step. An empty <code>Advice</code> object therefore implies a constant-effort policy: fishing continues at whatever level it was already at.</p>
-</section><section id="bag-limit" class="level3" data-number="21.2.3"><h3 data-number="21.2.3" class="anchored" data-anchor-id="bag-limit">
-<span class="header-section-number">21.2.3</span> Bag Limit</h3>
+</section><section id="bag-limit" class="level3" data-number="20.2.3"><h3 data-number="20.2.3" class="anchored" data-anchor-id="bag-limit">
+<span class="header-section-number">20.2.3</span> Bag Limit</h3>
 <p>A bag limit (fish per trip, per angler or per boat) is a recreational-fishery control that caps what an individual angler or vessel may retain at the fleet’s current effort level.</p>
 <p>Under <code>ClosureMode = "discard"</code> (default), fishing continues as normal, but any catch above the per-trip limit is discarded (subject to the fleet’s usual discard mortality), with retained catch scaled down based on the expected fraction of a trip’s catch that would exceed the limit.</p>
 <p>Under <code>ClosureMode = "stop"</code>, effort is capped instead, so that aggregate retained catch over the season does not exceed the bag-limit-implied allowance.</p>
-</section></section><section id="selectivity-retention-and-discard-mortality" class="level2" data-number="21.3"><h2 data-number="21.3" class="anchored" data-anchor-id="selectivity-retention-and-discard-mortality">
-<span class="header-section-number">21.3</span> Selectivity, Retention, and Discard Mortality</h2>
+</section></section><section id="selectivity-retention-and-discard-mortality" class="level2" data-number="20.3"><h2 data-number="20.3" class="anchored" data-anchor-id="selectivity-retention-and-discard-mortality">
+<span class="header-section-number">20.3</span> Selectivity, Retention, and Discard Mortality</h2>
 <p>An MP can also change a fleet’s gear properties or retention behaviour, for example, a minimum size limit that changes <code>Retention</code>, or a gear modification that changes <code>Selectivity</code>. Once set, an MP only needs to supply this advice again if it wants to change the schedule again, otherwise it carries forward unchanged.</p>
-</section><section id="area-closures" class="level2" data-number="21.4"><h2 data-number="21.4" class="anchored" data-anchor-id="area-closures">
-<span class="header-section-number">21.4</span> Area Closures</h2>
+</section><section id="area-closures" class="level2" data-number="20.4"><h2 data-number="20.4" class="anchored" data-anchor-id="area-closures">
+<span class="header-section-number">20.4</span> Area Closures</h2>
 <p>An MP can also close one or more areas to a fleet. This closure is in place for every remaining projection year, unless changed by the MP in a future projection year.</p>
-</section><section id="implementation-error" class="level2" data-number="21.5"><h2 data-number="21.5" class="anchored" data-anchor-id="implementation-error">
-<span class="header-section-number">21.5</span> Implementation Error</h2>
-<p><code>Imp(OM)</code> (see <a href="start-objects.html" class="quarto-xref"><span>Chapter 3</span></a> for its structure) describes how the management advice generated by an MP is imperfectly realised in the simulation, on top of the otherwise-deterministic advice application described above.</p>
+</section><section id="implementation-error" class="level2" data-number="20.5"><h2 data-number="20.5" class="anchored" data-anchor-id="implementation-error">
+<span class="header-section-number">20.5</span> Implementation Error</h2>
+<p><code>Imp(OM)</code> (see <a href="start-objects.html" class="quarto-xref"><span>Chapter 2</span></a> for its structure) describes how the management advice generated by an MP is imperfectly realised in the simulation, on top of the otherwise-deterministic advice application described above.</p>
 <p>Interim advice (before <code>MPStartYear</code>) is not subject to implementation error.</p>
 <p>When <code>Imp</code> is left unspecified, the management advice is implemented without error.</p>
-<section id="tac-and-effort" class="level3" data-number="21.5.1"><h3 data-number="21.5.1" class="anchored" data-anchor-id="tac-and-effort">
-<span class="header-section-number">21.5.1</span> TAC and Effort</h3>
+<section id="tac-and-effort" class="level3" data-number="20.5.1"><h3 data-number="20.5.1" class="anchored" data-anchor-id="tac-and-effort">
+<span class="header-section-number">20.5.1</span> TAC and Effort</h3>
 <p>Before effort is solved for or applied, the advised TAC or effort value is multiplied by a stochastic error term (<code>Mean</code>/<code>SD</code>), representing realised catch or effort systematically over- or under-shooting the recommendation.</p>
-</section><section id="selectivity-and-retention" class="level3" data-number="21.5.2"><h3 data-number="21.5.2" class="anchored" data-anchor-id="selectivity-and-retention">
-<span class="header-section-number">21.5.2</span> Selectivity and Retention</h3>
+</section><section id="selectivity-and-retention" class="level3" data-number="20.5.2"><h3 data-number="20.5.2" class="anchored" data-anchor-id="selectivity-and-retention">
+<span class="header-section-number">20.5.2</span> Selectivity and Retention</h3>
 <p>A new <code>Selectivity</code> or <code>Retention</code> regulation is adopted by the whole fleet in the year it changes. <code>Size@Compliance</code> in the <code>Imp</code> object is not applied.</p>
-</section></section><section id="multiple-complexes-sharing-a-fleet" class="level2" data-number="21.6"><h2 data-number="21.6" class="anchored" data-anchor-id="multiple-complexes-sharing-a-fleet">
-<span class="header-section-number">21.6</span> Multiple Complexes Sharing a Fleet</h2>
+</section></section><section id="multiple-complexes-sharing-a-fleet" class="level2" data-number="20.6"><h2 data-number="20.6" class="anchored" data-anchor-id="multiple-complexes-sharing-a-fleet">
+<span class="header-section-number">20.6</span> Multiple Complexes Sharing a Fleet</h2>
 <p>Everything above describes a single complex. When an operating model has more than one complex (i.e., several distinct stocks not pooled together into one complex) and they share one or more fleets, two additional things come into play.</p>
-<section id="coordinated-advice" class="level3" data-number="21.6.1"><h3 data-number="21.6.1" class="anchored" data-anchor-id="coordinated-advice">
-<span class="header-section-number">21.6.1</span> Coordinated Advice</h3>
+<section id="coordinated-advice" class="level3" data-number="20.6.1"><h3 data-number="20.6.1" class="anchored" data-anchor-id="coordinated-advice">
+<span class="header-section-number">20.6.1</span> Coordinated Advice</h3>
 <p>An ordinary MP (<code>mp</code>) is called once per complex in isolation (it never sees another complex’s data). A multi-stock MP (<code>mmp</code>) is instead called once per simulation, given every complex’s <code>Data</code> at once, and returns advice for all of them together.</p>
-<p>This is what allows, for example, a single bag limit pooled across several species caught on the same fleet trip, or any other regulation that depends jointly on more than one complex’s status. See <a href="mp-management-procedures.html#sec-mp-mmp" class="quarto-xref"><span>Section 10.1</span></a> for the <code>mp</code>/<code>mmp</code> calling conventions.</p>
-</section><section id="reconciling-competing-advice" class="level3" data-number="21.6.2"><h3 data-number="21.6.2" class="anchored" data-anchor-id="reconciling-competing-advice">
-<span class="header-section-number">21.6.2</span> Reconciling Competing Advice</h3>
+<p>This is what allows, for example, a single bag limit pooled across several species caught on the same fleet trip, or any other regulation that depends jointly on more than one complex’s status. See <a href="mp-management-procedures.html#sec-mp-mmp" class="quarto-xref"><span>Section 9.1</span></a> for the <code>mp</code>/<code>mmp</code> calling conventions.</p>
+</section><section id="reconciling-competing-advice" class="level3" data-number="20.6.2"><h3 data-number="20.6.2" class="anchored" data-anchor-id="reconciling-competing-advice">
+<span class="header-section-number">20.6.2</span> Reconciling Competing Advice</h3>
 <p>If two or more complexes have a TAC or effort limit for a given fleet, those management recommendations can conflict: the fleet cannot simultaneously fish at the exact effort each complex’s advice implies on its own.</p>
 <p><code>openMSE</code> first works out, independently for each complex, the effort the fleet would need to exactly hit that complex’s TAC or effort limit on its own. It then combines these into the one effort the fleet uses, according to how strongly the fleet is assumed to respect each complex’s limit as a cap (<code>Compliance</code> for TAC and Effort in the corresponding <code>Imp</code> object).</p>
 <p>At full compliance to every complex, the fleet stops at whichever complex’s limit is reached first: the most restrictive complex chokes the fleet, exactly as a single limiting species does in a real mixed fishery.</p>
-<p>At zero compliance, the fleet instead keeps fishing until the last (least restrictive) complex’s limit is reached, overshooting every more restrictive one along the way. Partial compliance interpolates between these two extremes, per complex. See <a href="tech-stock-targeting.html" class="quarto-xref"><span>Chapter 36</span></a> for the full technical details.</p>
-</section><section id="stock-targeting" class="level3" data-number="21.6.3"><h3 data-number="21.6.3" class="anchored" data-anchor-id="stock-targeting">
-<span class="header-section-number">21.6.3</span> Stock Targeting</h3>
+<p>At zero compliance, the fleet instead keeps fishing until the last (least restrictive) complex’s limit is reached, overshooting every more restrictive one along the way. Partial compliance interpolates between these two extremes, per complex. See <a href="tech-stock-targeting.html" class="quarto-xref"><span>Chapter 35</span></a> for the full technical details.</p>
+</section><section id="stock-targeting" class="level3" data-number="20.6.3"><h3 data-number="20.6.3" class="anchored" data-anchor-id="stock-targeting">
+<span class="header-section-number">20.6.3</span> Stock Targeting</h3>
 <p>When a fleet catches more than one stock, how its effort splits across them (its “targeting” weight for each stock) is solved for at every projection time step, jointly with the fleet’s effort.</p>
 <p>For a TAC-controlled fleet this happens as part of the effort-solving optimisation described above. For an effort-controlled fleet, the fixed effort is split across the fleet’s stocks by a separate optimisation over targeting weights.</p>
-<p>Both optimisations include a penalty that resists abrupt changes in the targeting mix between time steps. How strongly that penalty resists change is calibrated from the fleet’s own historical targeting behaviour: <a href="https://msetool.openmse.com/reference/FitStockTargeting.html" target="_blank" rel="noopener"><code>FitStockTargeting()</code></a> estimates each fleet’s mean targeting level and the covariance of year-to-year deviations around it from historical data. See <a href="tech-stock-targeting.html" class="quarto-xref"><span>Chapter 36</span></a> for the full specification.</p>
+<p>Both optimisations include a penalty that resists abrupt changes in the targeting mix between time steps. How strongly that penalty resists change is calibrated from the fleet’s own historical targeting behaviour: <a href="https://msetool.openmse.com/reference/FitStockTargeting.html" target="_blank" rel="noopener"><code>FitStockTargeting()</code></a> estimates each fleet’s mean targeting level and the covariance of year-to-year deviations around it from historical data. See <a href="tech-stock-targeting.html" class="quarto-xref"><span>Chapter 35</span></a> for the full specification.</p>
 
 
 </section></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
@@ -990,12 +990,12 @@ ul.task-list li input[type="checkbox"] {
   });
   </script><nav class="page-navigation"><div class="nav-page nav-page-previous">
       <a href="./concept-simulate-project.html" class="pagination-link" aria-label="Running the Simulation">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Running the Simulation</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Running the Simulation</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="./concept-diagnostics.html" class="pagination-link" aria-label="Checking Simulations and MSE Results">
-        <span class="nav-page-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Checking Simulations and MSE Results</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Checking Simulations and MSE Results</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

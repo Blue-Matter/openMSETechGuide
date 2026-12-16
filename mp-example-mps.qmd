@@ -13,7 +13,7 @@ rnorm(5)
 ```
 
 The `MSEtool` package includes a small set of MPs: baselines to compare any real MP against, reference MPs that use perfect information, and three index based and model based MPs (@sec-exampleMPs-builtin). 
-The `DLMtool` and `SAMtool` packages each provide much larger libraries of data-limited and assessment-based MPs, documented in their own packages (@sec-introduction). This chapter covers only the small set built into `MSEtool` itself.
+The `DLMtool` and `SAMtool` packages each provide much larger libraries of data-limited and assessment-based MPs, documented in their own packages (see the [Introduction](index.qmd)). This chapter covers only the small set built into `MSEtool` itself.
 
 ## Baseline MPs
 

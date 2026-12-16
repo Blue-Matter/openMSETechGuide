@@ -5,7 +5,7 @@
 <meta name="generator" content="quarto-1.9.38">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <meta name="description" content="Management Strategy Evaluation with openMSE">
-<title>13&nbsp; Import OM from a Stock Assessment – openMSE Technical Manual</title>
+<title>12&nbsp; Import OM from a Stock Assessment – openMSE Technical Manual</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -77,7 +77,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-4b2a5e20a40c97cbfc3aa2a7aaab6d56.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-097eece25f721550d81a4ba803586053.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -112,7 +112,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./om-overview.html">Developing Operating Models</a></li><li class="breadcrumb-item"><a href="./om-import.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Import OM from a Stock Assessment</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./om-overview.html">Developing Operating Models</a></li><li class="breadcrumb-item"><a href="./om-import.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Import OM from a Stock Assessment</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -142,7 +142,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+ <span class="menu-text">Introduction</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -157,25 +157,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./start-openmse.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Overview of <code>openMSE</code></span></span></a>
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Overview of <code>openMSE</code></span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./start-objects.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The Operating Model: Classes and Components</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The Operating Model: Classes and Components</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./start-example-objects.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Overview of Example Objects</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Overview of Example Objects</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./start-example-mse.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">An Example MSE</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">An Example MSE</span></span></a>
   </div>
 </li>
       </ul>
@@ -192,37 +192,37 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./mp-data-object.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The <code>Data</code> Object</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The <code>Data</code> Object</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./mp-conditioning-obs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Conditioning <code>Obs</code> Object</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Conditioning <code>Obs</code> Object</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./mp-generate-data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Generating Data</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Generating Data</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./mp-advice-object.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">The <code>Advice</code> Object</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The <code>Advice</code> Object</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./mp-management-procedures.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Management Procedures</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Management Procedures</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./mp-example-mps.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Example Management Procedures</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Example Management Procedures</span></span></a>
   </div>
 </li>
       </ul>
@@ -239,19 +239,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./om-built-in.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Built-In Examples</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Built-In Examples</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./om-import.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Import OM from a Stock Assessment</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Import OM from a Stock Assessment</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./om-condition-rcm.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Condition OM with RCM</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Condition OM with RCM</span></span></a>
   </div>
 </li>
       </ul>
@@ -268,19 +268,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./results-plotting.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Plotting Simulation Output</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Plotting Simulation Output</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./results-performance-metrics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Performance Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Performance Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./results-slick.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Slick</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Slick</span></span></a>
   </div>
 </li>
       </ul>
@@ -297,49 +297,49 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./concept-schedules.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Specifying Biological and Fleet Schedules</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Specifying Biological and Fleet Schedules</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./concept-populate.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Populating an Operating Model</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Populating an Operating Model</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./concept-simulate-project.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Running the Simulation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Running the Simulation</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./concept-advice-implementation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Implementing Management Advice</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Implementing Management Advice</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./concept-diagnostics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Checking Simulations and MSE Results</span></span></a>
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Checking Simulations and MSE Results</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./concept-complexes.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Stock Complexes</span></span></a>
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Stock Complexes</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./concept-spatial.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Spatial Structure</span></span></a>
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Spatial Structure</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./concept-ref-points.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Reference Points</span></span></a>
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Reference Points</span></span></a>
   </div>
 </li>
       </ul>
@@ -356,67 +356,67 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-populate-om.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Populating the Operating Model</span></span></a>
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Populating the Operating Model</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-life-history.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Life History Schedules</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Life History Schedules</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-fleet-schedules.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Fleet Schedules</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Fleet Schedules</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-unfished.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Unfished Conditions</span></span></a>
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Unfished Conditions</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-historical.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Historical Population Dynamics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Historical Population Dynamics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-observations.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Fishery Data and Observations</span></span></a>
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Fishery Data and Observations</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-reference-points.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Reference Points</span></span></a>
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Reference Points</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-advice-implementation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Implementing Management Advice</span></span></a>
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Implementing Management Advice</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-advice-singlestock.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Implementing Advice: One Complex, One Fleet</span></span></a>
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Implementing Advice: One Complex, One Fleet</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-advice-multifleet.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Implementing Advice: One Complex, Multiple Fleets</span></span></a>
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Implementing Advice: One Complex, Multiple Fleets</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-stock-targeting.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Stock Targeting</span></span></a>
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Stock Targeting</span></span></a>
   </div>
 </li>
       </ul>
@@ -511,33 +511,33 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">Table of contents</h2>
    
   <ul>
-<li><a href="#sec-om-import-frameworks" id="toc-sec-om-import-frameworks" class="nav-link active" data-scroll-target="#sec-om-import-frameworks"><span class="header-section-number">13.1</span> Supported Frameworks</a></li>
-  <li><a href="#sec-om-import-workflow" id="toc-sec-om-import-workflow" class="nav-link" data-scroll-target="#sec-om-import-workflow"><span class="header-section-number">13.2</span> The Import Workflow</a></li>
+<li><a href="#sec-om-import-frameworks" id="toc-sec-om-import-frameworks" class="nav-link active" data-scroll-target="#sec-om-import-frameworks"><span class="header-section-number">12.1</span> Supported Frameworks</a></li>
+  <li><a href="#sec-om-import-workflow" id="toc-sec-om-import-workflow" class="nav-link" data-scroll-target="#sec-om-import-workflow"><span class="header-section-number">12.2</span> The Import Workflow</a></li>
   <li>
-<a href="#sec-om-import-construction" id="toc-sec-om-import-construction" class="nav-link" data-scroll-target="#sec-om-import-construction"><span class="header-section-number">13.3</span> How the Imported OM Reproduces the Assessment</a>
+<a href="#sec-om-import-construction" id="toc-sec-om-import-construction" class="nav-link" data-scroll-target="#sec-om-import-construction"><span class="header-section-number">12.3</span> How the Imported OM Reproduces the Assessment</a>
   <ul class="collapse">
-<li><a href="#years-without-estimated-recruitment" id="toc-years-without-estimated-recruitment" class="nav-link" data-scroll-target="#years-without-estimated-recruitment"><span class="header-section-number">13.3.1</span> Years Without Estimated Recruitment</a></li>
-  <li><a href="#sec-om-import-procerror" id="toc-sec-om-import-procerror" class="nav-link" data-scroll-target="#sec-om-import-procerror"><span class="header-section-number">13.3.2</span> Process Error</a></li>
+<li><a href="#years-without-estimated-recruitment" id="toc-years-without-estimated-recruitment" class="nav-link" data-scroll-target="#years-without-estimated-recruitment"><span class="header-section-number">12.3.1</span> Years Without Estimated Recruitment</a></li>
+  <li><a href="#sec-om-import-procerror" id="toc-sec-om-import-procerror" class="nav-link" data-scroll-target="#sec-om-import-procerror"><span class="header-section-number">12.3.2</span> Process Error</a></li>
   </ul>
 </li>
-  <li><a href="#sec-om-import-compare" id="toc-sec-om-import-compare" class="nav-link" data-scroll-target="#sec-om-import-compare"><span class="header-section-number">13.4</span> Checking the Import</a></li>
-  <li><a href="#sec-om-import-units" id="toc-sec-om-import-units" class="nav-link" data-scroll-target="#sec-om-import-units"><span class="header-section-number">13.5</span> Units</a></li>
-  <li><a href="#sec-om-import-data" id="toc-sec-om-import-data" class="nav-link" data-scroll-target="#sec-om-import-data"><span class="header-section-number">13.6</span> Observed Data</a></li>
+  <li><a href="#sec-om-import-compare" id="toc-sec-om-import-compare" class="nav-link" data-scroll-target="#sec-om-import-compare"><span class="header-section-number">12.4</span> Checking the Import</a></li>
+  <li><a href="#sec-om-import-units" id="toc-sec-om-import-units" class="nav-link" data-scroll-target="#sec-om-import-units"><span class="header-section-number">12.5</span> Units</a></li>
+  <li><a href="#sec-om-import-data" id="toc-sec-om-import-data" class="nav-link" data-scroll-target="#sec-om-import-data"><span class="header-section-number">12.6</span> Observed Data</a></li>
   <li>
-<a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples"><span class="header-section-number">13.7</span> Examples</a>
+<a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples"><span class="header-section-number">12.7</span> Examples</a>
   <ul class="collapse">
-<li><a href="#sec-om-import-ss3" id="toc-sec-om-import-ss3" class="nav-link" data-scroll-target="#sec-om-import-ss3"><span class="header-section-number">13.7.1</span> Stock Synthesis</a></li>
-  <li><a href="#sec-om-import-bam" id="toc-sec-om-import-bam" class="nav-link" data-scroll-target="#sec-om-import-bam"><span class="header-section-number">13.7.2</span> Beaufort Assessment Model</a></li>
-  <li><a href="#sec-om-import-wham" id="toc-sec-om-import-wham" class="nav-link" data-scroll-target="#sec-om-import-wham"><span class="header-section-number">13.7.3</span> WHAM</a></li>
-  <li><a href="#sec-om-import-other" id="toc-sec-om-import-other" class="nav-link" data-scroll-target="#sec-om-import-other"><span class="header-section-number">13.7.4</span> General Import Function</a></li>
+<li><a href="#sec-om-import-ss3" id="toc-sec-om-import-ss3" class="nav-link" data-scroll-target="#sec-om-import-ss3"><span class="header-section-number">12.7.1</span> Stock Synthesis</a></li>
+  <li><a href="#sec-om-import-bam" id="toc-sec-om-import-bam" class="nav-link" data-scroll-target="#sec-om-import-bam"><span class="header-section-number">12.7.2</span> Beaufort Assessment Model</a></li>
+  <li><a href="#sec-om-import-wham" id="toc-sec-om-import-wham" class="nav-link" data-scroll-target="#sec-om-import-wham"><span class="header-section-number">12.7.3</span> WHAM</a></li>
+  <li><a href="#sec-om-import-other" id="toc-sec-om-import-other" class="nav-link" data-scroll-target="#sec-om-import-other"><span class="header-section-number">12.7.4</span> General Import Function</a></li>
   </ul>
 </li>
-  <li><a href="#see-also" id="toc-see-also" class="nav-link" data-scroll-target="#see-also"><span class="header-section-number">13.8</span> See Also</a></li>
+  <li><a href="#see-also" id="toc-see-also" class="nav-link" data-scroll-target="#see-also"><span class="header-section-number">12.8</span> See Also</a></li>
   </ul><div class="toc-actions"><ul><li><a href="https://github.com/blue-matter/openMSETechGuide/edit/master/om-import.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./om-overview.html">Developing Operating Models</a></li><li class="breadcrumb-item"><a href="./om-import.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Import OM from a Stock Assessment</span></a></li></ol></nav><div class="quarto-title">
-<h1 class="title"><span id="sec-om-import" class="quarto-section-identifier"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Import OM from a Stock Assessment</span></span></h1>
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./om-overview.html">Developing Operating Models</a></li><li class="breadcrumb-item"><a href="./om-import.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Import OM from a Stock Assessment</span></a></li></ol></nav><div class="quarto-title">
+<h1 class="title"><span id="sec-om-import" class="quarto-section-identifier"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Import OM from a Stock Assessment</span></span></h1>
 </div>
 
 
@@ -551,10 +551,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   
 
 
-</header><p>A fitted stock assessment already estimates most of what an operating model needs: the biology of the stock, the selectivity and historical fishing mortality of each fleet, and the historical recruitment. Importing the assessment builds a populated <code>OM</code> object whose historical period reproduces the assessment, so the parameters do not need to be specified by hand as in <a href="om-built-in.html" class="quarto-xref"><span>Chapter 12</span></a>.</p>
-<p>Use this chapter when an assessment of the stock exists and you want the operating model to be conditioned on it. If no assessment exists, see <a href="om-condition-rcm.html" class="quarto-xref"><span>Chapter 14</span></a> for conditioning directly on data.</p>
-<section id="sec-om-import-frameworks" class="level2" data-number="13.1"><h2 data-number="13.1" class="anchored" data-anchor-id="sec-om-import-frameworks">
-<span class="header-section-number">13.1</span> Supported Frameworks</h2>
+</header><p>A fitted stock assessment already estimates most of what an operating model needs: the biology of the stock, the selectivity and historical fishing mortality of each fleet, and the historical recruitment. Importing the assessment builds a populated <code>OM</code> object whose historical period reproduces the assessment, so the parameters do not need to be specified by hand as in <a href="om-built-in.html" class="quarto-xref"><span>Chapter 11</span></a>.</p>
+<p>Use this chapter when an assessment of the stock exists and you want the operating model to be conditioned on it. If no assessment exists, see <a href="om-condition-rcm.html" class="quarto-xref"><span>Chapter 13</span></a> for conditioning directly on data.</p>
+<section id="sec-om-import-frameworks" class="level2" data-number="12.1"><h2 data-number="12.1" class="anchored" data-anchor-id="sec-om-import-frameworks">
+<span class="header-section-number">12.1</span> Supported Frameworks</h2>
 <p><a href="https://msetool.openmse.com/reference/Import.html" target="_blank" rel="noopener"><code>Import()</code></a> detects the assessment framework from the object or file path it is given, and calls the importer for that framework:</p>
 <table class="caption-top table">
 <thead><tr class="header">
@@ -595,9 +595,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 <p>Any other argument to <code>Import()</code> (e.g.&nbsp;<code>Name</code>, <code>nSim</code>, <code>pYear</code>, <code>StockName</code>) is passed to the importer, so <code>Import(x, ...)</code> and calling the importer directly give the same <code>OM</code>. The framework-specific arguments are documented on each importer’s help page.</p>
-<p>An age-structured assessment from any other framework can be imported with <a href="https://msetool.openmse.com/reference/ImportAssess.html" target="_blank" rel="noopener"><code>ImportAssess()</code></a>, which every importer above uses to build the <code>OM</code> (<a href="#sec-om-import-other" class="quarto-xref"><span>Section 13.7.4</span></a>).</p>
-</section><section id="sec-om-import-workflow" class="level2" data-number="13.2"><h2 data-number="13.2" class="anchored" data-anchor-id="sec-om-import-workflow">
-<span class="header-section-number">13.2</span> The Import Workflow</h2>
+<p>An age-structured assessment from any other framework can be imported with <a href="https://msetool.openmse.com/reference/ImportAssess.html" target="_blank" rel="noopener"><code>ImportAssess()</code></a>, which every importer above uses to build the <code>OM</code> (<a href="#sec-om-import-other" class="quarto-xref"><span>Section 12.7.4</span></a>).</p>
+</section><section id="sec-om-import-workflow" class="level2" data-number="12.2"><h2 data-number="12.2" class="anchored" data-anchor-id="sec-om-import-workflow">
+<span class="header-section-number">12.2</span> The Import Workflow</h2>
 <p>Importing an assessment has two steps: build the <code>OM</code> with <a href="https://msetool.openmse.com/reference/Import.html" target="_blank" rel="noopener"><code>Import()</code></a>, then check that it reproduces the assessment with <a href="https://msetool.openmse.com/reference/CompareImport.html" target="_blank" rel="noopener"><code>CompareImport()</code></a>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">OM</span> <span class="op">&lt;-</span> <span class="fu">Import</span><span class="op">(</span><span class="st">"path/to/SS3/run"</span>, Name <span class="op">=</span> <span class="st">"Example Import"</span>, nSim <span class="op">=</span> <span class="fl">100</span>, pYear <span class="op">=</span> <span class="fl">30</span><span class="op">)</span></span>
@@ -608,10 +608,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">MSE</span> <span class="op">&lt;-</span> <span class="fu">Project</span><span class="op">(</span><span class="va">Hist</span>, MPs <span class="op">=</span> <span class="fu">ExampleMPs</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>The returned <code>OM</code> is fully populated (<a href="concept-populate.html" class="quarto-xref"><span>Chapter 19</span></a>). It can be modified like any other <code>OM</code> before it is simulated: for example, to add observation error (<a href="mp-generate-data.html" class="quarto-xref"><span>Chapter 8</span></a>), change the management schedule (<a href="concept-advice-implementation.html" class="quarto-xref"><span>Chapter 21</span></a>), or build alternative operating models that differ from the assessment in one assumption.</p>
-</section><section id="sec-om-import-construction" class="level2" data-number="13.3"><h2 data-number="13.3" class="anchored" data-anchor-id="sec-om-import-construction">
-<span class="header-section-number">13.3</span> How the Imported OM Reproduces the Assessment</h2>
-<p>The <code>OM</code> is constructed so that its historical dynamics (<a href="tech-historical.html" class="quarto-xref"><span>Chapter 30</span></a>) reproduce the numbers-at-age, fishing mortality, and catch estimated by the assessment:</p>
+<p>The returned <code>OM</code> is fully populated (<a href="concept-populate.html" class="quarto-xref"><span>Chapter 18</span></a>). It can be modified like any other <code>OM</code> before it is simulated: for example, to add observation error (<a href="mp-generate-data.html" class="quarto-xref"><span>Chapter 7</span></a>), change the management schedule (<a href="concept-advice-implementation.html" class="quarto-xref"><span>Chapter 20</span></a>), or build alternative operating models that differ from the assessment in one assumption.</p>
+</section><section id="sec-om-import-construction" class="level2" data-number="12.3"><h2 data-number="12.3" class="anchored" data-anchor-id="sec-om-import-construction">
+<span class="header-section-number">12.3</span> How the Imported OM Reproduces the Assessment</h2>
+<p>The <code>OM</code> is constructed so that its historical dynamics (<a href="tech-historical.html" class="quarto-xref"><span>Chapter 29</span></a>) reproduce the numbers-at-age, fishing mortality, and catch estimated by the assessment:</p>
 <ul>
 <li>
 <strong>Biology:</strong> the natural mortality, weight, maturity, and fecundity at age are taken from the assessment, by year where the assessment estimates them by year.</li>
@@ -622,14 +622,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>
 <strong>Recruitment:</strong> the historical recruitment deviations (<code>SRR@RecDevHist</code>) are the ratio of the assessment recruitment to the recruitment predicted by the stock-recruitment relationship from the spawning output.</li>
 <li>
-<strong>Stock-recruitment relationship:</strong> the assessment relationship is used, with the recruitment deviation standard deviation and autocorrelation for the projections taken from the assessment or calculated from the historical deviations (<a href="tech-life-history.html#sec-tech-recdevs" class="quarto-xref"><span>Section 27.7.1</span></a>).</li>
+<strong>Stock-recruitment relationship:</strong> the assessment relationship is used, with the recruitment deviation standard deviation and autocorrelation for the projections taken from the assessment or calculated from the historical deviations (<a href="tech-life-history.html#sec-tech-recdevs" class="quarto-xref"><span>Section 26.7.1</span></a>).</li>
 </ul>
-<section id="years-without-estimated-recruitment" class="level3" data-number="13.3.1"><h3 data-number="13.3.1" class="anchored" data-anchor-id="years-without-estimated-recruitment">
-<span class="header-section-number">13.3.1</span> Years Without Estimated Recruitment</h3>
+<section id="years-without-estimated-recruitment" class="level3" data-number="12.3.1"><h3 data-number="12.3.1" class="anchored" data-anchor-id="years-without-estimated-recruitment">
+<span class="header-section-number">12.3.1</span> Years Without Estimated Recruitment</h3>
 <p>An assessment does not always estimate recruitment in every historical year. For example, the final years, which are not informed by the data, are often fixed at the stock-recruitment relationship.</p>
-<p>The <code>OM</code> generates the recruitment deviations for those years in the same way as for the projection period (<a href="tech-life-history.html#sec-tech-recdevs" class="quarto-xref"><span>Section 27.7.1</span></a>), so the simulations differ from the assessment, and from each other, in those years and in every quantity that follows from them.</p>
-</section><section id="sec-om-import-procerror" class="level3" data-number="13.3.2"><h3 data-number="13.3.2" class="anchored" data-anchor-id="sec-om-import-procerror">
-<span class="header-section-number">13.3.2</span> Process Error</h3>
+<p>The <code>OM</code> generates the recruitment deviations for those years in the same way as for the projection period (<a href="tech-life-history.html#sec-tech-recdevs" class="quarto-xref"><span>Section 26.7.1</span></a>), so the simulations differ from the assessment, and from each other, in those years and in every quantity that follows from them.</p>
+</section><section id="sec-om-import-procerror" class="level3" data-number="12.3.2"><h3 data-number="12.3.2" class="anchored" data-anchor-id="sec-om-import-procerror">
+<span class="header-section-number">12.3.2</span> Process Error</h3>
 <p>State-space assessments (e.g.&nbsp;WHAM, FRASAM) estimate process error in the survival of every age class, so the numbers-at-age cannot be reproduced from the fishing and natural mortality alone. The <code>ProcError</code> argument sets how this is handled:</p>
 <ul>
 <li>
@@ -642,8 +642,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <code>"MF"</code>: as <code>"M"</code>, with fishing mortality also adjusted so that the catch-at-age matches the assessment. Both numbers-at-age and catch-at-age are reproduced.</li>
 </ul>
 <p>Each importer sets a default that suits its framework: <code>"N"</code> for FRASAM, <code>"none"</code> for JJM (whose numbers-at-age follow deterministic survival), and, for WHAM, <code>"N"</code> when the model has random effects on all ages and <code>"none"</code> otherwise.</p>
-</section></section><section id="sec-om-import-compare" class="level2" data-number="13.4"><h2 data-number="13.4" class="anchored" data-anchor-id="sec-om-import-compare">
-<span class="header-section-number">13.4</span> Checking the Import</h2>
+</section></section><section id="sec-om-import-compare" class="level2" data-number="12.4"><h2 data-number="12.4" class="anchored" data-anchor-id="sec-om-import-compare">
+<span class="header-section-number">12.4</span> Checking the Import</h2>
 <p>The historical dynamics of an imported <code>OM</code> should match the assessment closely. A mismatch points to a problem with the import or to a structural difference between the assessment and the <code>openMSE</code> operating model. Resolve any mismatch before using the <code>OM</code> for MSE: the historical period is common to every MP tested, so a biased reconstruction biases every comparison in the same way.</p>
 <p><a href="https://msetool.openmse.com/reference/CompareImport.html" target="_blank" rel="noopener"><code>CompareImport()</code></a> takes the imported <code>OM</code> (or a <code>Hist</code> object from <code>Simulate(OM)</code>) and compares each quantity reported by the assessment, by stock and fleet:</p>
 <ul>
@@ -663,8 +663,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">Hist</span> <span class="op">&lt;-</span> <span class="fu">CompareImport</span><span class="op">(</span><span class="va">OM</span>, plot <span class="op">=</span> <span class="cn">TRUE</span>, save_plots <span class="op">=</span> <span class="cn">TRUE</span>, outdir <span class="op">=</span> <span class="st">"figures/import"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Years that depend on recruitment deviations generated by the <code>OM</code> (see above) are not given an error. The plots still show the <code>OM</code> values in those years.</p>
-</section><section id="sec-om-import-units" class="level2" data-number="13.5"><h2 data-number="13.5" class="anchored" data-anchor-id="sec-om-import-units">
-<span class="header-section-number">13.5</span> Units</h2>
+</section><section id="sec-om-import-units" class="level2" data-number="12.5"><h2 data-number="12.5" class="anchored" data-anchor-id="sec-om-import-units">
+<span class="header-section-number">12.5</span> Units</h2>
 <ul>
 <li>
 <strong>Numbers:</strong> the scale of the population numbers (e.g.&nbsp;thousands of fish) is set by <code>R0Units</code> in <a href="https://msetool.openmse.com/reference/ImportSS.html" target="_blank" rel="noopener"><code>ImportSS()</code></a> and by <code>NumberUnits</code> in <a href="https://msetool.openmse.com/reference/ImportWHAM.html" target="_blank" rel="noopener"><code>ImportWHAM()</code></a>, <a href="https://msetool.openmse.com/reference/ImportFRASAM.html" target="_blank" rel="noopener"><code>ImportFRASAM()</code></a>, <a href="https://msetool.openmse.com/reference/ImportJJM.html" target="_blank" rel="noopener"><code>ImportJJM()</code></a>, and <a href="https://msetool.openmse.com/reference/ImportAssess.html" target="_blank" rel="noopener"><code>ImportAssess()</code></a>. It sets <code>SRR@Units</code>, and therefore the units of every biomass quantity (see <a href="https://msetool.openmse.com/reference/SRR.html" target="_blank" rel="noopener"><code>SRR()</code></a>).</li>
@@ -672,15 +672,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <strong>Length and weight:</strong> <code>ImportSS()</code> uses <code>LengthUnits</code> and <code>WeightUnits</code>, and <code>ImportWHAM()</code> and <code>ImportAssess()</code> use <code>WeightUnits</code>.</li>
 <li>
 <strong>Catch:</strong> <a href="https://msetool.openmse.com/reference/ImportBAM.html" target="_blank" rel="noopener"><code>ImportBAM()</code></a> reads the units of each fleet’s landings and discards from the BAM output, and <code>UnitsLandings</code>/<code>UnitsDiscards</code> override them. In <code>ImportSS()</code>, <code>CatchUnits = "SS3"</code> (default) keeps each fleet’s catch in the units used by SS3 (biomass or numbers), and <code>CatchUnits = "Biomass"</code> imports every fleet’s catch in biomass, which is needed when a TAC for several fleets is set in biomass or an MP needs catch in biomass.</li>
-</ul></section><section id="sec-om-import-data" class="level2" data-number="13.6"><h2 data-number="13.6" class="anchored" data-anchor-id="sec-om-import-data">
-<span class="header-section-number">13.6</span> Observed Data</h2>
-<p>Most importers also import the observed catch and abundance indices of the assessment into <code>OM@Data</code> (<code>incData = TRUE</code> by default), with the observation error conditioned on the fit of the assessment (<a href="mp-conditioning-obs.html" class="quarto-xref"><span>Chapter 7</span></a>).</p>
-<p>These data are passed to the MPs in place of simulated data for the historical period. See <a href="mp-data-object.html" class="quarto-xref"><span>Chapter 6</span></a> for the structure of the <code>Data</code> object, and run <a href="https://msetool.openmse.com/reference/CheckCatch.html" target="_blank" rel="noopener"><code>CheckCatch()</code></a> on an imported <code>OM</code> to check that the catch data are in consistent units.</p>
-</section><section id="examples" class="level2" data-number="13.7"><h2 data-number="13.7" class="anchored" data-anchor-id="examples">
-<span class="header-section-number">13.7</span> Examples</h2>
+</ul></section><section id="sec-om-import-data" class="level2" data-number="12.6"><h2 data-number="12.6" class="anchored" data-anchor-id="sec-om-import-data">
+<span class="header-section-number">12.6</span> Observed Data</h2>
+<p>Most importers also import the observed catch and abundance indices of the assessment into <code>OM@Data</code> (<code>incData = TRUE</code> by default), with the observation error conditioned on the fit of the assessment (<a href="mp-conditioning-obs.html" class="quarto-xref"><span>Chapter 6</span></a>).</p>
+<p>These data are passed to the MPs in place of simulated data for the historical period. See <a href="mp-data-object.html" class="quarto-xref"><span>Chapter 5</span></a> for the structure of the <code>Data</code> object, and run <a href="https://msetool.openmse.com/reference/CheckCatch.html" target="_blank" rel="noopener"><code>CheckCatch()</code></a> on an imported <code>OM</code> to check that the catch data are in consistent units.</p>
+</section><section id="examples" class="level2" data-number="12.7"><h2 data-number="12.7" class="anchored" data-anchor-id="examples">
+<span class="header-section-number">12.7</span> Examples</h2>
 <p>The examples below show the features specific to each framework. The workflow is the same in every case: <a href="https://msetool.openmse.com/reference/Import.html" target="_blank" rel="noopener"><code>Import()</code></a>, then <a href="https://msetool.openmse.com/reference/CompareImport.html" target="_blank" rel="noopener"><code>CompareImport()</code></a>.</p>
-<section id="sec-om-import-ss3" class="level3" data-number="13.7.1"><h3 data-number="13.7.1" class="anchored" data-anchor-id="sec-om-import-ss3">
-<span class="header-section-number">13.7.1</span> Stock Synthesis</h3>
+<section id="sec-om-import-ss3" class="level3" data-number="12.7.1"><h3 data-number="12.7.1" class="anchored" data-anchor-id="sec-om-import-ss3">
+<span class="header-section-number">12.7.1</span> Stock Synthesis</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">OM</span> <span class="op">&lt;-</span> <span class="fu">Import</span><span class="op">(</span></span>
 <span>  <span class="st">"path/to/SS3/run"</span>,</span>
@@ -694,15 +694,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Supported SS3 models have one area, one growth pattern, one platoon, and one settlement event.</p>
 <ul>
 <li>
-<strong>Stocks:</strong> one <code>Stock</code> is created for each sex in the SS3 model. In a two-sex model, both sexes recruit from the female spawning production (<code>SRR@SPFrom</code>; see <a href="concept-complexes.html" class="quarto-xref"><span>Chapter 23</span></a>), and each receives its SS3 share of recruitment. SS3 age-specific hermaphroditism is imported as <code>OM@Herm</code>.</li>
+<strong>Stocks:</strong> one <code>Stock</code> is created for each sex in the SS3 model. In a two-sex model, both sexes recruit from the female spawning production (<code>SRR@SPFrom</code>; see <a href="concept-complexes.html" class="quarto-xref"><span>Chapter 22</span></a>), and each receives its SS3 share of recruitment. SS3 age-specific hermaphroditism is imported as <code>OM@Herm</code>.</li>
 <li>
 <strong>Fleets:</strong> one <code>Fleet</code> is created for each SS3 fishing fleet. <code>FleetNames</code> labels them; otherwise the SS3 fleet names are used.</li>
 <li>
 <strong>Multiple runs:</strong> a vector of SS3 directories (e.g.&nbsp;a set of bootstrap or MCMC runs) imports one run per simulation, and <code>nSim</code> is set to the number of runs. With one run, every simulation has the same biology and historical dynamics, and differs only in the stochastic processes of the projection period.</li>
 </ul>
 <p><a href="https://msetool.openmse.com/reference/ImportSSReport.html" target="_blank" rel="noopener"><code>ImportSSReport()</code></a> reads the SS3 output without building an <code>OM</code>. Its result can be passed to <code>Import()</code>, which avoids reading the files again when the SS3 model is also inspected directly.</p>
-</section><section id="sec-om-import-bam" class="level3" data-number="13.7.2"><h3 data-number="13.7.2" class="anchored" data-anchor-id="sec-om-import-bam">
-<span class="header-section-number">13.7.2</span> Beaufort Assessment Model</h3>
+</section><section id="sec-om-import-bam" class="level3" data-number="12.7.2"><h3 data-number="12.7.2" class="anchored" data-anchor-id="sec-om-import-bam">
+<span class="header-section-number">12.7.2</span> Beaufort Assessment Model</h3>
 <p>BAM assessments of many US South Atlantic and Gulf of Mexico stocks are available in the <a href="https://github.com/Nikolai-Klibansky/bamExtras"><code>bamExtras</code></a> package (<code>pak::pkg_install("nikolaifish/bamExtras")</code>), so these can be imported by name:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">ListBAMStocks</span><span class="op">(</span><span class="op">)</span></span>
@@ -714,17 +714,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>BAM reports fishing mortality for retained (landings) fleets and discard fleets separately. A discard fleet matched to a retained fleet (by name, or with <code>DiscFleets</code>) is combined with that fleet, and its discards are modelled with the fleet’s retention and discard mortality.</p>
 <p>A discard fleet with no matching retained fleet becomes a separate <code>OM</code> fleet with no retention and a discard mortality of 1. Run <a href="https://msetool.openmse.com/reference/BAMFleetNames.html" target="_blank" rel="noopener"><code>GetBAMFleetNames()</code></a> before importing an unfamiliar assessment to see how its fleets will be classified. <code>DiscMortDF</code> overrides the discard mortality rate by fleet and year, and <code>DiscSelFleets</code>/<code>RetSelFleets</code> select an alternative BAM selectivity for a fleet.</p>
 <p>Survey indices in the BAM output become <code>Survey</code> indices in <code>OM@Data</code>, with the selectivity reported by BAM. Where BAM reports no selectivity for a survey, full selection at all ages is assumed and a warning is given.</p>
-</section><section id="sec-om-import-wham" class="level3" data-number="13.7.3"><h3 data-number="13.7.3" class="anchored" data-anchor-id="sec-om-import-wham">
-<span class="header-section-number">13.7.3</span> WHAM</h3>
+</section><section id="sec-om-import-wham" class="level3" data-number="12.7.3"><h3 data-number="12.7.3" class="anchored" data-anchor-id="sec-om-import-wham">
+<span class="header-section-number">12.7.3</span> WHAM</h3>
 <p>A fitted WHAM model is imported directly, or from a saved file:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu">wham</span><span class="fu">::</span><span class="fu"><a href="https://timjmiller.github.io/wham/reference/fit_wham.html">fit_wham</a></span><span class="op">(</span><span class="va">input</span><span class="op">)</span></span>
 <span><span class="va">OM</span> <span class="op">&lt;-</span> <span class="fu">Import</span><span class="op">(</span><span class="va">fit</span>, StockName <span class="op">=</span> <span class="st">"ExampleStock"</span>, NumberUnits <span class="op">=</span> <span class="fl">1000</span><span class="op">)</span></span>
 <span><span class="va">Hist</span> <span class="op">&lt;-</span> <span class="fu">CompareImport</span><span class="op">(</span><span class="va">OM</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>WHAM models with one stock, one region, and one season are supported. With random effects on recruitment only, the <code>OM</code> reproduces the WHAM numbers-at-age directly. With random effects on all ages, the process error is imported as described in <a href="#sec-om-import-procerror" class="quarto-xref"><span>Section 13.3.2</span></a>, and process error in the projection years has the standard deviation and autocorrelation estimated by WHAM.</p>
-</section><section id="sec-om-import-other" class="level3" data-number="13.7.4"><h3 data-number="13.7.4" class="anchored" data-anchor-id="sec-om-import-other">
-<span class="header-section-number">13.7.4</span> General Import Function</h3>
+<p>WHAM models with one stock, one region, and one season are supported. With random effects on recruitment only, the <code>OM</code> reproduces the WHAM numbers-at-age directly. With random effects on all ages, the process error is imported as described in <a href="#sec-om-import-procerror" class="quarto-xref"><span>Section 12.3.2</span></a>, and process error in the projection years has the standard deviation and autocorrelation estimated by WHAM.</p>
+</section><section id="sec-om-import-other" class="level3" data-number="12.7.4"><h3 data-number="12.7.4" class="anchored" data-anchor-id="sec-om-import-other">
+<span class="header-section-number">12.7.4</span> General Import Function</h3>
 <p><a href="https://msetool.openmse.com/reference/ImportAssess.html" target="_blank" rel="noopener"><code>ImportAssess()</code></a> builds an <code>OM</code> from the estimates of any age-structured assessment. For an annual, single-stock assessment, the estimates are supplied as matrices by age and year (with ages and years as the <code>dimnames</code>), and fishing mortality as an array by age, year, and fleet:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">OM</span> <span class="op">&lt;-</span> <span class="fu">ImportAssess</span><span class="op">(</span></span>
@@ -746,17 +746,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Optional arguments supply the fecundity-at-age, the fleet weight-at-age, the predicted catch-at-age, and the spawning output and recruitment reported by the assessment, which <code>CompareImport()</code> uses in the comparison. Observed catch and indices are added with <code>Data</code>.</p>
 <p>For assessments with several stocks, seasonal time steps, several areas, length-based selectivity or retention, or simulation-specific values, the estimates are passed as a named list of arrays (<code>x</code>), described in <a href="https://msetool.openmse.com/reference/ImportAssess.html" target="_blank" rel="noopener"><code>?ImportAssess</code></a>.</p>
-</section></section><section id="see-also" class="level2" data-number="13.8"><h2 data-number="13.8" class="anchored" data-anchor-id="see-also">
-<span class="header-section-number">13.8</span> See Also</h2>
+</section></section><section id="see-also" class="level2" data-number="12.8"><h2 data-number="12.8" class="anchored" data-anchor-id="see-also">
+<span class="header-section-number">12.8</span> See Also</h2>
 <ul>
 <li>
 <a href="https://msetool.openmse.com/reference/Import.html" target="_blank" rel="noopener"><code>?Import</code></a>, <a href="https://msetool.openmse.com/reference/CompareImport.html" target="_blank" rel="noopener"><code>?CompareImport</code></a>, and <a href="https://msetool.openmse.com/reference/ImportAssess.html" target="_blank" rel="noopener"><code>?ImportAssess</code></a> for the general workflow, and the help page of each importer for its framework-specific arguments.</li>
 <li>
-<a href="om-built-in.html" class="quarto-xref"><span>Chapter 12</span></a> for building an OM by hand.</li>
+<a href="om-built-in.html" class="quarto-xref"><span>Chapter 11</span></a> for building an OM by hand.</li>
 <li>
-<a href="om-condition-rcm.html" class="quarto-xref"><span>Chapter 14</span></a> for conditioning directly on data without a prior assessment.</li>
+<a href="om-condition-rcm.html" class="quarto-xref"><span>Chapter 13</span></a> for conditioning directly on data without a prior assessment.</li>
 <li>
-<a href="concept-complexes.html" class="quarto-xref"><span>Chapter 23</span></a> for how multi-stock (e.g.&nbsp;two-sex) operating models are managed jointly.</li>
+<a href="concept-complexes.html" class="quarto-xref"><span>Chapter 22</span></a> for how multi-stock (e.g.&nbsp;two-sex) operating models are managed jointly.</li>
 </ul>
 
 
@@ -1161,12 +1161,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   });
   </script><nav class="page-navigation"><div class="nav-page nav-page-previous">
       <a href="./om-built-in.html" class="pagination-link" aria-label="Built-In Examples">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Built-In Examples</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Built-In Examples</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="./om-condition-rcm.html" class="pagination-link" aria-label="Condition OM with RCM">
-        <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Condition OM with RCM</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Condition OM with RCM</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

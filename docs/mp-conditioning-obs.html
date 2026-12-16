@@ -5,7 +5,7 @@
 <meta name="generator" content="quarto-1.9.38">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <meta name="description" content="Management Strategy Evaluation with openMSE">
-<title>7&nbsp; Conditioning Obs Object – openMSE Technical Manual</title>
+<title>6&nbsp; Conditioning Obs Object – openMSE Technical Manual</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -77,7 +77,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-4b2a5e20a40c97cbfc3aa2a7aaab6d56.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-097eece25f721550d81a4ba803586053.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -112,7 +112,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./mp-overview.html">Data and Management Procedures</a></li><li class="breadcrumb-item"><a href="./mp-conditioning-obs.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Conditioning <code>Obs</code> Object</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./mp-overview.html">Data and Management Procedures</a></li><li class="breadcrumb-item"><a href="./mp-conditioning-obs.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Conditioning <code>Obs</code> Object</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -142,7 +142,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+ <span class="menu-text">Introduction</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -157,25 +157,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./start-openmse.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Overview of <code>openMSE</code></span></span></a>
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Overview of <code>openMSE</code></span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./start-objects.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The Operating Model: Classes and Components</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The Operating Model: Classes and Components</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./start-example-objects.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Overview of Example Objects</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Overview of Example Objects</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./start-example-mse.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">An Example MSE</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">An Example MSE</span></span></a>
   </div>
 </li>
       </ul>
@@ -192,37 +192,37 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./mp-data-object.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The <code>Data</code> Object</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The <code>Data</code> Object</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./mp-conditioning-obs.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Conditioning <code>Obs</code> Object</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Conditioning <code>Obs</code> Object</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./mp-generate-data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Generating Data</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Generating Data</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./mp-advice-object.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">The <code>Advice</code> Object</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The <code>Advice</code> Object</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./mp-management-procedures.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Management Procedures</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Management Procedures</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./mp-example-mps.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Example Management Procedures</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Example Management Procedures</span></span></a>
   </div>
 </li>
       </ul>
@@ -239,19 +239,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./om-built-in.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Built-In Examples</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Built-In Examples</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./om-import.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Import OM from a Stock Assessment</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Import OM from a Stock Assessment</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./om-condition-rcm.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Condition OM with RCM</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Condition OM with RCM</span></span></a>
   </div>
 </li>
       </ul>
@@ -268,19 +268,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./results-plotting.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Plotting Simulation Output</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Plotting Simulation Output</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./results-performance-metrics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Performance Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Performance Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./results-slick.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Slick</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Slick</span></span></a>
   </div>
 </li>
       </ul>
@@ -297,49 +297,49 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./concept-schedules.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Specifying Biological and Fleet Schedules</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Specifying Biological and Fleet Schedules</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./concept-populate.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Populating an Operating Model</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Populating an Operating Model</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./concept-simulate-project.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Running the Simulation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Running the Simulation</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./concept-advice-implementation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Implementing Management Advice</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Implementing Management Advice</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./concept-diagnostics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Checking Simulations and MSE Results</span></span></a>
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Checking Simulations and MSE Results</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./concept-complexes.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Stock Complexes</span></span></a>
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Stock Complexes</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./concept-spatial.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Spatial Structure</span></span></a>
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Spatial Structure</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./concept-ref-points.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Reference Points</span></span></a>
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Reference Points</span></span></a>
   </div>
 </li>
       </ul>
@@ -356,67 +356,67 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-populate-om.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Populating the Operating Model</span></span></a>
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Populating the Operating Model</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-life-history.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Life History Schedules</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Life History Schedules</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-fleet-schedules.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Fleet Schedules</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Fleet Schedules</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-unfished.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Unfished Conditions</span></span></a>
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Unfished Conditions</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-historical.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Historical Population Dynamics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Historical Population Dynamics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-observations.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Fishery Data and Observations</span></span></a>
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Fishery Data and Observations</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-reference-points.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Reference Points</span></span></a>
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Reference Points</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-advice-implementation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Implementing Management Advice</span></span></a>
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Implementing Management Advice</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-advice-singlestock.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Implementing Advice: One Complex, One Fleet</span></span></a>
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Implementing Advice: One Complex, One Fleet</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-advice-multifleet.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Implementing Advice: One Complex, Multiple Fleets</span></span></a>
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Implementing Advice: One Complex, Multiple Fleets</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-stock-targeting.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Stock Targeting</span></span></a>
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Stock Targeting</span></span></a>
   </div>
 </li>
       </ul>
@@ -511,16 +511,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">Table of contents</h2>
    
   <ul>
-<li><a href="#real-data-always-takes-priority" id="toc-real-data-always-takes-priority" class="nav-link active" data-scroll-target="#real-data-always-takes-priority"><span class="header-section-number">7.1</span> Real Data Always Takes Priority</a></li>
-  <li><a href="#what-conditioning-estimates" id="toc-what-conditioning-estimates" class="nav-link" data-scroll-target="#what-conditioning-estimates"><span class="header-section-number">7.2</span> What Conditioning Estimates</a></li>
-  <li><a href="#choosing-a-conditioning-period" id="toc-choosing-a-conditioning-period" class="nav-link" data-scroll-target="#choosing-a-conditioning-period"><span class="header-section-number">7.3</span> Choosing a Conditioning Period</a></li>
-  <li><a href="#setting-it-up" id="toc-setting-it-up" class="nav-link" data-scroll-target="#setting-it-up"><span class="header-section-number">7.4</span> Setting It Up</a></li>
-  <li><a href="#see-also" id="toc-see-also" class="nav-link" data-scroll-target="#see-also"><span class="header-section-number">7.5</span> See Also</a></li>
+<li><a href="#real-data-always-takes-priority" id="toc-real-data-always-takes-priority" class="nav-link active" data-scroll-target="#real-data-always-takes-priority"><span class="header-section-number">6.1</span> Real Data Always Takes Priority</a></li>
+  <li><a href="#what-conditioning-estimates" id="toc-what-conditioning-estimates" class="nav-link" data-scroll-target="#what-conditioning-estimates"><span class="header-section-number">6.2</span> What Conditioning Estimates</a></li>
+  <li><a href="#choosing-a-conditioning-period" id="toc-choosing-a-conditioning-period" class="nav-link" data-scroll-target="#choosing-a-conditioning-period"><span class="header-section-number">6.3</span> Choosing a Conditioning Period</a></li>
+  <li><a href="#setting-it-up" id="toc-setting-it-up" class="nav-link" data-scroll-target="#setting-it-up"><span class="header-section-number">6.4</span> Setting It Up</a></li>
+  <li><a href="#see-also" id="toc-see-also" class="nav-link" data-scroll-target="#see-also"><span class="header-section-number">6.5</span> See Also</a></li>
   </ul><div class="toc-actions"><ul><li><a href="https://github.com/blue-matter/openMSETechGuide/edit/master/mp-conditioning-obs.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./mp-overview.html">Data and Management Procedures</a></li><li class="breadcrumb-item"><a href="./mp-conditioning-obs.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Conditioning <code>Obs</code> Object</span></a></li></ol></nav><div class="quarto-title">
-<h1 class="title"><span id="sec-obsdataconditioning" class="quarto-section-identifier"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Conditioning <code>Obs</code> Object</span></span></h1>
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./mp-overview.html">Data and Management Procedures</a></li><li class="breadcrumb-item"><a href="./mp-conditioning-obs.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Conditioning <code>Obs</code> Object</span></a></li></ol></nav><div class="quarto-title">
+<h1 class="title"><span id="sec-obsdataconditioning" class="quarto-section-identifier"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Conditioning <code>Obs</code> Object</span></span></h1>
 </div>
 
 
@@ -534,13 +534,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   
 
 
-</header><p>When real observed fishery data is available, attaching it to the <code>OM</code> does two things at once: it is used directly as the historical record, and it is used to calibrate how <em>simulated</em> data for the same series behave, both in any historical years the real data do not cover and in the projection period, where there are no real data to fall back on. A data type or fleet with no real data is simulated with the parameters specified in <code>Obs</code> (<a href="mp-generate-data.html" class="quarto-xref"><span>Chapter 8</span></a>).</p>
-<p>This chapter covers that calibration step conceptually. The full mathematical specification (how bias, error SD, catchability, autocorrelation, and composition sample size/offset are each estimated) is in <a href="tech-observations.html#sec-tech-observations-conditioning" class="quarto-xref"><span>Section 31.2</span></a>.</p>
-<section id="real-data-always-takes-priority" class="level2" data-number="7.1"><h2 data-number="7.1" class="anchored" data-anchor-id="real-data-always-takes-priority">
-<span class="header-section-number">7.1</span> Real Data Always Takes Priority</h2>
+</header><p>When real observed fishery data is available, attaching it to the <code>OM</code> does two things at once: it is used directly as the historical record, and it is used to calibrate how <em>simulated</em> data for the same series behave, both in any historical years the real data do not cover and in the projection period, where there are no real data to fall back on. A data type or fleet with no real data is simulated with the parameters specified in <code>Obs</code> (<a href="mp-generate-data.html" class="quarto-xref"><span>Chapter 7</span></a>).</p>
+<p>This chapter covers that calibration step conceptually. The full mathematical specification (how bias, error SD, catchability, autocorrelation, and composition sample size/offset are each estimated) is in <a href="tech-observations.html#sec-tech-observations-conditioning" class="quarto-xref"><span>Section 30.2</span></a>.</p>
+<section id="real-data-always-takes-priority" class="level2" data-number="6.1"><h2 data-number="6.1" class="anchored" data-anchor-id="real-data-always-takes-priority">
+<span class="header-section-number">6.1</span> Real Data Always Takes Priority</h2>
 <p>For any data type and fleet, <code>openMSE</code> follows one rule: if real data exists for a given year in <code>OM@Data</code>, it is used as is and never overwritten by a simulated value, whether that year falls in the historical or the projection period (the latter matters if, for example, the data used for conditioning extend a little past the end of the historical period). Simulated data is generated only to fill in what real data do not cover.</p>
-</section><section id="what-conditioning-estimates" class="level2" data-number="7.2"><h2 data-number="7.2" class="anchored" data-anchor-id="what-conditioning-estimates">
-<span class="header-section-number">7.2</span> What Conditioning Estimates</h2>
+</section><section id="what-conditioning-estimates" class="level2" data-number="6.2"><h2 data-number="6.2" class="anchored" data-anchor-id="what-conditioning-estimates">
+<span class="header-section-number">6.2</span> What Conditioning Estimates</h2>
 <p>Attaching real data to <code>OM@Data</code> for a given fleet and data type supplies the historical values and also fits the observation-error parameters that control how <em>simulated</em> values for that same series behave in the projection period (and in any historical years real data do not cover):</p>
 <ul>
 <li>
@@ -550,12 +550,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>
 <strong>Composition data</strong>: per-bin log-offsets and effective sample size, from how observed proportions differ from the true population proportions.</li>
 </ul>
-<p>In every case, it uses the <em>simulated</em> OM trajectory for each replicate as the reference, so the quality of the fit depends on the OM’s historical dynamics already being a reasonable representation of the real fishery (see <a href="concept-simulate-project.html" class="quarto-xref"><span>Chapter 20</span></a> for how <a href="https://msetool.openmse.com/reference/Simulate.html" target="_blank" rel="noopener"><code>Simulate()</code></a> builds that historical reconstruction in the first place).</p>
-</section><section id="choosing-a-conditioning-period" class="level2" data-number="7.3"><h2 data-number="7.3" class="anchored" data-anchor-id="choosing-a-conditioning-period">
-<span class="header-section-number">7.3</span> Choosing a Conditioning Period</h2>
+<p>In every case, it uses the <em>simulated</em> OM trajectory for each replicate as the reference, so the quality of the fit depends on the OM’s historical dynamics already being a reasonable representation of the real fishery (see <a href="concept-simulate-project.html" class="quarto-xref"><span>Chapter 19</span></a> for how <a href="https://msetool.openmse.com/reference/Simulate.html" target="_blank" rel="noopener"><code>Simulate()</code></a> builds that historical reconstruction in the first place).</p>
+</section><section id="choosing-a-conditioning-period" class="level2" data-number="6.3"><h2 data-number="6.3" class="anchored" data-anchor-id="choosing-a-conditioning-period">
+<span class="header-section-number">6.3</span> Choosing a Conditioning Period</h2>
 <p>Each data sub-object’s <code>Years</code> slot (e.g.&nbsp;<code>CatchObs@Years</code>, <code>IndicesObs@Years</code>) controls which historical years are used to fit its error parameters, by default all available years. Restrict this when part of the historical record is not representative of what is expected in the future: for example, an early survey design later replaced by a better one, or several years when a fleet’s reporting standards changed. The parameters are still applied across the full projection period regardless of which years were used to fit them, so the conditioning window should reflect the observation process you expect to continue.</p>
-</section><section id="setting-it-up" class="level2" data-number="7.4"><h2 data-number="7.4" class="anchored" data-anchor-id="setting-it-up">
-<span class="header-section-number">7.4</span> Setting It Up</h2>
+</section><section id="setting-it-up" class="level2" data-number="6.4"><h2 data-number="6.4" class="anchored" data-anchor-id="setting-it-up">
+<span class="header-section-number">6.4</span> Setting It Up</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">om</span> <span class="op">&lt;-</span> <span class="fu">OM</span><span class="op">(</span></span>
 <span>  Stock <span class="op">=</span> <span class="va">AlbacoreExStock</span>,</span>
@@ -570,16 +570,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span></span>
 <span><span class="va">Hist</span> <span class="op">&lt;-</span> <span class="fu">Simulate</span><span class="op">(</span><span class="va">om</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Conditioning happens automatically inside <a href="https://msetool.openmse.com/reference/Simulate.html" target="_blank" rel="noopener"><code>Simulate()</code></a> (controlled by <code>SimControl(ConditionObs = ...)</code>, on by default: see <a href="concept-simulate-project.html" class="quarto-xref"><span>Chapter 20</span></a>) whenever both <code>OM@Data</code> and a matching <code>OM@Obs</code> sub-object are present for a fleet and data type.</p>
-</section><section id="see-also" class="level2" data-number="7.5"><h2 data-number="7.5" class="anchored" data-anchor-id="see-also">
-<span class="header-section-number">7.5</span> See Also</h2>
+<p>Conditioning happens automatically inside <a href="https://msetool.openmse.com/reference/Simulate.html" target="_blank" rel="noopener"><code>Simulate()</code></a> (controlled by <code>SimControl(ConditionObs = ...)</code>, on by default: see <a href="concept-simulate-project.html" class="quarto-xref"><span>Chapter 19</span></a>) whenever both <code>OM@Data</code> and a matching <code>OM@Obs</code> sub-object are present for a fleet and data type.</p>
+</section><section id="see-also" class="level2" data-number="6.5"><h2 data-number="6.5" class="anchored" data-anchor-id="see-also">
+<span class="header-section-number">6.5</span> See Also</h2>
 <ul>
 <li>
-<a href="tech-observations.html#sec-tech-observations-conditioning" class="quarto-xref"><span>Section 31.2</span></a> for the full mathematical specification of each data type’s conditioning.</li>
+<a href="tech-observations.html#sec-tech-observations-conditioning" class="quarto-xref"><span>Section 30.2</span></a> for the full mathematical specification of each data type’s conditioning.</li>
 <li>
-<a href="mp-data-object.html" class="quarto-xref"><span>Chapter 6</span></a> for the <code>Data</code> object structure.</li>
+<a href="mp-data-object.html" class="quarto-xref"><span>Chapter 5</span></a> for the <code>Data</code> object structure.</li>
 <li>
-<a href="mp-generate-data.html" class="quarto-xref"><span>Chapter 8</span></a> for how simulated data (conditioned or not) is generated during <a href="https://msetool.openmse.com/reference/Simulate.html" target="_blank" rel="noopener"><code>Simulate()</code></a>/<a href="https://msetool.openmse.com/reference/Project.html" target="_blank" rel="noopener"><code>Project()</code></a>.</li>
+<a href="mp-generate-data.html" class="quarto-xref"><span>Chapter 7</span></a> for how simulated data (conditioned or not) is generated during <a href="https://msetool.openmse.com/reference/Simulate.html" target="_blank" rel="noopener"><code>Simulate()</code></a>/<a href="https://msetool.openmse.com/reference/Project.html" target="_blank" rel="noopener"><code>Project()</code></a>.</li>
 </ul>
 
 
@@ -984,12 +984,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   });
   </script><nav class="page-navigation"><div class="nav-page nav-page-previous">
       <a href="./mp-data-object.html" class="pagination-link" aria-label="The `Data` Object">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The <code>Data</code> Object</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The <code>Data</code> Object</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="./mp-generate-data.html" class="pagination-link" aria-label="Generating Data">
-        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Generating Data</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Generating Data</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

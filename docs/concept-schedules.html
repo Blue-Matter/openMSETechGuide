@@ -5,7 +5,7 @@
 <meta name="generator" content="quarto-1.9.38">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <meta name="description" content="Management Strategy Evaluation with openMSE">
-<title>18&nbsp; Specifying Biological and Fleet Schedules – openMSE Technical Manual</title>
+<title>17&nbsp; Specifying Biological and Fleet Schedules – openMSE Technical Manual</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -77,7 +77,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-4b2a5e20a40c97cbfc3aa2a7aaab6d56.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-097eece25f721550d81a4ba803586053.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -137,7 +137,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./concept-overview.html">Conceptual Details</a></li><li class="breadcrumb-item"><a href="./concept-schedules.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Specifying Biological and Fleet Schedules</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./concept-overview.html">Conceptual Details</a></li><li class="breadcrumb-item"><a href="./concept-schedules.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Specifying Biological and Fleet Schedules</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -167,7 +167,7 @@ window.Quarto = {
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+ <span class="menu-text">Introduction</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -182,25 +182,25 @@ window.Quarto = {
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./start-openmse.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Overview of <code>openMSE</code></span></span></a>
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Overview of <code>openMSE</code></span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./start-objects.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The Operating Model: Classes and Components</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The Operating Model: Classes and Components</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./start-example-objects.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Overview of Example Objects</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Overview of Example Objects</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./start-example-mse.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">An Example MSE</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">An Example MSE</span></span></a>
   </div>
 </li>
       </ul>
@@ -217,37 +217,37 @@ window.Quarto = {
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./mp-data-object.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The <code>Data</code> Object</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The <code>Data</code> Object</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./mp-conditioning-obs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Conditioning <code>Obs</code> Object</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Conditioning <code>Obs</code> Object</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./mp-generate-data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Generating Data</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Generating Data</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./mp-advice-object.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">The <code>Advice</code> Object</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The <code>Advice</code> Object</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./mp-management-procedures.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Management Procedures</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Management Procedures</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./mp-example-mps.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Example Management Procedures</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Example Management Procedures</span></span></a>
   </div>
 </li>
       </ul>
@@ -264,19 +264,19 @@ window.Quarto = {
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./om-built-in.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Built-In Examples</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Built-In Examples</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./om-import.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Import OM from a Stock Assessment</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Import OM from a Stock Assessment</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./om-condition-rcm.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Condition OM with RCM</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Condition OM with RCM</span></span></a>
   </div>
 </li>
       </ul>
@@ -293,19 +293,19 @@ window.Quarto = {
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./results-plotting.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Plotting Simulation Output</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Plotting Simulation Output</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./results-performance-metrics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Performance Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Performance Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./results-slick.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Slick</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Slick</span></span></a>
   </div>
 </li>
       </ul>
@@ -322,49 +322,49 @@ window.Quarto = {
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./concept-schedules.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Specifying Biological and Fleet Schedules</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Specifying Biological and Fleet Schedules</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./concept-populate.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Populating an Operating Model</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Populating an Operating Model</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./concept-simulate-project.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Running the Simulation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Running the Simulation</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./concept-advice-implementation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Implementing Management Advice</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Implementing Management Advice</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./concept-diagnostics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Checking Simulations and MSE Results</span></span></a>
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Checking Simulations and MSE Results</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./concept-complexes.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Stock Complexes</span></span></a>
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Stock Complexes</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./concept-spatial.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Spatial Structure</span></span></a>
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Spatial Structure</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./concept-ref-points.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Reference Points</span></span></a>
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Reference Points</span></span></a>
   </div>
 </li>
       </ul>
@@ -381,67 +381,67 @@ window.Quarto = {
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-populate-om.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Populating the Operating Model</span></span></a>
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Populating the Operating Model</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-life-history.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Life History Schedules</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Life History Schedules</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-fleet-schedules.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Fleet Schedules</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Fleet Schedules</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-unfished.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Unfished Conditions</span></span></a>
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Unfished Conditions</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-historical.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Historical Population Dynamics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Historical Population Dynamics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-observations.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Fishery Data and Observations</span></span></a>
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Fishery Data and Observations</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-reference-points.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Reference Points</span></span></a>
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Reference Points</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-advice-implementation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Implementing Management Advice</span></span></a>
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Implementing Management Advice</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-advice-singlestock.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Implementing Advice: One Complex, One Fleet</span></span></a>
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Implementing Advice: One Complex, One Fleet</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-advice-multifleet.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Implementing Advice: One Complex, Multiple Fleets</span></span></a>
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Implementing Advice: One Complex, Multiple Fleets</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tech-stock-targeting.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Stock Targeting</span></span></a>
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Stock Targeting</span></span></a>
   </div>
 </li>
       </ul>
@@ -537,31 +537,31 @@ window.Quarto = {
    
   <ul>
 <li>
-<a href="#two-ways-to-specify-a-schedule" id="toc-two-ways-to-specify-a-schedule" class="nav-link active" data-scroll-target="#two-ways-to-specify-a-schedule"><span class="header-section-number">18.1</span> Two Ways to Specify a Schedule</a>
+<a href="#two-ways-to-specify-a-schedule" id="toc-two-ways-to-specify-a-schedule" class="nav-link active" data-scroll-target="#two-ways-to-specify-a-schedule"><span class="header-section-number">17.1</span> Two Ways to Specify a Schedule</a>
   <ul class="collapse">
-<li><a href="#option-1-model-based-recommended" id="toc-option-1-model-based-recommended" class="nav-link" data-scroll-target="#option-1-model-based-recommended"><span class="header-section-number">18.1.1</span> Option 1: Model Based (Recommended)</a></li>
-  <li><a href="#option-2-direct-array" id="toc-option-2-direct-array" class="nav-link" data-scroll-target="#option-2-direct-array"><span class="header-section-number">18.1.2</span> Option 2: Direct Array</a></li>
+<li><a href="#option-1-model-based-recommended" id="toc-option-1-model-based-recommended" class="nav-link" data-scroll-target="#option-1-model-based-recommended"><span class="header-section-number">17.1.1</span> Option 1: Model Based (Recommended)</a></li>
+  <li><a href="#option-2-direct-array" id="toc-option-2-direct-array" class="nav-link" data-scroll-target="#option-2-direct-array"><span class="header-section-number">17.1.2</span> Option 2: Direct Array</a></li>
   </ul>
 </li>
   <li>
-<a href="#input-formats-for-pars" id="toc-input-formats-for-pars" class="nav-link" data-scroll-target="#input-formats-for-pars"><span class="header-section-number">18.2</span> Input Formats for <code>Pars</code></a>
+<a href="#input-formats-for-pars" id="toc-input-formats-for-pars" class="nav-link" data-scroll-target="#input-formats-for-pars"><span class="header-section-number">17.2</span> Input Formats for <code>Pars</code></a>
   <ul class="collapse">
-<li><a href="#scalar" id="toc-scalar" class="nav-link" data-scroll-target="#scalar"><span class="header-section-number">18.2.1</span> Scalar</a></li>
-  <li><a href="#length-2-bounds-vector" id="toc-length-2-bounds-vector" class="nav-link" data-scroll-target="#length-2-bounds-vector"><span class="header-section-number">18.2.2</span> Length-2 bounds vector</a></li>
-  <li><a href="#length-nsim-vector" id="toc-length-nsim-vector" class="nav-link" data-scroll-target="#length-nsim-vector"><span class="header-section-number">18.2.3</span> Length-<code>nSim</code> vector</a></li>
-  <li><a href="#sim-year-array-with-named-dimensions" id="toc-sim-year-array-with-named-dimensions" class="nav-link" data-scroll-target="#sim-year-array-with-named-dimensions"><span class="header-section-number">18.2.4</span> <code>Sim × Year</code> array with named dimensions</a></li>
-  <li><a href="#year-to-year-variation" id="toc-year-to-year-variation" class="nav-link" data-scroll-target="#year-to-year-variation"><span class="header-section-number">18.2.5</span> Year to Year Variation</a></li>
+<li><a href="#scalar" id="toc-scalar" class="nav-link" data-scroll-target="#scalar"><span class="header-section-number">17.2.1</span> Scalar</a></li>
+  <li><a href="#length-2-bounds-vector" id="toc-length-2-bounds-vector" class="nav-link" data-scroll-target="#length-2-bounds-vector"><span class="header-section-number">17.2.2</span> Length-2 bounds vector</a></li>
+  <li><a href="#length-nsim-vector" id="toc-length-nsim-vector" class="nav-link" data-scroll-target="#length-nsim-vector"><span class="header-section-number">17.2.3</span> Length-<code>nSim</code> vector</a></li>
+  <li><a href="#sim-year-array-with-named-dimensions" id="toc-sim-year-array-with-named-dimensions" class="nav-link" data-scroll-target="#sim-year-array-with-named-dimensions"><span class="header-section-number">17.2.4</span> <code>Sim × Year</code> array with named dimensions</a></li>
+  <li><a href="#year-to-year-variation" id="toc-year-to-year-variation" class="nav-link" data-scroll-target="#year-to-year-variation"><span class="header-section-number">17.2.5</span> Year to Year Variation</a></li>
   </ul>
 </li>
-  <li><a href="#meanat-array-formats-and-dimension-conventions" id="toc-meanat-array-formats-and-dimension-conventions" class="nav-link" data-scroll-target="#meanat-array-formats-and-dimension-conventions"><span class="header-section-number">18.3</span> <code>MeanAt*</code> Array Formats and Dimension Conventions</a></li>
-  <li><a href="#how-meanatlength-and-meanatweight-relate-to-meanatage" id="toc-how-meanatlength-and-meanatweight-relate-to-meanatage" class="nav-link" data-scroll-target="#how-meanatlength-and-meanatweight-relate-to-meanatage"><span class="header-section-number">18.4</span> How <code>MeanAtLength</code> and <code>MeanAtWeight</code> Relate to <code>MeanAtAge</code></a></li>
-  <li><a href="#model-resolution" id="toc-model-resolution" class="nav-link" data-scroll-target="#model-resolution"><span class="header-section-number">18.5</span> Model Resolution</a></li>
-  <li><a href="#sec-schedules-custom" id="toc-sec-schedules-custom" class="nav-link" data-scroll-target="#sec-schedules-custom"><span class="header-section-number">18.6</span> Custom Models</a></li>
+  <li><a href="#meanat-array-formats-and-dimension-conventions" id="toc-meanat-array-formats-and-dimension-conventions" class="nav-link" data-scroll-target="#meanat-array-formats-and-dimension-conventions"><span class="header-section-number">17.3</span> <code>MeanAt*</code> Array Formats and Dimension Conventions</a></li>
+  <li><a href="#how-meanatlength-and-meanatweight-relate-to-meanatage" id="toc-how-meanatlength-and-meanatweight-relate-to-meanatage" class="nav-link" data-scroll-target="#how-meanatlength-and-meanatweight-relate-to-meanatage"><span class="header-section-number">17.4</span> How <code>MeanAtLength</code> and <code>MeanAtWeight</code> Relate to <code>MeanAtAge</code></a></li>
+  <li><a href="#model-resolution" id="toc-model-resolution" class="nav-link" data-scroll-target="#model-resolution"><span class="header-section-number">17.5</span> Model Resolution</a></li>
+  <li><a href="#sec-schedules-custom" id="toc-sec-schedules-custom" class="nav-link" data-scroll-target="#sec-schedules-custom"><span class="header-section-number">17.6</span> Custom Models</a></li>
   </ul><div class="toc-actions"><ul><li><a href="https://github.com/blue-matter/openMSETechGuide/edit/master/concept-schedules.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./concept-overview.html">Conceptual Details</a></li><li class="breadcrumb-item"><a href="./concept-schedules.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Specifying Biological and Fleet Schedules</span></a></li></ol></nav><div class="quarto-title">
-<h1 class="title"><span id="sec-schedules" class="quarto-section-identifier"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Specifying Biological and Fleet Schedules</span></span></h1>
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./concept-overview.html">Conceptual Details</a></li><li class="breadcrumb-item"><a href="./concept-schedules.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Specifying Biological and Fleet Schedules</span></a></li></ol></nav><div class="quarto-title">
+<h1 class="title"><span id="sec-schedules" class="quarto-section-identifier"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Specifying Biological and Fleet Schedules</span></span></h1>
 </div>
 
 
@@ -586,20 +586,20 @@ window.Quarto = {
 <code>MeanAt*</code>: a <code>Sim × Age × Year</code> (or <code>Sim × Class × Year</code>) array of the resulting schedule</li>
 </ul>
 <p>This chapter describes the two ways to populate a schedule, the accepted input formats for <code>Pars</code>, the dimension conventions for <code>MeanAt*</code> arrays, and how to supply custom model functions.</p>
-<section id="two-ways-to-specify-a-schedule" class="level2" data-number="18.1"><h2 data-number="18.1" class="anchored" data-anchor-id="two-ways-to-specify-a-schedule">
-<span class="header-section-number">18.1</span> Two Ways to Specify a Schedule</h2>
+<section id="two-ways-to-specify-a-schedule" class="level2" data-number="17.1"><h2 data-number="17.1" class="anchored" data-anchor-id="two-ways-to-specify-a-schedule">
+<span class="header-section-number">17.1</span> Two Ways to Specify a Schedule</h2>
 <p>There are two approaches for specifying a biological or fleet schedule. They are mutually exclusive: if <code>Pars</code> contains valid parameter values that can be matched to a model, it takes precedence and any values already in <code>MeanAt*</code> slots will be overwritten.</p>
-<section id="option-1-model-based-recommended" class="level3" data-number="18.1.1"><h3 data-number="18.1.1" class="anchored" data-anchor-id="option-1-model-based-recommended">
-<span class="header-section-number">18.1.1</span> Option 1: Model Based (Recommended)</h3>
-<p>Supply <code>Pars</code> as a named list whose element names match the arguments of a built-in model function. The model is resolved by scanning the candidate models for the object class (e.g., <code>LengthModels</code>) and selecting the one whose formal argument names match the names in <code>Pars</code>. You may also set <code>Model</code> explicitly to a character string or a custom R function (see <a href="#sec-schedules-custom" class="quarto-xref"><span>Section 18.6</span></a>).</p>
+<section id="option-1-model-based-recommended" class="level3" data-number="17.1.1"><h3 data-number="17.1.1" class="anchored" data-anchor-id="option-1-model-based-recommended">
+<span class="header-section-number">17.1.1</span> Option 1: Model Based (Recommended)</h3>
+<p>Supply <code>Pars</code> as a named list whose element names match the arguments of a built-in model function. The model is resolved by scanning the candidate models for the object class (e.g., <code>LengthModels</code>) and selecting the one whose formal argument names match the names in <code>Pars</code>. You may also set <code>Model</code> explicitly to a character string or a custom R function (see <a href="#sec-schedules-custom" class="quarto-xref"><span>Section 17.6</span></a>).</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Length-at-age specified via von Bertalanffy parameters</span></span>
 <span><span class="fu">Length</span><span class="op">(</span><span class="va">stock</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu">Length</span><span class="op">(</span></span>
 <span>  Pars  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>Linf <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">120</span><span class="op">)</span>, K <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.15</span>, <span class="fl">0.25</span><span class="op">)</span>, t0 <span class="op">=</span> <span class="op">-</span><span class="fl">0.5</span><span class="op">)</span>,</span>
 <span>  CVatAge <span class="op">=</span> <span class="fl">0.1</span></span>
 <span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>When model-based, <code>Pars</code> are expanded to <code>Sim × Year</code> arrays by <a href="https://msetool.openmse.com/reference/Populate.html" target="_blank" rel="noopener"><code>Populate()</code></a>, the model function is called to produce <code>MeanAtAge</code> (or <code>MeanAtLength</code>/<code>MeanAtWeight</code> for size-based models), and any existing values in <code>MeanAt*</code> slots are overwritten. The mechanics of <code>Populate()</code> are covered in <a href="concept-populate.html" class="quarto-xref"><span>Chapter 19</span></a>.</p>
-</section><section id="option-2-direct-array" class="level3" data-number="18.1.2"><h3 data-number="18.1.2" class="anchored" data-anchor-id="option-2-direct-array">
-<span class="header-section-number">18.1.2</span> Option 2: Direct Array</h3>
+<p>When model-based, <code>Pars</code> are expanded to <code>Sim × Year</code> arrays by <a href="https://msetool.openmse.com/reference/Populate.html" target="_blank" rel="noopener"><code>Populate()</code></a>, the model function is called to produce <code>MeanAtAge</code> (or <code>MeanAtLength</code>/<code>MeanAtWeight</code> for size-based models), and any existing values in <code>MeanAt*</code> slots are overwritten. The mechanics of <code>Populate()</code> are covered in <a href="concept-populate.html" class="quarto-xref"><span>Chapter 18</span></a>.</p>
+</section><section id="option-2-direct-array" class="level3" data-number="17.1.2"><h3 data-number="17.1.2" class="anchored" data-anchor-id="option-2-direct-array">
+<span class="header-section-number">17.1.2</span> Option 2: Direct Array</h3>
 <p>Leave <code>Pars = list()</code> (the default) and supply <code>MeanAtAge</code>, <code>MeanAtLength</code>, or <code>MeanAtWeight</code> directly as a numeric array. No model is inferred and no overwriting occurs.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Natural mortality supplied directly as a Sim × Age × Year array</span></span>
 <span><span class="va">m_arr</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/array.html">array</a></span><span class="op">(</span></span>
@@ -609,26 +609,26 @@ window.Quarto = {
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">NaturalMortality</span><span class="op">(</span><span class="va">stock</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu">NaturalMortality</span><span class="op">(</span>MeanAtAge <span class="op">=</span> <span class="va">m_arr</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section></section><section id="input-formats-for-pars" class="level2" data-number="18.2"><h2 data-number="18.2" class="anchored" data-anchor-id="input-formats-for-pars">
-<span class="header-section-number">18.2</span> Input Formats for <code>Pars</code>
+</section></section><section id="input-formats-for-pars" class="level2" data-number="17.2"><h2 data-number="17.2" class="anchored" data-anchor-id="input-formats-for-pars">
+<span class="header-section-number">17.2</span> Input Formats for <code>Pars</code>
 </h2>
 <p>Each element of <code>Pars</code> may be supplied in any of the following forms. All are converted internally to <code>Sim × Year</code> arrays by <a href="https://msetool.openmse.com/reference/Populate.html" target="_blank" rel="noopener"><code>Populate()</code></a> before the model function is called.</p>
-<section id="scalar" class="level3" data-number="18.2.1"><h3 data-number="18.2.1" class="anchored" data-anchor-id="scalar">
-<span class="header-section-number">18.2.1</span> Scalar</h3>
+<section id="scalar" class="level3" data-number="17.2.1"><h3 data-number="17.2.1" class="anchored" data-anchor-id="scalar">
+<span class="header-section-number">17.2.1</span> Scalar</h3>
 <p>A single value applied identically to all simulations and years:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">Pars</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>M <span class="op">=</span> <span class="fl">0.2</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section><section id="length-2-bounds-vector" class="level3" data-number="18.2.2"><h3 data-number="18.2.2" class="anchored" data-anchor-id="length-2-bounds-vector">
-<span class="header-section-number">18.2.2</span> Length-2 bounds vector</h3>
+</section><section id="length-2-bounds-vector" class="level3" data-number="17.2.2"><h3 data-number="17.2.2" class="anchored" data-anchor-id="length-2-bounds-vector">
+<span class="header-section-number">17.2.2</span> Length-2 bounds vector</h3>
 <p>Values are sampled independently for each simulation from <code>Uniform(lower, upper)</code>, producing inter-simulation uncertainty in the parameter. When <code>nSim = 1</code>, the mean of the bounds is used:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">Pars</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>M <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="fl">0.3</span><span class="op">)</span><span class="op">)</span>   <span class="co"># draws nSim values from U(0.1, 0.3)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This is a common format for reflecting parameter uncertainty in an operating model, and is used throughout the built-in example objects.</p>
 <p>When <code>nSim = 2</code>, a length-2 value is ambiguous between a bounds vector and one value per simulation. <code>Populate()</code> resolves this by treating it as one value per simulation, not as bounds, and warns once that it has done so. To sample two simulations from a uniform distribution, use a <code>Sim × Year</code> array instead.</p>
-</section><section id="length-nsim-vector" class="level3" data-number="18.2.3"><h3 data-number="18.2.3" class="anchored" data-anchor-id="length-nsim-vector">
-<span class="header-section-number">18.2.3</span> Length-<code>nSim</code> vector</h3>
+</section><section id="length-nsim-vector" class="level3" data-number="17.2.3"><h3 data-number="17.2.3" class="anchored" data-anchor-id="length-nsim-vector">
+<span class="header-section-number">17.2.3</span> Length-<code>nSim</code> vector</h3>
 <p>One value per simulation, held constant across all years. Used when simulation-specific values have already been determined (e.g., drawn from a posterior distribution):</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">Pars</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>M <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.15</span>, <span class="fl">0.18</span>, <span class="fl">0.22</span>, <span class="fl">0.25</span><span class="op">)</span><span class="op">)</span>   <span class="co"># one value per simulation</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section><section id="sim-year-array-with-named-dimensions" class="level3" data-number="18.2.4"><h3 data-number="18.2.4" class="anchored" data-anchor-id="sim-year-array-with-named-dimensions">
-<span class="header-section-number">18.2.4</span> <code>Sim × Year</code> array with named dimensions</h3>
+</section><section id="sim-year-array-with-named-dimensions" class="level3" data-number="17.2.4"><h3 data-number="17.2.4" class="anchored" data-anchor-id="sim-year-array-with-named-dimensions">
+<span class="header-section-number">17.2.4</span> <code>Sim × Year</code> array with named dimensions</h3>
 <p>A fully time-varying specification. Only the years at which the parameter <em>changes</em> need to be included; <a href="https://msetool.openmse.com/reference/Extend.html" target="_blank" rel="noopener"><code>Extend()</code></a> forward-fills all intermediate and future years automatically from the most recently supplied value:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">m_arr</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/array.html">array</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.2</span>, <span class="fl">0.4</span><span class="op">)</span>,</span>
@@ -638,14 +638,14 @@ window.Quarto = {
 <span><span class="va">Pars</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>M <span class="op">=</span> <span class="va">m_arr</span><span class="op">)</span></span>
 <span><span class="co"># M = 0.2 from 1990 to 2009, then 0.4 from 2010 onwards</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>A single-simulation array (<code>Sim</code> dimension of length 1) is replicated to all <code>nSim</code> simulations automatically.</p>
-</section><section id="year-to-year-variation" class="level3" data-number="18.2.5"><h3 data-number="18.2.5" class="anchored" data-anchor-id="year-to-year-variation">
-<span class="header-section-number">18.2.5</span> Year to Year Variation</h3>
+</section><section id="year-to-year-variation" class="level3" data-number="17.2.5"><h3 data-number="17.2.5" class="anchored" data-anchor-id="year-to-year-variation">
+<span class="header-section-number">17.2.5</span> Year to Year Variation</h3>
 <p>Append a companion entry named <code>&lt;ParName&gt;SD</code> to <code>Pars</code>. Independent lognormal deviations, rescaled to a mean of 1 within each simulation, are then applied to the base parameter value in each year, generating inter-annual variation within each simulation. The <code>SD</code> entry is removed from <code>Pars</code> after use:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">Pars</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>M <span class="op">=</span> <span class="fl">0.2</span>, MSD <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span></span>
 <span><span class="co"># M varies around 0.2 from year to year with log-normal SD of 0.1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This can be combined with any of the above formats for the base parameter. For example, a length-2 bounds vector for <code>M</code> with <code>MSD</code> produces a schedule where the mean level of <span class="math inline">\(M\)</span> differs across simulations <em>and</em> varies randomly within each simulation over time.</p>
-</section></section><section id="meanat-array-formats-and-dimension-conventions" class="level2" data-number="18.3"><h2 data-number="18.3" class="anchored" data-anchor-id="meanat-array-formats-and-dimension-conventions">
-<span class="header-section-number">18.3</span> <code>MeanAt*</code> Array Formats and Dimension Conventions</h2>
+</section></section><section id="meanat-array-formats-and-dimension-conventions" class="level2" data-number="17.3"><h2 data-number="17.3" class="anchored" data-anchor-id="meanat-array-formats-and-dimension-conventions">
+<span class="header-section-number">17.3</span> <code>MeanAt*</code> Array Formats and Dimension Conventions</h2>
 <p>All <code>MeanAt*</code> arrays use named dimensions. The expected dimension names depend on the type of schedule:</p>
 <table class="caption-top table">
 <thead><tr class="header">
@@ -669,8 +669,8 @@ window.Quarto = {
 </table>
 <p>As with <code>Pars</code>, only the years at which the schedule <em>changes</em> need to be supplied; <a href="https://msetool.openmse.com/reference/Extend.html" target="_blank" rel="noopener"><code>Extend()</code></a> forward-fills all other years. A single-simulation array is replicated to all <code>nSim</code> simulations automatically.</p>
 <p>A plain numeric vector of length <code>nAge</code> is also accepted for <code>MeanAtAge</code> and is promoted to a <code>1 × nAge × 1</code> array automatically.</p>
-</section><section id="how-meanatlength-and-meanatweight-relate-to-meanatage" class="level2" data-number="18.4"><h2 data-number="18.4" class="anchored" data-anchor-id="how-meanatlength-and-meanatweight-relate-to-meanatage">
-<span class="header-section-number">18.4</span> How <code>MeanAtLength</code> and <code>MeanAtWeight</code> Relate to <code>MeanAtAge</code>
+</section><section id="how-meanatlength-and-meanatweight-relate-to-meanatage" class="level2" data-number="17.4"><h2 data-number="17.4" class="anchored" data-anchor-id="how-meanatlength-and-meanatweight-relate-to-meanatage">
+<span class="header-section-number">17.4</span> How <code>MeanAtLength</code> and <code>MeanAtWeight</code> Relate to <code>MeanAtAge</code>
 </h2>
 <p><code>openMSE</code> uses age-based accounting internally, so <code>MeanAtAge</code> is ultimately what the model requires. <code>MeanAtLength</code> and <code>MeanAtWeight</code> serve two roles:</p>
 <ol type="1">
@@ -687,8 +687,8 @@ window.Quarto = {
 <li>If both <code>MeanAtLength</code> and <code>MeanAtAge</code> are populated, <code>MeanAtAge</code> takes precedence and <code>MeanAtLength</code> is used only for size-based outputs.</li>
 </ul>
 <p>For model-based specifications, whether the model populates <code>MeanAtAge</code> directly or via <code>MeanAtLength</code> depends on the model function’s signature: models that accept a <code>Length</code> argument produce <code>MeanAtLength</code> first and then convert to <code>MeanAtAge</code> via the <code>ALK</code>; age-based models populate <code>MeanAtAge</code> directly.</p>
-</section><section id="model-resolution" class="level2" data-number="18.5"><h2 data-number="18.5" class="anchored" data-anchor-id="model-resolution">
-<span class="header-section-number">18.5</span> Model Resolution</h2>
+</section><section id="model-resolution" class="level2" data-number="17.5"><h2 data-number="17.5" class="anchored" data-anchor-id="model-resolution">
+<span class="header-section-number">17.5</span> Model Resolution</h2>
 <p>When <code>Pars</code> is non-empty and <code>Model</code> is <code>NULL</code>, <a href="https://msetool.openmse.com/reference/Populate.html" target="_blank" rel="noopener"><code>Populate()</code></a> scans the candidate model functions for the object class (for example, all functions registered as class <code>"LengthModel"</code> for a <code>Length</code> object) and selects the one whose formal argument names match the names in <code>Pars</code> exactly (excluding auxiliary arguments such as <code>Ages</code>, <code>Length</code>, and <code>Weight</code>, and ignoring any <code>SD</code> suffixed entries used for year to year variation).</p>
 <p>If no unique match is found, an informative error is thrown directing the user to the relevant <code>*Models()</code> function (e.g., <a href="https://msetool.openmse.com/reference/Length-at-Age-Models.html" target="_blank" rel="noopener"><code>?LengthModels</code></a>, <a href="https://msetool.openmse.com/reference/Maturity-Models.html" target="_blank" rel="noopener"><code>?MaturityModels</code></a>).</p>
 <p>You may bypass automatic inference by setting <code>Model</code> explicitly:</p>
@@ -696,9 +696,9 @@ window.Quarto = {
 <li>
 <strong>Character string</strong>: the name of a built-in model (must exist as an exported function of the appropriate class).</li>
 <li>
-<strong>R function</strong>: a custom function whose formal arguments match the names in <code>Pars</code>; see <a href="#sec-schedules-custom" class="quarto-xref"><span>Section 18.6</span></a>.</li>
-</ul></section><section id="sec-schedules-custom" class="level2" data-number="18.6"><h2 data-number="18.6" class="anchored" data-anchor-id="sec-schedules-custom">
-<span class="header-section-number">18.6</span> Custom Models</h2>
+<strong>R function</strong>: a custom function whose formal arguments match the names in <code>Pars</code>; see <a href="#sec-schedules-custom" class="quarto-xref"><span>Section 17.6</span></a>.</li>
+</ul></section><section id="sec-schedules-custom" class="level2" data-number="17.6"><h2 data-number="17.6" class="anchored" data-anchor-id="sec-schedules-custom">
+<span class="header-section-number">17.6</span> Custom Models</h2>
 <p>Any appropriately constructed R function can be used as a model by passing it to <code>Model</code>. The function must:</p>
 <ul>
 <li>accept arguments whose names match the elements of <code>Pars</code>;</li>
@@ -1124,7 +1124,7 @@ window.Quarto = {
   </div>
   <div class="nav-page nav-page-next">
       <a href="./concept-populate.html" class="pagination-link" aria-label="Populating an Operating Model">
-        <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Populating an Operating Model</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Populating an Operating Model</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

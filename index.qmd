@@ -1,4 +1,4 @@
-# Introduction {#sec-introduction}
+# Introduction {#sec-introduction .unnumbered}
 
 ::: bms-badge
 [![](images/logos/bluematter.png){fig-alt="Blue Matter Science logo"}](https://www.bluematterscience.com/)
@@ -57,17 +57,37 @@ The core developers of `openMSE` are Adrian Hordyk, Quang Huynh, and Tom Carruth
 
 ## How This Manual Is Organised
 
-The manual is divided into seven parts:
+The manual is divided into six parts:
 
-- [Getting Started](#sec-gettingstarted): the main objects and functions, and a complete MSE using a built-in operating model. Start here if you are new to `openMSE`.
-- [Data and Management Procedures](#sec-mpsdataadvice): the `Data` and `Advice` objects, how fishery data are conditioned and simulated, and how to write management procedures.
-- [Developing Operating Models](#sec-developOMs): building an operating model from scratch or importing one from a stock assessment.
-- [Results and Performance](#sec-evaluating-performance): plotting operating models, simulated dynamics, and fishery data, calculating performance metrics, and exploring results with Slick.
-- [Conceptual Details](#sec-om-concepts): how the operating model works, described without equations.
-- [Technical Details](#sec-techdetails): the full mathematical specification of the operating model, the observation model, reference points, and the implementation of management advice.
-- [Cheatsheets](#sec-cheatsheets): two-page quick references to the main functions, with PDFs for printing.
+::: part-list
+- [Getting Started](#sec-gettingstarted)
 
-New users should work through Getting Started first, then follow the parts that match their application. 
+  The main objects and functions, and a complete MSE using a built-in operating model. Start here if you are new to `openMSE`.
+
+- [Data and Management Procedures](#sec-mpsdataadvice)
+
+  The `Data` and `Advice` objects, how fishery data are conditioned and simulated, and how to write management procedures.
+
+- [Developing Operating Models](#sec-developOMs)
+
+  Building an operating model from scratch or importing one from a stock assessment.
+
+- [Results and Performance](#sec-evaluating-performance)
+
+  Plotting operating models, simulated dynamics, and fishery data, calculating performance metrics, and exploring results with Slick.
+
+- [Conceptual Details](#sec-om-concepts)
+
+  How the operating model works, described without equations.
+
+- [Technical Details](#sec-techdetails)
+
+  The full mathematical specification of the operating model, the observation model, reference points, and the implementation of management advice.
+:::
+
+The [Cheatsheets](#sec-cheatsheets) follow the main parts. They are two-page quick references to the main functions, with PDFs for printing.
+
+New users should work through [**Getting Started**](#sec-gettingstarted) first, then follow the parts that match their application. 
 
 ## Prerequisites
 

@@ -51,6 +51,30 @@ a:hover {
   font-weight: 600;
 }
 
+/* Sidebar: style part headings and label them "Part I", "Part II", ...
+   Cheatsheets and Appendices are styled as headings but not labelled. */
+.sidebar-menu-container {
+  counter-reset: book-part;
+}
+.sidebar-menu-container .sidebar-item-section {
+  margin-top: 0.6em;
+}
+.sidebar-menu-container .sidebar-item-section > .sidebar-item-container > a.sidebar-item-text {
+  font-weight: 600;
+}
+.sidebar-menu-container .sidebar-item-section > .sidebar-item-container > a.sidebar-item-text[href]:not([href*="cheatsheets/"]) {
+  counter-increment: book-part;
+}
+.sidebar-menu-container .sidebar-item-section > .sidebar-item-container > a.sidebar-item-text[href]:not([href*="cheatsheets/"]) .menu-text::before {
+  content: "Part " counter(book-part, upper-roman);
+  display: block;
+  color: $openmse-navy;
+  font-size: 0.75em;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 div.callout {
   border-left-color: $openmse-orange;
 }
@@ -85,6 +109,36 @@ div.callout {
 .package-item .package-logo img {
   height: 70px;
   width: auto;
+}
+
+/* List of parts in the Introduction, numbered to match the sidebar labels */
+.part-list ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 1em 0 1.25em;
+  counter-reset: part-list;
+}
+.part-list li {
+  counter-increment: part-list;
+  display: grid;
+  grid-template-columns: 4.5em 1fr;
+  align-items: baseline;
+  margin-bottom: 0.9em;
+}
+.part-list li::before {
+  content: "Part " counter(part-list, upper-roman);
+  color: $openmse-navy;
+  font-size: 0.75em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.part-list li > p {
+  grid-column: 2;
+  margin: 0;
+}
+.part-list li > p:first-child a {
+  font-weight: 600;
 }
 
 @media (max-width: 576px) {
