@@ -567,8 +567,8 @@ window.Quarto = {
 
 
 </header><p>Performance metrics (PMs) are the quantitative summaries used to compare management procedures against the objectives set for a fishery. For example, the probability that the stock is above a limit reference point, the mean catch, or the variability of the catch from one management cycle to the next.</p>
-<p>This chapter describes the built-in performance metric functions, the <code>pm</code> object they return, and how to write a custom performance metric. <a href="#sec-slick" class="quarto-xref"><span class="quarto-unresolved-ref">sec-slick</span></a> describes how the performance metrics are visualised and explored with <a href="https://slick.bluematterscience.com/">Slick</a>.</p>
-<p>The examples use an <code>MSE</code> object from the example in <a href="#sec-example-mse" class="quarto-xref"><span class="quarto-unresolved-ref">sec-example-mse</span></a>:</p>
+<p>This chapter describes the built-in performance metric functions, the <code>pm</code> object they return, and how to write a custom performance metric. <a href="results-slick.html" class="quarto-xref"><span>Chapter 16</span></a> describes how the performance metrics are visualised and explored with <a href="https://slick.bluematterscience.com/">Slick</a>.</p>
+<p>The examples use an <code>MSE</code> object from the example in <a href="start-example-mse.html" class="quarto-xref"><span>Chapter 4</span></a>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">Hist</span> <span class="op">&lt;-</span> <span class="fu">Simulate</span><span class="op">(</span><span class="va">SingleStockOM</span><span class="op">)</span></span>
 <span><span class="va">MSE</span>  <span class="op">&lt;-</span> <span class="fu">Project</span><span class="op">(</span><span class="va">Hist</span>, MPs <span class="op">=</span> <span class="fu">ExampleMPs</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -583,7 +583,7 @@ window.Quarto = {
 <p><a href="https://msetool.openmse.com/reference/PM.html" target="_blank" rel="noopener"><code>PM_Status()</code></a> is the probability that the stock is neither overfished nor subject to overfishing (<span class="math inline">\(SB &gt; SB_\text{MSY}\)</span> and <span class="math inline">\(F &lt; F_\text{MSY}\)</span>), the green quadrant of the Kobe plot. The arguments common to most metrics are:</p>
 <ul>
 <li>
-<code>Years</code>: the calendar years over which the metric is calculated (<a href="#sec-performance-years" class="quarto-xref"><span class="quarto-unresolved-ref">sec-performance-years</span></a>).</li>
+<code>Years</code>: the calendar years over which the metric is calculated (<a href="#sec-performance-years" class="quarto-xref"><span>Section 15.4</span></a>).</li>
 <li>
 <code>Ref</code>: the reference or threshold value of the objective, e.g.&nbsp;<code>Ref = 0.5</code> in <a href="https://msetool.openmse.com/reference/PM.html" target="_blank" rel="noopener"><code>PM_SBSBMSY()</code></a> for the probability that <span class="math inline">\(SB &gt; 0.5\,SB_\text{MSY}\)</span>.</li>
 <li>
@@ -761,13 +761,13 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>The metrics based on spawning biomass have a counterpart, or a <code>Definition</code> argument, for spawning production (<span class="math inline">\(SP\)</span>; see <a href="#sec-tech-historical-spawn" class="quarto-xref"><span class="quarto-unresolved-ref">sec-tech-historical-spawn</span></a>). The metrics relative to unfished spawning biomass use the equilibrium unfished level by default, and the dynamic unfished level with <code>type = "Dynamic"</code> (<a href="#sec-tech-unfished-eq-vs-dyn" class="quarto-xref"><span class="quarto-unresolved-ref">sec-tech-unfished-eq-vs-dyn</span></a>).</p>
+<p>The metrics based on spawning biomass have a counterpart, or a <code>Definition</code> argument, for spawning production (<span class="math inline">\(SP\)</span>; see <a href="tech-historical.html#sec-tech-historical-spawn" class="quarto-xref"><span>Section 29.4</span></a>). The metrics relative to unfished spawning biomass use the equilibrium unfished level by default, and the dynamic unfished level with <code>type = "Dynamic"</code> (<a href="tech-unfished.html#sec-tech-unfished-eq-vs-dyn" class="quarto-xref"><span>Section 28.5</span></a>).</p>
 <section id="stocks-and-complexes" class="level3" data-number="15.3.1"><h3 data-number="15.3.1" class="anchored" data-anchor-id="stocks-and-complexes">
 <span class="header-section-number">15.3.1</span> Stocks and Complexes</h3>
-<p>The stock status metrics are calculated for each stock complex (<a href="#sec-complexes" class="quarto-xref"><span class="quarto-unresolved-ref">sec-complexes</span></a>), since <span class="math inline">\(F_\text{MSY}\)</span> is calculated jointly for the stocks in a complex. The catch metrics sum the catch over the stocks in each complex; use <code>Stocks</code> to select the stocks instead. In seasonal models, every metric uses annual values: catch summed over the seasons of each calendar year, and stock status in the reference season of each year (<a href="#sec-concept-refpoints-seasonal" class="quarto-xref"><span class="quarto-unresolved-ref">sec-concept-refpoints-seasonal</span></a>).</p>
+<p>The stock status metrics are calculated for each stock complex (<a href="concept-complexes.html" class="quarto-xref"><span>Chapter 22</span></a>), since <span class="math inline">\(F_\text{MSY}\)</span> is calculated jointly for the stocks in a complex. The catch metrics sum the catch over the stocks in each complex; use <code>Stocks</code> to select the stocks instead. In seasonal models, every metric uses annual values: catch summed over the seasons of each calendar year, and stock status in the reference season of each year (<a href="concept-ref-points.html#sec-concept-refpoints-seasonal" class="quarto-xref"><span>Section 24.8</span></a>).</p>
 </section></section><section id="sec-performance-years" class="level2" data-number="15.4"><h2 data-number="15.4" class="anchored" data-anchor-id="sec-performance-years">
 <span class="header-section-number">15.4</span> Choosing the Evaluation Years</h2>
-<p>By default, a metric is calculated over all projection years in which the MPs are active. Years before <code>OM@MPStartYear</code>, when the management advice is set by <code>OM@InterimAdvice</code> (<a href="#sec-advice-implementation" class="quarto-xref"><span class="quarto-unresolved-ref">sec-advice-implementation</span></a>), are excluded.</p>
+<p>By default, a metric is calculated over all projection years in which the MPs are active. Years before <code>OM@MPStartYear</code>, when the management advice is set by <code>OM@InterimAdvice</code> (<a href="concept-advice-implementation.html" class="quarto-xref"><span>Chapter 20</span></a>), are excluded.</p>
 <p><a href="https://msetool.openmse.com/reference/PMYears.html" target="_blank" rel="noopener"><code>PMYears()</code></a> returns the calendar years in which the MPs are active, or a window of them, for the <code>Years</code> argument. This is the usual way to define short-term and long-term metrics:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">PMYears</span><span class="op">(</span><span class="va">MSE</span><span class="op">)</span>                    <span class="co"># all years the MPs are active</span></span>
@@ -780,7 +780,7 @@ window.Quarto = {
 </div>
 </section><section id="sec-performance-multiple-oms" class="level2" data-number="15.5"><h2 data-number="15.5" class="anchored" data-anchor-id="sec-performance-multiple-oms">
 <span class="header-section-number">15.5</span> Several Operating Models</h2>
-<p>An MSE usually tests the MPs against a set of operating models that represent different hypotheses about the stock and fishery. Pass a <code>list</code> of <code>MSE</code> objects to a metric to calculate it across all of them: the simulations of every operating model are pooled and treated as one analysis (see <a href="https://msetool.openmse.com/reference/CombineMSE.html" target="_blank" rel="noopener"><code>CombineMSE()</code></a>). To compare performance between operating models, calculate the metric for each <code>MSE</code> object separately, or use Slick (<a href="#sec-slick-multiple-oms" class="quarto-xref"><span class="quarto-unresolved-ref">sec-slick-multiple-oms</span></a>).</p>
+<p>An MSE usually tests the MPs against a set of operating models that represent different hypotheses about the stock and fishery. Pass a <code>list</code> of <code>MSE</code> objects to a metric to calculate it across all of them: the simulations of every operating model are pooled and treated as one analysis (see <a href="https://msetool.openmse.com/reference/CombineMSE.html" target="_blank" rel="noopener"><code>CombineMSE()</code></a>). To compare performance between operating models, calculate the metric for each <code>MSE</code> object separately, or use Slick (<a href="results-slick.html#sec-slick-multiple-oms" class="quarto-xref"><span>Section 16.4</span></a>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">MSEs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>Base <span class="op">=</span> <span class="va">MSE_Base</span>, LowM <span class="op">=</span> <span class="va">MSE_LowM</span>, HighM <span class="op">=</span> <span class="va">MSE_HighM</span><span class="op">)</span></span>
 <span></span>
@@ -790,7 +790,7 @@ window.Quarto = {
 </section><section id="sec-performance-custom" class="level2" data-number="15.6"><h2 data-number="15.6" class="anchored" data-anchor-id="sec-performance-custom">
 <span class="header-section-number">15.6</span> Custom Performance Metrics</h2>
 <p>A custom performance metric can be written as a function that takes an <code>MSE</code> object and returns a <code>pm</code> object. <a href="https://msetool.openmse.com/reference/NewPM.html" target="_blank" rel="noopener"><code>NewPM()</code></a> builds the <code>pm</code> object from a data frame of values by simulation and year, so a custom metric works in the same way as the built-in metrics.</p>
-<p>The data frame passed to <code>NewPM()</code> has the columns <code>Sim</code>, <code>Stock</code>, <code>Year</code>, <code>MP</code>, and <code>Value</code>. The extractor functions (e.g.&nbsp;<a href="https://msetool.openmse.com/reference/catch_timeseries.html" target="_blank" rel="noopener"><code>Landings()</code></a>, <a href="https://msetool.openmse.com/reference/bio_timeseries.html" target="_blank" rel="noopener"><code>SBiomass()</code></a>, <a href="https://msetool.openmse.com/reference/relative_ref.html" target="_blank" rel="noopener"><code>SB_SBMSY()</code></a>; see <a href="#sec-example-mse" class="quarto-xref"><span class="quarto-unresolved-ref">sec-example-mse</span></a>) return data frames in this form, with a <code>Period</code> column; only the rows of the projection period are used.</p>
+<p>The data frame passed to <code>NewPM()</code> has the columns <code>Sim</code>, <code>Stock</code>, <code>Year</code>, <code>MP</code>, and <code>Value</code>. The extractor functions (e.g.&nbsp;<a href="https://msetool.openmse.com/reference/catch_timeseries.html" target="_blank" rel="noopener"><code>Landings()</code></a>, <a href="https://msetool.openmse.com/reference/bio_timeseries.html" target="_blank" rel="noopener"><code>SBiomass()</code></a>, <a href="https://msetool.openmse.com/reference/relative_ref.html" target="_blank" rel="noopener"><code>SB_SBMSY()</code></a>; see <a href="start-example-mse.html" class="quarto-xref"><span>Chapter 4</span></a>) return data frames in this form, with a <code>Period</code> column; only the rows of the projection period are used.</p>
 <p>The other arguments of <code>NewPM()</code> define the summaries:</p>
 <ul>
 <li>
@@ -836,11 +836,11 @@ window.Quarto = {
 <li>
 <a href="https://msetool.openmse.com/reference/PM.html" target="_blank" rel="noopener"><code>?PM</code></a>, <a href="https://msetool.openmse.com/reference/PM-equations.html" target="_blank" rel="noopener"><code>?PM-equations</code></a>, and <a href="https://msetool.openmse.com/reference/NewPM.html" target="_blank" rel="noopener"><code>?NewPM</code></a> for the performance metric functions.</li>
 <li>
-<a href="#sec-slick" class="quarto-xref"><span class="quarto-unresolved-ref">sec-slick</span></a> for visualising the performance metrics with Slick.</li>
+<a href="results-slick.html" class="quarto-xref"><span>Chapter 16</span></a> for visualising the performance metrics with Slick.</li>
 <li>
-<a href="#sec-example-mse" class="quarto-xref"><span class="quarto-unresolved-ref">sec-example-mse</span></a> for the extractor functions used to calculate custom metrics.</li>
+<a href="start-example-mse.html" class="quarto-xref"><span>Chapter 4</span></a> for the extractor functions used to calculate custom metrics.</li>
 <li>
-<a href="#sec-refpoints" class="quarto-xref"><span class="quarto-unresolved-ref">sec-refpoints</span></a> for the reference points used by the stock status metrics.</li>
+<a href="concept-ref-points.html" class="quarto-xref"><span>Chapter 24</span></a> for the reference points used by the stock status metrics.</li>
 </ul>
 
 

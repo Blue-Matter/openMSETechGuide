@@ -528,7 +528,7 @@ window.Quarto = {
 
 
 </header><p>Before the simulation can begin, all user-specified parameter distributions must be expanded into fully-dimensioned arrays covering every simulation replicate, age class, and year. This process is called <em>populating</em> the operating model, and is handled by <a href="https://msetool.openmse.com/reference/PopulateOM.html" target="_blank" rel="noopener"><code>PopulateOM()</code></a>, which calls <a href="https://msetool.openmse.com/reference/PopulateStock.html" target="_blank" rel="noopener"><code>PopulateStock()</code></a> and <a href="https://msetool.openmse.com/reference/PopulateFleet.html" target="_blank" rel="noopener"><code>PopulateFleet()</code></a> in sequence, followed by the observation model.</p>
-<p>For a conceptual overview of the population process and worked examples, see <a href="#sec-populate" class="quarto-xref"><span class="quarto-unresolved-ref">sec-populate</span></a>.</p>
+<p>For a conceptual overview of the population process and worked examples, see <a href="concept-populate.html" class="quarto-xref"><span>Chapter 18</span></a>.</p>
 <section id="sec-tech-dimensions" class="level2" data-number="25.1"><h2 data-number="25.1" class="anchored" data-anchor-id="sec-tech-dimensions">
 <span class="header-section-number">25.1</span> Simulation Dimensions</h2>
 <p>Every array in a populated OM is indexed over some or all of the following dimensions:</p>
@@ -581,7 +581,7 @@ Table&nbsp;25.1: Core array dimensions.
 <p>Age classes are computed from the <code>Ages</code> object. The first age class corresponds to the age of recruitment, <span class="math inline">\(a_\text{rec}\)</span>, which need not be zero. For a non-seasonal model with annual time steps, <span class="math inline">\(a = a_\text{rec}, a_\text{rec}+1, \ldots, A_\text{max}\)</span> in years. For a seasonal model with <span class="math inline">\(S\)</span> seasons per year, age advances in increments of <span class="math inline">\(1/S\)</span>, giving <span class="math inline">\(a = a_\text{rec}, a_\text{rec} + 1/S, \ldots, A_\text{max}\)</span> in years. The <code>Classes</code> slot in the <code>Ages</code> object stores these values. <span class="math inline">\(n_\text{age}\)</span> is the number of age classes, and the last age class is the plus group when <code>Ages@PlusGroup = TRUE</code>.</p>
 <section id="sec-tech-notation" class="level3" data-number="25.1.1"><h3 data-number="25.1.1" class="anchored" data-anchor-id="sec-tech-notation">
 <span class="header-section-number">25.1.1</span> Notation</h3>
-<p>The symbols below are used throughout the technical chapters. Symbols used only within one section (for example, the fleet allocation weights <span class="math inline">\(\alpha_f\)</span> in <a href="#sec-tech-refpoints" class="quarto-xref"><span class="quarto-unresolved-ref">sec-tech-refpoints</span></a>, or the composition offset <span class="math inline">\(\Delta_b\)</span> in <a href="#sec-tech-observations" class="quarto-xref"><span class="quarto-unresolved-ref">sec-tech-observations</span></a>) are defined where they appear.</p>
+<p>The symbols below are used throughout the technical chapters. Symbols used only within one section (for example, the fleet allocation weights <span class="math inline">\(\alpha_f\)</span> in <a href="tech-reference-points.html" class="quarto-xref"><span>Chapter 31</span></a>, or the composition offset <span class="math inline">\(\Delta_b\)</span> in <a href="tech-observations.html" class="quarto-xref"><span>Chapter 30</span></a>) are defined where they appear.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 47%">
@@ -741,7 +741,7 @@ Table&nbsp;25.1: Core array dimensions.
 </tbody>
 </table></section></section><section id="sec-tech-sampling" class="level2" data-number="25.2"><h2 data-number="25.2" class="anchored" data-anchor-id="sec-tech-sampling">
 <span class="header-section-number">25.2</span> Sampling Parameter Distributions</h2>
-<p>Model parameters are often specified as distributions rather than fixed values. The input formats accepted by each subcomponent object are described in detail in <a href="#sec-schedules" class="quarto-xref"><span class="quarto-unresolved-ref">sec-schedules</span></a>. This section focuses on the underlying sampling mechanics.</p>
+<p>Model parameters are often specified as distributions rather than fixed values. The input formats accepted by each subcomponent object are described in detail in <a href="concept-schedules.html" class="quarto-xref"><span>Chapter 17</span></a>. This section focuses on the underlying sampling mechanics.</p>
 <p>A common pattern is a uniform distribution bounded by a minimum and maximum value, from which <span class="math inline">\(n_\text{sim}\)</span> draws are taken:</p>
 <p><span class="math display">\[\theta_s \sim \text{Uniform}(\theta_\text{min},\; \theta_\text{max}), \quad s = 1, \ldots, n_\text{sim}\]</span></p>
 <p>When a parameter is fixed (i.e.&nbsp;<span class="math inline">\(\theta_\text{min} = \theta_\text{max}\)</span>), all simulations share the same value.</p>
@@ -750,11 +750,11 @@ Table&nbsp;25.1: Core array dimensions.
 <p>Random draws are seeded deterministically from <code>Seed(OM)</code> so that results are reproducible.</p>
 </section><section id="sec-tech-timevarying" class="level2" data-number="25.3"><h2 data-number="25.3" class="anchored" data-anchor-id="sec-tech-timevarying">
 <span class="header-section-number">25.3</span> Time-Varying Parameters</h2>
-<p>There are two broad approaches to specifying a schedule (see <a href="#sec-schedules" class="quarto-xref"><span class="quarto-unresolved-ref">sec-schedules</span></a> for the full range of accepted input formats):</p>
+<p>There are two broad approaches to specifying a schedule (see <a href="concept-schedules.html" class="quarto-xref"><span>Chapter 17</span></a> for the full range of accepted input formats):</p>
 <p><strong>1. Direct array.</strong> The <code>MeanAtAge</code> (or <code>MeanAtLength</code>, <code>MeanAtWeight</code>) slot of a subcomponent object can be populated directly as a <code>Sim × Age/Class × Year</code> array, bypassing the <code>Pars</code> model-based approach. As with parameter arrays, the <code>Year</code> dimension need only span boundary years (dimnames identify which years are represented), and the <code>Sim</code> dimension must be either 1 or exactly <span class="math inline">\(n_\text{sim}\)</span>.</p>
 <p><strong>2. Model-based via <code>Pars</code>.</strong> Each element of a <code>Pars</code> list is processed into a <code>Sim × Year</code> parameter array before being passed to the schedule model. Individual parameters can be:</p>
 <ul>
-<li><p><em>Constant (time-invariant)</em>: a fixed value or uniform bounds <span class="math inline">\([\theta_\text{min}, \theta_\text{max}]\)</span> sampled once per simulation (as in <a href="#sec-tech-sampling" class="quarto-xref"><span class="quarto-unresolved-ref">sec-tech-sampling</span></a>) and held constant across years: <span class="math inline">\(\theta_{s,t} = \theta_s\)</span> for all <span class="math inline">\(t\)</span>.</p></li>
+<li><p><em>Constant (time-invariant)</em>: a fixed value or uniform bounds <span class="math inline">\([\theta_\text{min}, \theta_\text{max}]\)</span> sampled once per simulation (as in <a href="#sec-tech-sampling" class="quarto-xref"><span>Section 25.2</span></a>) and held constant across years: <span class="math inline">\(\theta_{s,t} = \theta_s\)</span> for all <span class="math inline">\(t\)</span>.</p></li>
 <li>
 <p><em>Year to year variation</em>: if a parameter <code>Pars$foo</code> is accompanied by a paired <code>Pars$fooSD</code> entry, independent lognormal deviations are applied in each year, rescaled to a mean of 1 within each simulation:</p>
 <p><span class="math display">\[\theta_{s,t} = \theta_s \cdot \frac{\epsilon_{s,t}}{\bar\epsilon_s}, \quad \log\epsilon_{s,t} \sim \mathcal{N}\!\left(-\tfrac{1}{2}\sigma^2,\; \sigma\right)\]</span></p>
@@ -762,7 +762,7 @@ Table&nbsp;25.1: Core array dimensions.
 </li>
 <li><p><em>Pre-built <code>Sim × Year</code> array</em>: supplied directly inside <code>Pars</code>, extended to fill any missing simulation or year indices by repeating year boundary values. The <code>Year</code> dimension only needs to span the boundary years where the values change (intermediate years are filled by extension; see <a href="https://msetool.openmse.com/reference/Extend.html" target="_blank" rel="noopener"><code>?Extend</code></a>). The <code>Sim</code> dimension must be either 1 (the same value is used for all simulations) or exactly <span class="math inline">\(n_\text{sim}\)</span> (simulation-specific values).</p></li>
 </ul>
-<p>Effort trajectories have an additional input form: a data frame of control points with lower and upper bounds at specified years, between which effort is linearly interpolated (see <a href="#sec-tech-fleet-schedules" class="quarto-xref"><span class="quarto-unresolved-ref">sec-tech-fleet-schedules</span></a>).</p>
+<p>Effort trajectories have an additional input form: a data frame of control points with lower and upper bounds at specified years, between which effort is linearly interpolated (see <a href="tech-fleet-schedules.html" class="quarto-xref"><span>Chapter 27</span></a>).</p>
 
 
 </section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
