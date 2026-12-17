@@ -23,13 +23,13 @@ For an annual model, survivorship-at-age is:
 $$S_{a,t} = \begin{cases}
 \exp\!\bigl(-M_{1,t}\,\omega\bigr) & a = 1 \\[6pt]
 S_{a-1,t}\;\exp\!\bigl(-(M_{a-1,t}(1-\omega) + M_{a,t}\,\omega)\bigr)\;(1 - \xi_{a-1,t}) & a > 1
-\end{cases}$$
+\end{cases}$$ {#eq-unfished-survival}
 
 where $M_{a,t}$ is natural mortality-at-age and $\xi_{a,t}$ is semelparous post-spawning mortality (zero for iteroparous species; see @sec-tech-maturity).
 
 For the plus group (when `Ages@PlusGroup = TRUE`), the plus-group age class accumulates fish that survive beyond the maximum discrete age. The survival is adjusted to account for the ongoing geometric series of survivors:
 
-$$S_{n_\text{age},t} \;\leftarrow\; \frac{S_{n_\text{age},t}}{1 - \exp(-M_{n_\text{age},t})}$$
+$$S_{n_\text{age},t} \;\leftarrow\; \frac{S_{n_\text{age},t}}{1 - \exp(-M_{n_\text{age},t})}$$ {#eq-unfished-plusgroup}
 
 ## Unfished Number-at-Age {#sec-tech-unfished-number}
 
@@ -39,11 +39,11 @@ Unfished numbers-at-age are computed under equilibrium conditions: the stable ag
 
 For a non-seasonal operating model, equilibrium unfished number-at-age is the product of unfished recruitment $R_0$ and survival:
 
-$$N^0_{a,t} = R_{0,t} \cdot S_{a,t}$$
+$$N^0_{a,t} = R_{0,t} \cdot S_{a,t}$$ {#eq-unfished-number}
 
 For multi-area models, numbers are then apportioned across areas by the unfished spatial distribution $\boldsymbol{\pi}_{a,t}$ (see @sec-tech-unfished-spatial):
 
-$$N^0_{k,a,t} = N^0_{a,t} \cdot \pi_{k,a,t}$$
+$$N^0_{k,a,t} = N^0_{a,t} \cdot \pi_{k,a,t}$$ {#eq-unfished-number-area}
 
 Unfished number-at-age is computed by [`CalcUnfishedNumber()`](https://msetool.openmse.com/reference/CalcUnfishedNumber.html).
 
@@ -51,9 +51,9 @@ Unfished number-at-age is computed by [`CalcUnfishedNumber()`](https://msetool.o
 
 When `OM@Seasons > 1`, each season has its own recruitment and natural mortality values, so equilibrium numbers-at-age cannot be expressed in closed form. Instead, `CalcUnfishedNumber()` iterates the seasonal cycle (applying recruitment, mortality, and ageing each season) until the numbers-at-age converge to a stable seasonal pattern. Within each season $s$, recruitment enters the first age class and survivors age up one class:
 
-$$N^{(s)}_1 = R_{0,s}$$
+$$N^{(s)}_1 = R_{0,s}$$ {#eq-unfished-seasonal-recruit}
 
-$$N^{(s)}_{a+1} = N^{(s^-)}_a \exp(-M_{a,s})\,(1-\xi_{a,s}), \quad a = 1, \ldots, n_\text{age}-1$$
+$$N^{(s)}_{a+1} = N^{(s^-)}_a \exp(-M_{a,s})\,(1-\xi_{a,s}), \quad a = 1, \ldots, n_\text{age}-1$$ {#eq-unfished-seasonal-number}
 
 where $N^{(s^-)}_a$ denotes numbers from the previous season, mortality is split around the spawning event as in @sec-tech-unfished-survival, and the plus group accumulates survivors beyond the maximum age. The converged $N^{(s)}_a$ are then apportioned across areas as above.
 
@@ -61,15 +61,15 @@ where $N^{(s^-)}_a$ denotes numbers from the previous season, mortality is split
 
 The aggregate quantities are summed over ages and areas from the unfished numbers-at-age. Spawning quantities use $N^{0,\text{SP}}_{a,t}$, the numbers at the point of spawning within the time step; these are computed using the spawning survival variant (see @sec-tech-unfished-survival) with `SP = TRUE` in [`CalcUnfishedSurvival()`](https://msetool.openmse.com/reference/CalcUnfishedSurvival.html).
 
-$$B^0_t = \sum_a N^0_{a,t}\, \bar{W}_{a,t}$$
+$$B^0_t = \sum_a N^0_{a,t}\, \bar{W}_{a,t}$$ {#eq-unfished-biomass}
 
-$$\mathit{SB}^0_t = \sum_a N^{0,\text{SP}}_{a,t}\, \bar{W}_{a,t}\, \text{mat}_{a,t}$$
+$$\mathit{SB}^0_t = \sum_a N^{0,\text{SP}}_{a,t}\, \bar{W}_{a,t}\, \text{mat}_{a,t}$$ {#eq-unfished-sbiomass}
 
-$$\mathit{SP}^0_t = \sum_a N^{0,\text{SP}}_{a,t}\, f_{a,t}$$
+$$\mathit{SP}^0_t = \sum_a N^{0,\text{SP}}_{a,t}\, f_{a,t}$$ {#eq-unfished-sproduction}
 
 where $\bar{W}_{a,t}$ is mean weight-at-age, $\text{mat}_{a,t}$ is maturity-at-age, and $f_{a,t}$ is fecundity-at-age (see @sec-tech-fecundity). Unfished spawning production per recruit is:
 
-$$\phi^0_t = \frac{\mathit{SP}^0_t}{R_{0,t}}$$
+$$\phi^0_t = \frac{\mathit{SP}^0_t}{R_{0,t}}$$ {#eq-unfished-phi0}
 
 $\phi^0$ appears in the stock-recruitment parameterisations (see @sec-tech-srr) and in the per-recruit reference point calculations (see @sec-tech-refpoints).
 
@@ -81,7 +81,7 @@ In multi-stock operating models, a stock's recruitment may depend on the spawnin
 
 When the operating model has more than one area, [`CalcUnfishedDist()`](https://msetool.openmse.com/reference/CalcUnfishedDist.html) computes the stationary (asymptotic) spatial distribution under unfished conditions from the `Spatial@Movement` array. The movement array has dimensions `Sim × FromArea × ToArea × Age × Year`; for each `Sim × Age × Year` combination the $n_\text{area} \times n_\text{area}$ movement sub-matrix $\mathbf{X}_{a,t}$ is extracted and its stationary distribution $\boldsymbol{\pi}_{a,t}$ is found by [`CalcAsymDist()`](https://msetool.openmse.com/reference/CalcAsymDist.html):
 
-$$\boldsymbol{\pi}_{a,t}\,\mathbf{X}_{a,t} = \boldsymbol{\pi}_{a,t}, \quad \sum_k \pi_{k,a,t} = 1$$
+$$\boldsymbol{\pi}_{a,t}\,\mathbf{X}_{a,t} = \boldsymbol{\pi}_{a,t}, \quad \sum_k \pi_{k,a,t} = 1$$ {#eq-unfished-dist}
 
 The result is stored in `Spatial@UnfishedDist` with dimensions `Sim × Area × Age × Year`. For a single-area model all values are 1.
 
@@ -91,4 +91,4 @@ Spatial dynamics during the historical period are developed in @sec-tech-histori
 
 The equilibrium unfished state uses the scheduled values of $R_0$, $M$, and growth for each year but does not propagate cohorts forward through time; it computes the steady-state age structure that would arise if those year-specific schedules persisted indefinitely. It is the appropriate reference for biological reference points such as $B_0$ and $\phi^0$.
 
-The dynamic unfished state runs the full historical simulation with catchability set to zero, so cohorts propagate forward time step by time step (season by season for seasonal models) with actual recruitment deviations and time-varying biology. It tracks what the stock would have been in each historical time step without fishing. 
+The dynamic unfished state runs the full historical simulation with catchability set to zero, so cohorts propagate forward time step by time step (season by season for seasonal models) with actual recruitment deviations and time-varying biology. The initial numbers-at-age include the recruitment deviations but not the initial depletion ($d^{\text{init}}_a$ or `Depletion@Initial`; see @sec-tech-historical-init). It tracks what the stock would have been in each historical time step without fishing. 

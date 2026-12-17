@@ -551,18 +551,18 @@ window.Quarto = {
 <section id="sec-tech-laa" class="level2" data-number="26.1"><h2 data-number="26.1" class="anchored" data-anchor-id="sec-tech-laa">
 <span class="header-section-number">26.1</span> Length-at-Age</h2>
 <p>Mean length-at-age is computed by <a href="https://msetool.openmse.com/reference/PopulateLength.html" target="_blank" rel="noopener"><code>PopulateLength()</code></a>. Available models via <a href="https://msetool.openmse.com/reference/Length-at-Age-Models.html" target="_blank" rel="noopener"><code>LengthModels()</code></a>:</p>
-<p><strong>von Bertalanffy</strong> (<code>vonBert</code>, default): <span class="math display">\[\bar{L}_{a,t} = L_{\infty,t} \left(1 - e^{-K_{t}(a - t_{0,t})}\right)\]</span></p>
+<p><strong>von Bertalanffy</strong> (<code>vonBert</code>, default): <span id="eq-length-vonbert"><span class="math display">\[\bar{L}_{a,t} = L_{\infty,t} \left(1 - e^{-K_{t}(a - t_{0,t})}\right) \tag{26.1}\]</span></span></p>
 <p>where <span class="math inline">\(L_{\infty}\)</span> is the asymptotic length, <span class="math inline">\(K\)</span> is the growth coefficient, and <span class="math inline">\(t_0\)</span> is the theoretical age at zero length. All parameters are <span class="math inline">\(\text{Sim} \times \text{Year}\)</span> arrays after sampling (see <a href="tech-populate-om.html#sec-tech-timevarying" class="quarto-xref"><span>Section 25.3</span></a>), so growth can vary across both simulations and time.</p>
-<p><strong>Brody</strong> (<code>Brody</code>): <span class="math display">\[\bar{L}_{a,t} = L_\infty - (L_\infty - L_0)\,e^{-Ka}\]</span></p>
-<p><strong>Gompertz</strong> (<code>Gompertz</code>): <span class="math display">\[\bar{L}_{a,t} = L_\infty \exp\!\left(-\exp(-g(a-a^*))\right)\]</span></p>
-<p><strong>Richards</strong> (<code>Richards</code>): generalised von Bertalanffy with shape parameter <span class="math inline">\(d\)</span>; <span class="math inline">\(d = 1\)</span> recovers von Bertalanffy, <span class="math inline">\(d &lt; 1\)</span> gives slower early growth, and <span class="math inline">\(d &gt; 1\)</span> faster: <span class="math display">\[\bar{L}_{a,t} = L_\infty \left(1 - e^{-K(a-t_0)}\right)^{1/d}\]</span></p>
+<p><strong>Brody</strong> (<code>Brody</code>): <span id="eq-length-brody"><span class="math display">\[\bar{L}_{a,t} = L_\infty - (L_\infty - L_0)\,e^{-Ka} \tag{26.2}\]</span></span></p>
+<p><strong>Gompertz</strong> (<code>Gompertz</code>): <span id="eq-length-gompertz"><span class="math display">\[\bar{L}_{a,t} = L_\infty \exp\!\left(-\exp(-g(a-a^*))\right) \tag{26.3}\]</span></span></p>
+<p><strong>Richards</strong> (<code>Richards</code>): generalised von Bertalanffy with shape parameter <span class="math inline">\(d\)</span>; <span class="math inline">\(d = 1\)</span> recovers von Bertalanffy, <span class="math inline">\(d &lt; 1\)</span> gives slower early growth, and <span class="math inline">\(d &gt; 1\)</span> faster: <span id="eq-length-richards"><span class="math display">\[\bar{L}_{a,t} = L_\infty \left(1 - e^{-K(a-t_0)}\right)^{1/d} \tag{26.4}\]</span></span></p>
 <p>Negative values (arising when <span class="math inline">\(a &lt; t_0\)</span>) are set to zero. Length-at-age is stored in <code>Stock@Length@MeanAtAge</code>.</p>
 </section><section id="sec-tech-waa" class="level2" data-number="26.2"><h2 data-number="26.2" class="anchored" data-anchor-id="sec-tech-waa">
 <span class="header-section-number">26.2</span> Weight-at-Age</h2>
 <p>Mean weight-at-age is computed by <a href="https://msetool.openmse.com/reference/PopulateWeight.html" target="_blank" rel="noopener"><code>PopulateWeight()</code></a>. Three models are available:</p>
-<p><strong>Weight-at-Age</strong> (<code>WeightatAge</code>, direct allometric on age): <span class="math display">\[\bar{W}_{a,t} = a_w \cdot a^{b_w}\]</span></p>
-<p><strong>Weight-at-Length</strong> (<code>WeightatLength</code>, allometric on length class <span class="math inline">\(\ell\)</span>, then converted via ALK): <span class="math display">\[W(\ell) = \alpha\, \ell^{\,\beta}\]</span></p>
-<p><strong>Weight-at-Mean-Length</strong> (<code>WeightatMeanLength</code>, allometric evaluated at <span class="math inline">\(\bar{L}_{a,t}\)</span>): <span class="math display">\[\bar{W}_{a,t} = \alpha\, \bar{L}_{a,t}^{\,\beta}\]</span></p>
+<p><strong>Weight-at-Age</strong> (<code>WeightatAge</code>, direct allometric on age): <span id="eq-weight-age"><span class="math display">\[\bar{W}_{a,t} = a_w \cdot a^{b_w} \tag{26.5}\]</span></span></p>
+<p><strong>Weight-at-Length</strong> (<code>WeightatLength</code>, allometric on length class <span class="math inline">\(\ell\)</span>, then converted via ALK): <span id="eq-weight-length"><span class="math display">\[W(\ell) = \alpha\, \ell^{\,\beta} \tag{26.6}\]</span></span></p>
+<p><strong>Weight-at-Mean-Length</strong> (<code>WeightatMeanLength</code>, allometric evaluated at <span class="math inline">\(\bar{L}_{a,t}\)</span>): <span id="eq-weight-meanlength"><span class="math display">\[\bar{W}_{a,t} = \alpha\, \bar{L}_{a,t}^{\,\beta} \tag{26.7}\]</span></span></p>
 <p>The default and most common approach is weight-at-mean-length. Weight-at-age is stored in <code>Stock@Weight@MeanAtAge</code>.</p>
 </section><section id="sec-tech-alk" class="level2" data-number="26.3"><h2 data-number="26.3" class="anchored" data-anchor-id="sec-tech-alk">
 <span class="header-section-number">26.3</span> Age-Length and Age-Weight Keys</h2>
@@ -571,46 +571,46 @@ window.Quarto = {
 <section id="normal-distribution" class="level3" data-number="26.3.1"><h3 data-number="26.3.1" class="anchored" data-anchor-id="normal-distribution">
 <span class="header-section-number">26.3.1</span> Normal distribution</h3>
 <p>Individual length-at-age is assumed to follow a truncated normal with mean <span class="math inline">\(\bar{L}_{a,t}\)</span> and standard deviation <span class="math inline">\(\sigma_{a,t} = \text{CV}_{a,t} \cdot \bar{L}_{a,t}\)</span>, truncated to the interval <span class="math inline">\([\bar{L}_{a,t} - c\,\sigma_{a,t},\; \bar{L}_{a,t} + c\,\sigma_{a,t}]\)</span> where <span class="math inline">\(c\)</span> is <code>TruncSD</code> (default 2). The CDF of this truncated normal evaluated at size <span class="math inline">\(q\)</span> is</p>
-<p><span class="math display">\[\Psi_{a,t}(q) = \frac{\Phi\!\left(\dfrac{q - \bar{L}_{a,t}}{\sigma_{a,t}}\right) - \Phi(-c)}{\Phi(c) - \Phi(-c)}\]</span></p>
+<p><span id="eq-alk-cdf"><span class="math display">\[\Psi_{a,t}(q) = \frac{\Phi\!\left(\dfrac{q - \bar{L}_{a,t}}{\sigma_{a,t}}\right) - \Phi(-c)}{\Phi(c) - \Phi(-c)} \tag{26.8}\]</span></span></p>
 <p>where <span class="math inline">\(\Phi\)</span> is the standard normal CDF.</p>
 </section><section id="lognormal-distribution" class="level3" data-number="26.3.2"><h3 data-number="26.3.2" class="anchored" data-anchor-id="lognormal-distribution">
 <span class="header-section-number">26.3.2</span> Lognormal distribution</h3>
 <p>When <code>Dist = "lognormal"</code>, sizes are log-normally distributed. The same truncated-normal CDF is applied to <span class="math inline">\(\log(\ell)\)</span> with reparameterised moments:</p>
-<p><span class="math display">\[\mu^*_{a,t} = \log\!\bigl(\bar{L}_{a,t}\bigr) - \tfrac{1}{2}\,\text{CV}^2_{a,t}, \qquad \sigma^*_{a,t} = \text{CV}_{a,t}\]</span></p>
+<p><span id="eq-alk-lognormal"><span class="math display">\[\mu^*_{a,t} = \log\!\bigl(\bar{L}_{a,t}\bigr) - \tfrac{1}{2}\,\text{CV}^2_{a,t}, \qquad \sigma^*_{a,t} = \text{CV}_{a,t} \tag{26.9}\]</span></span></p>
 <p>The truncation in log-space is at <span class="math inline">\(\mu^*_{a,t} \pm c\,\sigma^*_{a,t}\)</span>.</p>
 </section><section id="bin-probabilities" class="level3" data-number="26.3.3"><h3 data-number="26.3.3" class="anchored" data-anchor-id="bin-probabilities">
 <span class="header-section-number">26.3.3</span> Bin probabilities</h3>
 <p>ALK entries are the probability mass in each bin, computed from <span class="math inline">\(\Psi_{a,t}\)</span>:</p>
-<p><span class="math display">\[\text{ALK}_{a,l,t} = \begin{cases}
+<p><span id="eq-alk"><span class="math display">\[\text{ALK}_{a,l,t} = \begin{cases}
 \Psi_{a,t}(\ell_2) &amp; l = 1 \\
 \Psi_{a,t}(\ell_{l+1}) - \Psi_{a,t}(\ell_l) &amp; 1 &lt; l &lt; n_\text{class} \\
 1 - \Psi_{a,t}(\ell_{n_\text{class}}) &amp; l = n_\text{class}
-\end{cases}\]</span></p>
+\end{cases} \tag{26.10}\]</span></span></p>
 <p>The first bin assumes <span class="math inline">\(\Psi_{a,t}(\ell_1) = 0\)</span>, which holds when <span class="math inline">\(\ell_1\)</span> is at or below the lower truncation point of the size distribution for all ages. The default class vector starts at 0, satisfying this for any realistic growth model. Rows of the ALK (and AWK) sum to one by construction. Both keys are computed by <a href="https://msetool.openmse.com/reference/CalcAgeSizeKey.html" target="_blank" rel="noopener"><code>CalcAgeSizeKey()</code></a> and stored in <code>Stock@Length@ALK</code> and <code>Stock@Weight@AWK</code> respectively.</p>
 </section><section id="converting-size-based-schedules-to-age" class="level3" data-number="26.3.4"><h3 data-number="26.3.4" class="anchored" data-anchor-id="converting-size-based-schedules-to-age">
 <span class="header-section-number">26.3.4</span> Converting size-based schedules to age</h3>
 <p>Any schedule <span class="math inline">\(\phi_l\)</span> defined over size classes (e.g.&nbsp;maturity-at-length, M-at-length, selectivity-at-length) is converted to an age-based schedule by taking the expectation over the ALK (or AWK):</p>
-<p><span class="math display">\[\phi_{a,t} = \sum_{l=1}^{n_\text{class}} \text{ALK}_{a,l,t} \cdot \phi_l\]</span></p>
+<p><span id="eq-size-to-age"><span class="math display">\[\phi_{a,t} = \sum_{l=1}^{n_\text{class}} \text{ALK}_{a,l,t} \cdot \phi_l \tag{26.11}\]</span></span></p>
 <p>This matrix multiplication is applied during <a href="https://msetool.openmse.com/reference/PopulateStock.html" target="_blank" rel="noopener"><code>PopulateStock()</code></a> for all size-based biological schedules.</p>
 </section><section id="converting-age-based-schedules-to-size" class="level3" data-number="26.3.5"><h3 data-number="26.3.5" class="anchored" data-anchor-id="converting-age-based-schedules-to-size">
 <span class="header-section-number">26.3.5</span> Converting age-based schedules to size</h3>
 <p>The reverse operation is needed when age-based schedules must be expressed over size classes, for example when computing catch-at-size. Here the ALK is first column-standardised so that each size class sums to one across ages:</p>
-<p><span class="math display">\[\widetilde{\text{ALK}}_{a,l,t} = \frac{\text{ALK}_{a,l,t}}{\displaystyle\sum_{a'} \text{ALK}_{a',l,t}}\]</span></p>
+<p><span id="eq-alk-normalised"><span class="math display">\[\widetilde{\text{ALK}}_{a,l,t} = \frac{\text{ALK}_{a,l,t}}{\displaystyle\sum_{a'} \text{ALK}_{a',l,t}} \tag{26.12}\]</span></span></p>
 <p>The at-size schedule is then the expectation of the age-based schedule weighted by the relative age composition within each size class:</p>
-<p><span class="math display">\[\phi_{l,t} = \sum_{a} \phi_{a,t} \cdot \widetilde{\text{ALK}}_{a,l,t}\]</span></p>
+<p><span id="eq-age-to-size"><span class="math display">\[\phi_{l,t} = \sum_{a} \phi_{a,t} \cdot \widetilde{\text{ALK}}_{a,l,t} \tag{26.13}\]</span></span></p>
 <p>Because coarse age discretisation can leave some size classes unpopulated in the ALK, if the number of age classes is below a minimum threshold (default 50) both <code>MeanAtAge</code> and the ALK are linearly interpolated to a finer age grid before conversion.</p>
 </section></section><section id="sec-tech-m" class="level2" data-number="26.4"><h2 data-number="26.4" class="anchored" data-anchor-id="sec-tech-m">
 <span class="header-section-number">26.4</span> Natural Mortality</h2>
 <p>Natural mortality-at-age is computed by <a href="https://msetool.openmse.com/reference/PopulateNaturalMortality.html" target="_blank" rel="noopener"><code>PopulateNaturalMortality()</code></a>. All values must be in <strong>per-time-step</strong> units matching <code>Ages@Units</code>. Three model families are available:</p>
-<p><strong>Constant M</strong> (<code>MortalityAtAge</code>): <span class="math display">\[M_{a,t} = M_t\]</span></p>
-<p><strong>Lorenzen M-at-length</strong> (<code>LorenzenMortalityLength</code>, converted to age via ALK): <span class="math display">\[M(\ell) = M_\text{ref} \left(\frac{\ell}{L_\text{ref}}\right)^{c}\]</span></p>
-<p><strong>Lorenzen M-at-weight</strong> (<code>LorenzenMortalityWeight</code>, converted to age via ALK): <span class="math display">\[M(w) = M_\text{ref} \left(\frac{w}{W_\text{ref}}\right)^{c}\]</span></p>
+<p><strong>Constant M</strong> (<code>MortalityAtAge</code>): <span id="eq-m-constant"><span class="math display">\[M_{a,t} = M_t \tag{26.14}\]</span></span></p>
+<p><strong>Lorenzen M-at-length</strong> (<code>LorenzenMortalityLength</code>, converted to age via ALK): <span id="eq-m-lorenzen-length"><span class="math display">\[M(\ell) = M_\text{ref} \left(\frac{\ell}{L_\text{ref}}\right)^{c} \tag{26.15}\]</span></span></p>
+<p><strong>Lorenzen M-at-weight</strong> (<code>LorenzenMortalityWeight</code>, converted to age via ALK): <span id="eq-m-lorenzen-weight"><span class="math display">\[M(w) = M_\text{ref} \left(\frac{w}{W_\text{ref}}\right)^{c} \tag{26.16}\]</span></span></p>
 <p>where <span class="math inline">\(c\)</span> is the allometric exponent (default <span class="math inline">\(-0.288\)</span>, adjustable).</p>
 <p>The Lorenzen models produce age-varying M that declines with body size. Natural mortality is stored in <code>Stock@NaturalMortality@MeanAtAge</code>.</p>
 </section><section id="sec-tech-maturity" class="level2" data-number="26.5"><h2 data-number="26.5" class="anchored" data-anchor-id="sec-tech-maturity">
 <span class="header-section-number">26.5</span> Maturity-at-Age</h2>
 <p>Maturity-at-age is computed by <a href="https://msetool.openmse.com/reference/PopulateMaturity.html" target="_blank" rel="noopener"><code>PopulateMaturity()</code></a>. All three models use a logistic 50/95 parameterisation:</p>
-<p><span class="math display">\[\text{mat}(x) = \frac{1}{1 + \exp\!\left(-\ln(19) \cdot \dfrac{x - x_{50}}{x_{95} - x_{50}}\right)}\]</span></p>
+<p><span id="eq-maturity"><span class="math display">\[\text{mat}(x) = \frac{1}{1 + \exp\!\left(-\ln(19) \cdot \dfrac{x - x_{50}}{x_{95} - x_{50}}\right)} \tag{26.17}\]</span></span></p>
 <p>where <span class="math inline">\(x_{50}\)</span> is the value at 50% maturity and <span class="math inline">\(x_{95} - x_{50}\)</span> is the interval to 95% maturity. Available models via <a href="https://msetool.openmse.com/reference/Maturity-Models.html" target="_blank" rel="noopener"><code>MaturityModels()</code></a>:</p>
 <ul>
 <li>
@@ -627,9 +627,9 @@ window.Quarto = {
 </section></section><section id="sec-tech-fecundity" class="level2" data-number="26.6"><h2 data-number="26.6" class="anchored" data-anchor-id="sec-tech-fecundity">
 <span class="header-section-number">26.6</span> Fecundity-at-Age</h2>
 <p>Fecundity-at-age is computed by <a href="https://msetool.openmse.com/reference/PopulateFecundity.html" target="_blank" rel="noopener"><code>PopulateFecundity()</code></a>. When no model is specified, fecundity defaults to mature body mass:</p>
-<p><span class="math display">\[f_{a,t} = \bar{W}_{a,t} \cdot \text{mat}_{a,t}\]</span></p>
+<p><span id="eq-fecundity-default"><span class="math display">\[f_{a,t} = \bar{W}_{a,t} \cdot \text{mat}_{a,t} \tag{26.18}\]</span></span></p>
 <p>When a model is supplied, fecundity uses the same logistic 50/95 form as maturity but scaled to a maximum fecundity <code>MaxFec</code>:</p>
-<p><span class="math display">\[f(x) = \frac{\texttt{MaxFec}}{1 + \exp\!\left(-\ln(19) \cdot \dfrac{x - x_{50}}{x_{95} - x_{50}}\right)}\]</span></p>
+<p><span id="eq-fecundity-logistic"><span class="math display">\[f(x) = \frac{\texttt{MaxFec}}{1 + \exp\!\left(-\ln(19) \cdot \dfrac{x - x_{50}}{x_{95} - x_{50}}\right)} \tag{26.19}\]</span></span></p>
 <p>Available models via <a href="https://msetool.openmse.com/reference/Fecundity-Models.html" target="_blank" rel="noopener"><code>FecundityModels()</code></a>:</p>
 <ul>
 <li>
@@ -643,18 +643,18 @@ window.Quarto = {
 </section><section id="sec-tech-srr" class="level2" data-number="26.7"><h2 data-number="26.7" class="anchored" data-anchor-id="sec-tech-srr">
 <span class="header-section-number">26.7</span> Stock-Recruitment</h2>
 <p>The stock-recruitment relationship (SRR) defines expected recruitment <span class="math inline">\(R\)</span> as a function of spawning production <span class="math inline">\(S\)</span>. Three models are available:</p>
-<p><strong>Beverton-Holt</strong> (<code>BevertonHolt</code>, parameterised via steepness <span class="math inline">\(h\)</span>, the fraction of unfished recruitment produced at 20% of unfished spawning production): <span class="math display">\[R = \frac{\alpha S}{1 + \beta S}, \quad \alpha = \frac{4h}{(1-h)\,\phi_0}, \quad \beta = \frac{5h-1}{(1-h)\,\phi_0\,R_0}\]</span></p>
-<p><strong>Ricker</strong> (<code>Ricker</code>, parameterised via Ricker steepness <span class="math inline">\(h_R\)</span>, defined analogously but on the Ricker curve): <span class="math display">\[R = \alpha S\, e^{-\beta S}, \quad \alpha = \frac{(5h_R)^{1.25}}{\phi_0}, \quad \beta = \frac{\ln\!\left[(5h_R)^{1.25}\right]}{\phi_0\,R_0}\]</span></p>
-<p><strong>Hockey-stick</strong> (<code>HockeyStick</code>, parameterised via hinge point <span class="math inline">\(\mathtt{Shinge} \in (0, 1]\)</span>, the fraction of unfished spawning production at which recruitment saturates): <span class="math display">\[R = \begin{cases} \dfrac{R_0}{S_\text{hinge}} S &amp; S &lt; S_\text{hinge} \\ R_0 &amp; S \ge S_\text{hinge} \end{cases}\]</span></p>
+<p><strong>Beverton-Holt</strong> (<code>BevertonHolt</code>, parameterised via steepness <span class="math inline">\(h\)</span>, the fraction of unfished recruitment produced at 20% of unfished spawning production): <span id="eq-srr-bh"><span class="math display">\[R = \frac{\alpha S}{1 + \beta S}, \quad \alpha = \frac{4h}{(1-h)\,\phi_0}, \quad \beta = \frac{5h-1}{(1-h)\,\phi_0\,R_0} \tag{26.20}\]</span></span></p>
+<p><strong>Ricker</strong> (<code>Ricker</code>, parameterised via Ricker steepness <span class="math inline">\(h_R\)</span>, defined analogously but on the Ricker curve): <span id="eq-srr-ricker"><span class="math display">\[R = \alpha S\, e^{-\beta S}, \quad \alpha = \frac{(5h_R)^{1.25}}{\phi_0}, \quad \beta = \frac{\ln\!\left[(5h_R)^{1.25}\right]}{\phi_0\,R_0} \tag{26.21}\]</span></span></p>
+<p><strong>Hockey-stick</strong> (<code>HockeyStick</code>, parameterised via hinge point <span class="math inline">\(\mathtt{Shinge} \in (0, 1]\)</span>, the fraction of unfished spawning production at which recruitment saturates): <span id="eq-srr-hs"><span class="math display">\[R = \begin{cases} \dfrac{R_0}{S_\text{hinge}} S &amp; S &lt; S_\text{hinge} \\ R_0 &amp; S \ge S_\text{hinge} \end{cases} \tag{26.22}\]</span></span></p>
 <p>where <span class="math inline">\(\phi_0 = S_0 / R_0\)</span> is the unfished spawning production per recruit and <span class="math inline">\(S_\text{hinge} = S_0 \cdot \mathtt{Shinge}\)</span>.</p>
 <section id="sec-tech-recdevs" class="level3" data-number="26.7.1"><h3 data-number="26.7.1" class="anchored" data-anchor-id="sec-tech-recdevs">
 <span class="header-section-number">26.7.1</span> Recruitment Deviations</h3>
 <p>Realised recruitment in each time step is:</p>
-<p><span class="math display">\[R_t = \bar{R}_t \cdot \delta_t\]</span></p>
+<p><span id="eq-recruitment-dev"><span class="math display">\[R_t = \bar{R}_t \cdot \delta_t \tag{26.23}\]</span></span></p>
 <p>where <span class="math inline">\(\bar{R}_t\)</span> is the expected recruitment from the SRR and <span class="math inline">\(\delta_t\)</span> is a log-normal deviation generated by <a href="https://msetool.openmse.com/reference/GenRecDevs.html" target="_blank" rel="noopener"><code>GenRecDevs()</code></a>. Deviations are drawn from a truncated normal on the log scale:</p>
-<p><span class="math display">\[\log \delta_t \sim \mathcal{N}\!\left(\mu_\delta,\; \sigma_\delta\right), \quad \mu_\delta = -\tfrac{1}{2}\sigma_\delta^2 \cdot \frac{1-\rho}{\sqrt{1-\rho^2}}\]</span></p>
+<p><span id="eq-recdev-dist"><span class="math display">\[\log \delta_t \sim \mathcal{N}\!\left(\mu_\delta,\; \sigma_\delta\right), \quad \mu_\delta = -\tfrac{1}{2}\sigma_\delta^2 \cdot \frac{1-\rho}{\sqrt{1-\rho^2}} \tag{26.24}\]</span></span></p>
 <p>where <span class="math inline">\(\sigma_\delta\)</span> is <code>SD(SRR)</code>, <span class="math inline">\(\rho\)</span> is the autocorrelation coefficient <code>AC(SRR)</code>, and the mean adjustment <span class="math inline">\(\mu_\delta\)</span> provides lognormal bias-correction under autocorrelation. Autocorrelation is applied as a first-order process:</p>
-<p><span class="math display">\[\log\delta_t = \rho\,\log\delta_{t-1} + \epsilon_t\sqrt{1-\rho^2}, \quad \epsilon_t \sim \mathcal{N}(\mu_\delta, \sigma_\delta)\]</span></p>
+<p><span id="eq-recdev-ar1"><span class="math display">\[\log\delta_t = \rho\,\log\delta_{t-1} + \epsilon_t\sqrt{1-\rho^2}, \quad \epsilon_t \sim \mathcal{N}(\mu_\delta, \sigma_\delta) \tag{26.25}\]</span></span></p>
 <p>Deviations are truncated at <span class="math inline">\(\mu_\delta \pm\,\mathtt{TruncSD} \times \sigma_\delta\)</span> (default <span class="math inline">\(\mathtt{TruncSD} = 3\)</span>) to prevent extreme recruitment events. Separate deviation arrays are generated for the initial age classes (<code>RecDevInit</code>), historical years (<code>RecDevHist</code>), and projection years (<code>RecDevProj</code>). Any of these arrays can be supplied directly by the analyst instead of being generated stochastically.</p>
 <p>For multi-stock operating models, <a href="https://msetool.openmse.com/reference/GenMultiStockRecDevs.html" target="_blank" rel="noopener"><code>GenMultiStockRecDevs()</code></a> is used to generate projection deviations with correlated deviations drawn from a multivariate AR(1) process, preserving cross-stock covariance estimated from the historical deviations.</p>
 

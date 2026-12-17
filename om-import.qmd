@@ -61,7 +61,7 @@ The `OM` is constructed so that its historical dynamics (@sec-tech-historical) r
 
 - **Biology:** the natural mortality, weight, maturity, and fecundity at age are taken from the assessment, by year where the assessment estimates them by year.
 - **Fleets:** each fleet's apical fishing mortality becomes the fleet's historical `Effort`, with `Catchability@Efficiency = 1`, and its fishing mortality at age relative to the apical value becomes the fleet's `Selectivity`. Years with no fishing use the selectivity of the closest year with fishing.
-- **Initial numbers-at-age:** the numbers-at-age in the first historical year, relative to the unfished equilibrium numbers-at-age, are stored in `SRR@RecDevInit`.
+- **Initial numbers-at-age:** the numbers-at-age in the first historical year, relative to the unfished equilibrium numbers-at-age, are stored in `SRR@RecDevInit`. When the assessment separates the initial recruitment deviations from the remaining depletion (e.g. SS3 and BAM), `SRR@RecDevInit` contains the deviations only and the remaining depletion at age is stored separately (@sec-tech-historical-init).
 - **Recruitment:** the historical recruitment deviations (`SRR@RecDevHist`) are the ratio of the assessment recruitment to the recruitment predicted by the stock-recruitment relationship from the spawning output.
 - **Stock-recruitment relationship:** the assessment relationship is used, with the recruitment deviation standard deviation and autocorrelation for the projections taken from the assessment or calculated from the historical deviations (@sec-tech-recdevs).
 

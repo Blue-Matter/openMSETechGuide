@@ -24,7 +24,7 @@ The rest of this chapter describes processes that are identical across all three
 
 `Interval(OM)` sets how often an MP is run:
 
-$$\text{ManagementYears} = \{ Y_1, Y_{1+\text{Interval}}, Y_{1+2\cdot\text{Interval}}, \ldots \}$$
+$$\text{ManagementYears} = \{ Y_1, Y_{1+\text{Interval}}, Y_{1+2\cdot\text{Interval}}, \ldots \}$$ {#eq-adv-management-years}
 
 In a non-management year, the previous year's `Advice` is used.
 
@@ -32,7 +32,7 @@ In a non-management year, the previous year's `Advice` is used.
 
 `MPStartYear(OM)` sets the first calendar year in which MPs are applied. Projection years before `MPStartYear` are interim years: the MP is not called, and the TAC or effort in each interim year is taken from the `InterimAdvice(OM)` data frame. Each row gives the `Mean` TAC or effort for a year, complex, fleet (or a complex total, split among fleets by `FleetAllocation` or `EffortAllocation`), and type (`"TAC"` or `"Effort"`). With a `CV` greater than 0, the value in each simulation is:
 
-$$x_s = \text{Mean} \cdot \exp\!\left(\sigma z_s - \tfrac{1}{2}\sigma^2\right), \qquad \sigma = \sqrt{\log(1 + \text{CV}^2)}, \qquad z_s \sim \mathcal{N}(0, 1)$$
+$$x_s = \text{Mean} \cdot \exp\!\left(\sigma z_s - \tfrac{1}{2}\sigma^2\right), \qquad \sigma = \sqrt{\log(1 + \text{CV}^2)}, \qquad z_s \sim \mathcal{N}(0, 1)$$ {#eq-adv-interim}
 
 with one deviate $z_s$ for each simulation, calendar year, complex, type, and fleet, truncated so that $x_s$ does not exceed `Max` when it is supplied. Interim values represent realised catch or effort, so implementation error (@sec-tech-advice-imperror) is not applied to them. The management interval starts from `MPStartYear`. See [`InterimAdvice()`](https://msetool.openmse.com/reference/InterimAdvice.html) for the full set of columns.
 
@@ -40,7 +40,7 @@ with one deviate $z_s$ for each simulation, calendar year, complex, type, and fl
 
 The `Data` object an MP receives is not necessarily built from the most recently completed year. 
 
-$$\text{DataYear} = \text{YearsAll}\bigl[\,n_{\text{Years}} - \text{DataLag} \times \text{Seasons}\,\bigr]$$
+$$\text{DataYear} = \text{YearsAll}\bigl[\,n_{\text{Years}} - \text{DataLag} \times \text{Seasons}\,\bigr]$$ {#eq-adv-data-year}
 
 where `DataLag` (`OM@DataLag`) is in whole years and `Seasons` is the number of within-year time steps. [`DataTrim()`](https://msetool.openmse.com/reference/DataTrim.html) truncates the simulated `Data` object to this year before the MP sees it, reflecting reporting/processing delays between when data are collected and when they are available to inform management.
 
@@ -84,11 +84,11 @@ With the cap $B_{\text{cap}} = \text{BagLimit}$ for `"boat"` and $\text{BagLimit
 
 $$
 \mathbb{E}[\min(X, B_{\text{cap}})] = \sum_{x=0}^{\lfloor B_{\text{cap}} \rfloor - 1} \Pr(X > x) \;+\; \bigl(B_{\text{cap}} - \lfloor B_{\text{cap}} \rfloor\bigr) \Pr\bigl(X > \lfloor B_{\text{cap}} \rfloor\bigr)
-$$
+$$ {#eq-adv-bag-expected}
 
 The realised fraction of unconstrained catch that is retained is then
 
-$$\zeta_f = \min\!\left(\frac{\mathbb{E}[\min(X, B_{\text{cap}})]}{\mu_f},\; 1\right)$$
+$$\zeta_f = \min\!\left(\frac{\mathbb{E}[\min(X, B_{\text{cap}})]}{\mu_f},\; 1\right)$$ {#eq-adv-bag-fraction}
 
 The fleet/stock's retention-at-age and retention-at-length arrays are then scaled by $\zeta_f$ for the current year, proportionally reducing landings while preserving the age/size shape of retention. $\zeta_f$ is recomputed every year the bag limit is active (even if the `BagLimit` value itself is unchanged), because $\mu_f$ moves with current stock abundance under a fixed regulation.
 
@@ -96,7 +96,7 @@ The fleet/stock's retention-at-age and retention-at-length arrays are then scale
 
 Effort is capped so that the total retained catch does not exceed the allowance implied by the bag limit, and no excess catch is discarded. In this mode, the model finds effort $E_f \leq E_f^{\text{curr}}$ (the effort already resolved by the TAC/Effort steps above) such that
 
-$$\text{RetainedNumbers}_f(E_f) = B_{\text{cap}} \times T_f(E_f^{\text{curr}})$$
+$$\text{RetainedNumbers}_f(E_f) = B_{\text{cap}} \times T_f(E_f^{\text{curr}})$$ {#eq-adv-bag-stop}
 
 This covers a bag limit set on a single stock's own `Advice` object. Pooling a bag limit across several stocks for one fleet ([`AggregateBagLimit()`](https://msetool.openmse.com/reference/AggregateBagLimit.html), `mmp`-class MPs only) is described in @sec-tech-stock-targeting.
 
@@ -104,7 +104,7 @@ This covers a bag limit set on a single stock's own `Advice` object. Pooling a b
 
 Implementation error is set by the `TAC` and `Effort` slots of the `Imp` object for each complex and fleet (@sec-primaryobjects). Each is an `ImpSlot()` with a `Mean` and `SD` for each simulation. Unless the errors are supplied directly in `Error`, the error in year $t$ of simulation $s$ is drawn from a lognormal distribution with arithmetic mean $\mu_s$ (`Mean`) and standard deviation $\sigma_s$ (`SD`):
 
-$$\varepsilon_{s,t} \sim \text{LogNormal}\!\left(\log \mu_s - \tfrac{1}{2}\tilde\sigma_s^2,\; \tilde\sigma_s\right), \qquad \tilde\sigma_s = \sqrt{\log\!\left(1 + \sigma_s^2 / \mu_s^2\right)}$$
+$$\varepsilon_{s,t} \sim \text{LogNormal}\!\left(\log \mu_s - \tfrac{1}{2}\tilde\sigma_s^2,\; \tilde\sigma_s\right), \qquad \tilde\sigma_s = \sqrt{\log\!\left(1 + \sigma_s^2 / \mu_s^2\right)}$$ {#eq-adv-imp-error}
 
 independently for each year. The advised TAC or effort is multiplied by $\varepsilon_{s,t}$ before effort is solved for or applied, so `Mean` above 1 gives systematic overage and below 1 underage. With `SD = 0`, the advice is scaled by `Mean` in every year. Without an `Imp` object, `Mean = 1` and `SD = 0`, and advice is implemented exactly.
 

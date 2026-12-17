@@ -525,8 +525,8 @@ window.Quarto = {
 <section id="sec-tech-advice-singlestock-solve" class="level2" data-number="33.1"><h2 data-number="33.1" class="anchored" data-anchor-id="sec-tech-advice-singlestock-solve">
 <span class="header-section-number">33.1</span> Solving for Effort</h2>
 <p>The fleet’s effort <span class="math inline">\(E\)</span> is found so that its catch equals the TAC:</p>
-<p><span class="math display">\[C(E) = \text{TAC}\]</span></p>
-<p>where <span class="math inline">\(C(E)\)</span> is the fleet’s catch from the Baranov catch equation (<a href="tech-historical.html#sec-tech-historical-catch" class="quarto-xref"><span>Section 29.8</span></a>), in the units and catch type of the TAC. The equation is solved numerically on the log scale of effort.</p>
+<p><span id="eq-adv-tac-single"><span class="math display">\[C(E) = \text{TAC} \tag{33.1}\]</span></span></p>
+<p>where <span class="math inline">\(C(E)\)</span> is the fleet’s catch from the Baranov catch equation (<a href="tech-historical.html#eq-hist-catch-retained" class="quarto-xref">Equation&nbsp;<span>29.18</span></a> and <a href="tech-historical.html#eq-hist-catch-discard" class="quarto-xref">Equation&nbsp;<span>29.19</span></a>), in the units and catch type of the TAC. The equation is solved numerically on the log scale of effort.</p>
 <p>Effort is bounded above by the fleet’s effort ceiling: its maximum effort (<code>Effort@Maximum</code>) where one is set, the effort at which the fishing mortality cap (<code>OM@maxF</code>) is reached otherwise, and never more than any effort advice for the fleet (<a href="tech-advice-implementation.html#sec-tech-advice-resolve" class="quarto-xref"><span>Section 32.4</span></a>). If the TAC cannot be caught at the ceiling, for example because the stock is too depleted to support the requested catch, the fleet fishes at its ceiling and the TAC is not caught.</p>
 
 

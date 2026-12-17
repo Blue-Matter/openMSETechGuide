@@ -719,7 +719,7 @@ window.Quarto = {
 </section><section id="mean-generation-time" class="level2" data-number="24.4"><h2 data-number="24.4" class="anchored" data-anchor-id="mean-generation-time">
 <span class="header-section-number">24.4</span> Mean Generation Time</h2>
 <p>The mean generation time (MGT) is the mean age of a mature female in the population at unfished equilibrium:</p>
-<p><span class="math display">\[\text{MGT} = \frac{\sum_a a \cdot l_a \cdot m_a}{\sum_a l_a \cdot m_a}\]</span></p>
+<p><span id="eq-concept-mgt"><span class="math display">\[\text{MGT} = \frac{\sum_a a \cdot l_a \cdot m_a}{\sum_a l_a \cdot m_a} \tag{24.1}\]</span></span></p>
 <p>where <span class="math inline">\(l_a\)</span> is survivorship to age <span class="math inline">\(a\)</span> under natural mortality only and <span class="math inline">\(m_a\)</span> is maturity-at-age. MGT is used as the time unit for the <span class="math inline">\(B_\text{Low}\)</span> calculation below. It is calculated automatically during <a href="https://msetool.openmse.com/reference/Simulate.html" target="_blank" rel="noopener"><code>Simulate()</code></a>, and can be recalculated at any time using <a href="https://msetool.openmse.com/reference/CalcMGT.html" target="_blank" rel="noopener"><code>CalcMGT()</code></a>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">CalcMGT</span><span class="op">(</span><span class="va">Hist</span><span class="op">)</span></span>

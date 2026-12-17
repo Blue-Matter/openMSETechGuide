@@ -618,7 +618,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>
 <strong>Fleets:</strong> each fleet’s apical fishing mortality becomes the fleet’s historical <code>Effort</code>, with <code>Catchability@Efficiency = 1</code>, and its fishing mortality at age relative to the apical value becomes the fleet’s <code>Selectivity</code>. Years with no fishing use the selectivity of the closest year with fishing.</li>
 <li>
-<strong>Initial numbers-at-age:</strong> the numbers-at-age in the first historical year, relative to the unfished equilibrium numbers-at-age, are stored in <code>SRR@RecDevInit</code>.</li>
+<strong>Initial numbers-at-age:</strong> the numbers-at-age in the first historical year, relative to the unfished equilibrium numbers-at-age, are stored in <code>SRR@RecDevInit</code>. When the assessment separates the initial recruitment deviations from the remaining depletion (e.g.&nbsp;SS3 and BAM), <code>SRR@RecDevInit</code> contains the deviations only and the remaining depletion at age is stored separately (<a href="tech-historical.html#sec-tech-historical-init" class="quarto-xref"><span>Section 29.1</span></a>).</li>
 <li>
 <strong>Recruitment:</strong> the historical recruitment deviations (<code>SRR@RecDevHist</code>) are the ratio of the assessment recruitment to the recruitment predicted by the stock-recruitment relationship from the spawning output.</li>
 <li>

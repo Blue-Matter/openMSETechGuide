@@ -122,7 +122,7 @@ For seasonal models, the effort pattern from the last complete historical year (
 
 The mean generation time (MGT) is the mean age of a mature female in the population at unfished equilibrium:
 
-$$\text{MGT} = \frac{\sum_a a \cdot l_a \cdot m_a}{\sum_a l_a \cdot m_a}$$
+$$\text{MGT} = \frac{\sum_a a \cdot l_a \cdot m_a}{\sum_a l_a \cdot m_a}$$ {#eq-concept-mgt}
 
 where $l_a$ is survivorship to age $a$ under natural mortality only and $m_a$ is maturity-at-age. MGT is used as the time unit for the $B_\text{Low}$ calculation below. It is calculated automatically during [`Simulate()`](https://msetool.openmse.com/reference/Simulate.html), and can be recalculated at any time using [`CalcMGT()`](https://msetool.openmse.com/reference/CalcMGT.html):
 

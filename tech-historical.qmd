@@ -12,13 +12,18 @@ The simulation index is omitted from equations below; all calculations are perfo
 
 ## Initial Conditions {#sec-tech-historical-init}
 
-The population at the first historical time step is constructed from the equilibrium unfished numbers-at-age (see @sec-tech-unfished) scaled by recruitment deviations:
+The population at the first historical time step is constructed from the equilibrium unfished numbers-at-age (see @sec-tech-unfished) multiplied by recruitment deviations and an age-specific initial depletion:
 
-$$N_{a,k,1} = N^0_{a,k,1} \cdot \delta_a$$
+$$N_{a,k,1} = N^0_{a,k,1} \cdot \delta_a \cdot d^{\text{init}}_a$$ {#eq-hist-init}
 
-where $N^0_{a,k,1}$ is the equilibrium unfished number in area $k$ at age $a$ (see @sec-tech-unfished-spatial), and $\delta_a$ is the recruitment deviation for the cohort that would have been age $a$ at time step 1. For all age classes except the first, $\delta_a$ is drawn from `SRR@RecDevInit`. The deviation for the first age class is taken from the first time step of `SRR@RecDevHist`, which contains log-normal recruitment deviations for all historical time steps.
+where $N^0_{a,k,1}$ is the equilibrium unfished number in area $k$ at age $a$ (see @sec-tech-unfished-spatial), and $\delta_a$ is the recruitment deviation for the cohort that would have been age $a$ at time step 1, and $d^{\text{init}}_a$ is the depletion of age $a$ that is not explained by recruitment deviations (e.g. from fishing before the first historical year). For all age classes except the first, $\delta_a$ is drawn from `SRR@RecDevInit`. The deviation for the first age class is taken from the first time step of `SRR@RecDevHist`, which contains log-normal recruitment deviations for all historical time steps.
 
-If the operating model specifies an initial depletion (`Depletion@Initial`), the initial numbers are rescaled so that total biomass or spawning biomass matches the target fraction of $B_0$ or $\mathit{SB}_0$.
+$d^{\text{init}}_a$ is stored in `Depletion@Misc$InitialAtAge`. It is set when an assessment is imported (@sec-om-import) and the assessment separates the initial recruitment deviations from the remaining depletion of the initial numbers-at-age. It is 1 for the first age class, and 1 for all ages when `InitialAtAge` is not present.
+
+If the operating model specifies an initial depletion (`Depletion@Initial`) less than 1, the initial numbers are calculated so that total biomass or spawning biomass (`Depletion@Reference`) matches the target fraction of $B_0$ or $\mathit{SB}_0$. The method depends on whether the initial age structure is known:
+
+- **`InitialAtAge` present:** $N_{a,k,1}$ from @eq-hist-init is multiplied by the same factor for all ages and areas, which preserves the age structure.
+- **`InitialAtAge` not present:** the population starts from a fished equilibrium. $N^0_{a,k,1}$ in @eq-hist-init is replaced by the equilibrium numbers-at-age under constant fishing, with recruitment from the stock-recruitment relationship and the biology and relative fishing pattern of the first historical year (or the first year with fishing effort, if there is none in the first year). The level of fishing mortality is the value for which the initial numbers, after the recruitment deviations are applied, match the target depletion.
 
 ## Spatial Distribution of Effort {#sec-tech-historical-effort}
 
@@ -32,21 +37,21 @@ The base measure $w_{f,k}$ sets how effort in an area becomes fishing mortality.
 
 The value of the exploitable biomass of stock $\text{st}$ to fleet $f$ in area $k$ is:
 
-$$b_{\text{st},f,k,t} = q_{\text{st},f,t} \sum_a N_{a,k,t}\, v_{a,f,k,t} \left[ r_{a,f,k,t}\, \bar{W}^{\text{ret}}_{a,f,t} + \nu_{f,t} \left(1 - r_{a,f,k,t}\right) \bar{W}^{\text{sel}}_{a,f,t} \right]$$
+$$b_{\text{st},f,k,t} = q_{\text{st},f,t} \sum_a N_{a,k,t}\, v_{a,f,k,t} \left[ r_{a,f,k,t}\, \bar{W}^{\text{ret}}_{a,f,t} + \nu_{f,t} \left(1 - r_{a,f,k,t}\right) \bar{W}^{\text{sel}}_{a,f,t} \right]$$ {#eq-hist-exploitable}
 
 where $v_{a,f,k,t}$ is selectivity, $r_{a,f,k,t}$ is retention, $\bar{W}^{\text{ret}}$ and $\bar{W}^{\text{sel}}$ are the fleet's retained and selected weights-at-age, and $\nu_{f,t}$ is `Effort@ReleaseValue`, the value of released catch relative to retained catch (default 0). A fleet with $b = 0$ in every area, such as a catch-and-release fleet with $\omega = 0$, uses $\omega = 1$. Stock-fleet-area combinations with `Closure = 0` have $b = 0$.
 
 Fishing progressively depletes local biomass within a time step. The mean fraction of biomass available over the time step under fishing mortality $F$ is:
 
-$$h(F) = \frac{1 - \exp(-F)}{F}$$
+$$h(F) = \frac{1 - \exp(-F)}{F}$$ {#eq-hist-depletion-fraction}
 
 The expected catch rate per unit of effort intensity is:
 
-$$u_{f,k,t} = \frac{1}{w_{f,k}} \sum_\text{st} b_{\text{st},f,k,t}\, h\!\left(F_{\text{st},k,t}\right)$$
+$$u_{f,k,t} = \frac{1}{w_{f,k}} \sum_\text{st} b_{\text{st},f,k,t}\, h\!\left(F_{\text{st},k,t}\right)$$ {#eq-hist-catch-rate}
 
 where $F_{\text{st},k,t}$ is the total apical fishing mortality on stock $\text{st}$ in area $k$ from all fleets in the same time step, capped at $F_{\max}$:
 
-$$F_{\text{st},k,t} = \min\!\left( \sum_{f'} \frac{q_{\text{st},f',t}\, E_{f',t}\, \tau_{\text{st},f',t}\, D_{f',k,t}}{w_{f',k}},\; F_{\max} \right)$$
+$$F_{\text{st},k,t} = \min\!\left( \sum_{f'} \frac{q_{\text{st},f',t}\, E_{f',t}\, \tau_{\text{st},f',t}\, D_{f',k,t}}{w_{f',k}},\; F_{\max} \right)$$ {#eq-hist-f-total}
 
 with $\tau$ the stock-targeting multiplier (@sec-tech-stock-targeting).
 
@@ -54,7 +59,7 @@ with $\tau$ the stock-targeting multiplier (@sec-tech-stock-targeting).
 
 Effort is allocated as:
 
-$$D_{f,k,t} = \frac{w_{f,k}\, u_{f,k,t}^{\lambda_{f,t}}}{\sum_{k'} w_{f,k'}\, u_{f,k',t}^{\lambda_{f,t}}}$$
+$$D_{f,k,t} = \frac{w_{f,k}\, u_{f,k,t}^{\lambda_{f,t}}}{\sum_{k'} w_{f,k'}\, u_{f,k',t}^{\lambda_{f,t}}}$$ {#eq-hist-effort-dist}
 
 where $\lambda_{f,t} \geq 0$ is `Effort@Targeting`, the elasticity of effort intensity with respect to catch rate:
 
@@ -78,7 +83,7 @@ The catch rate signal is based on the exploitable biomass, which assumes that th
 
 Area-specific fishing mortality-at-age for each fleet is:
 
-$$F^{\text{int}}_{a,\text{st},f,k,t} = \frac{q_{\text{st},f,t}\, E_{f,t}\, \tau_{\text{st},f,t}\, D_{f,k,t}}{w_{f,k}}\, \kappa_{\text{st},k,t}\, v_{a,f,k,t}$$
+$$F^{\text{int}}_{a,\text{st},f,k,t} = \frac{q_{\text{st},f,t}\, E_{f,t}\, \tau_{\text{st},f,t}\, D_{f,k,t}}{w_{f,k}}\, \kappa_{\text{st},k,t}\, v_{a,f,k,t}$$ {#eq-hist-f}
 
 where $w_{f,k} = A_k$ for density-mode fleets (`Effort@Mode = "Density"`) and $w_{f,k} = 1$ for biomass-mode fleets (`Effort@Mode = "Biomass"`), and $\tau$ is the stock-targeting multiplier (@sec-tech-stock-targeting). $F_{\max}$ (`OM@maxF`) caps the total apical fishing mortality on each stock in each area: when the sum over fleets of $q\,E\,\tau\,D/w$ exceeds $F_{\max}$, every fleet's value in that area is scaled by $\kappa_{\text{st},k,t} = F_{\max} / \sum_f q\,E\,\tau\,D/w$, and the realised effort is back-calculated; otherwise $\kappa = 1$. Three mortality components are derived per fleet:
 
@@ -90,11 +95,11 @@ where $m_{a,f,k,t}$ is discard mortality-at-age (see @sec-tech-fleet-schedules).
 
 Total mortality combining natural and fishing mortality is:
 
-$$Z_{a,k,t} = M_{a,t} + \sum_f F^{\text{dead}}_{a,f,k,t}$$
+$$Z_{a,k,t} = M_{a,t} + \sum_f F^{\text{dead}}_{a,f,k,t}$$ {#eq-hist-z}
 
 The apical value for each fleet is computed by first taking the numbers-weighted average of F across areas at each age, then taking the maximum over ages:
 
-$$F^{\text{apical}}_{f,t} = \max_a \left( \sum_k \frac{N_{a,k,t}}{\sum_{k'} N_{a,k',t}} F^{\text{dead}}_{a,f,k,t} \right)$$
+$$F^{\text{apical}}_{f,t} = \max_a \left( \sum_k \frac{N_{a,k,t}}{\sum_{k'} N_{a,k',t}} F^{\text{dead}}_{a,f,k,t} \right)$$ {#eq-hist-f-apical}
 
 Dead discard mortality is not stored directly as it can be derived as `FDead - FRetain`.
 
@@ -102,11 +107,11 @@ Dead discard mortality is not stored directly as it can be derived as `FDead - F
 
 Numbers at the time of spawning account for mortality up to fraction $\omega$ through the time step:
 
-$$N^{\text{SP}}_{a,k,t} = N_{a,k,t}\,\exp(-Z_{a,k,t}\,\omega)$$
+$$N^{\text{SP}}_{a,k,t} = N_{a,k,t}\,\exp(-Z_{a,k,t}\,\omega)$$ {#eq-hist-n-spawn}
 
 Spawning biomass and production are summed over ages and areas:
 
-$$\mathit{SB}_t = \sum_a \sum_k N^{\text{SP}}_{a,k,t}\,\bar{W}_{a,t}\,\text{mat}_{a,t}, \qquad \mathit{SP}_t = \sum_a \sum_k N^{\text{SP}}_{a,k,t}\,f_{a,t}$$
+$$\mathit{SB}_t = \sum_a \sum_k N^{\text{SP}}_{a,k,t}\,\bar{W}_{a,t}\,\text{mat}_{a,t}, \qquad \mathit{SP}_t = \sum_a \sum_k N^{\text{SP}}_{a,k,t}\,f_{a,t}$$ {#eq-hist-sb-sp}
 
 where $\text{mat}_{a,t}$ is maturity-at-age and $f_{a,t}$ is fecundity-at-age. For multi-stock models with `SRR@SPFrom` set, a stock's spawning production is replaced by that of the named source stock before recruitment is calculated.
 
@@ -114,7 +119,7 @@ where $\text{mat}_{a,t}$ is maturity-at-age and $f_{a,t}$ is fecundity-at-age. F
 
 Expected recruitment is determined by the stock-recruitment relationship (see @sec-tech-srr) evaluated at $\mathit{SP}_t$, then multiplied by a log-normal recruitment deviation $\delta_t$:
 
-$$R_t = \text{SRR}(\mathit{SP}_t)\,\cdot\,\delta_t$$
+$$R_t = \text{SRR}(\mathit{SP}_t)\,\cdot\,\delta_t$$ {#eq-hist-recruitment}
 
 Recruits enter the model at the first age class (`Ages@Classes[1]`). If `Ages@Classes[1] == 0`, recruitment occurs in the same time step as spawning; otherwise recruits appear after a lag of `Ages@Classes[1] × OM@Seasons` time steps. Recruits are distributed across areas according to the unfished spatial distribution for the first age class (`Spatial@UnfishedDist`).
 
@@ -122,15 +127,15 @@ Recruits enter the model at the first age class (`Ages@Classes[1]`). If `Ages@Cl
 
 Numbers at the next time step are computed by applying total mortality and semelparous post-spawn mortality, then ageing:
 
-$$N_{a+1,k,t+1} = N_{a,k,t}\,\exp(-Z_{a,k,t})\,(1 - \xi_{a,t}), \quad a < n_\text{age}$$
+$$N_{a+1,k,t+1} = N_{a,k,t}\,\exp(-Z_{a,k,t})\,(1 - \xi_{a,t}), \quad a < n_\text{age}$$ {#eq-hist-number-next}
 
 where $\xi_{a,t}$ is semelparous mortality (zero for iteroparous species). The plus group accumulates survivors:
 
-$$N_{n_\text{age},k,t+1} \mathrel{+}= N_{n_\text{age},k,t}\,\exp(-Z_{n_\text{age},k,t})\,(1 - \xi_{n_\text{age},t})$$
+$$N_{n_\text{age},k,t+1} \mathrel{+}= N_{n_\text{age},k,t}\,\exp(-Z_{n_\text{age},k,t})\,(1 - \xi_{n_\text{age},t})$$ {#eq-hist-plusgroup}
 
 After survival and ageing, fish move among areas according to the movement matrix $\mathbf{X}_{a,t}$, where $X_{k,k',a,t}$ is the probability of moving from area $k$ to area $k'$:
 
-$$N_{a,k',t+1} = \sum_k N_{a,k,t+1}\, X_{k,k',a,t}$$
+$$N_{a,k',t+1} = \sum_k N_{a,k,t+1}\, X_{k,k',a,t}$$ {#eq-hist-movement}
 
 ## Movement Matrix Derivation {#sec-tech-movement-derivation}
 
@@ -140,13 +145,13 @@ The movement matrix $\mathbf{X}_{a,t}$ is derived from user-supplied targets for
 
 For a two-area model with staying probabilities $p_1$ and $p_2$ on the diagonal, the off-diagonal elements are $1 - p_1$ and $1 - p_2$. The staying probability for area 2 is solved analytically from the target $d_1$ and the supplied $p_1$:
 
-$$p_2 = 1 - \frac{d_1 (1 - p_1)}{1 - d_1}$$
+$$p_2 = 1 - \frac{d_1 (1 - p_1)}{1 - d_1}$$ {#eq-move-two-area}
 
 ### Multi-area models
 
 For three or more areas, a closed-form solution does not generally exist. The matrix is instead fitted by minimising a penalty function that penalises deviations from both targets. Off-diagonal movement probabilities are parameterised using the user-supplied relative movement weights (`FracOther`), normalised within each row, and scaled by $1 - p_k$. The penalty function is:
 
-$$\mathcal{L} = \sum_k \left[\frac{\log(\hat{d}_k / d_k)^2}{2\,\sigma_d^2}\right] + \sum_k \left[\frac{(\text{logit}(\hat{p}_k) - \text{logit}(p_k))^2}{2\,\sigma_p^2}\right]$$
+$$\mathcal{L} = \sum_k \left[\frac{\log(\hat{d}_k / d_k)^2}{2\,\sigma_d^2}\right] + \sum_k \left[\frac{(\text{logit}(\hat{p}_k) - \text{logit}(p_k))^2}{2\,\sigma_p^2}\right]$$ {#eq-move-penalty}
 
 where $\hat{d}_k$ is the asymptotic distribution implied by the optimised matrix, $\hat{p}_k$ is the optimised diagonal element, and $\sigma_d$ (`CVDist`, default 0.1) and $\sigma_p$ (`CVStay`, default 1) control the relative weight on each target. Smaller $\sigma_d$ enforces a tighter fit to the distribution target; smaller $\sigma_p$ enforces a tighter fit to the staying probability target. When `FracOther` strongly constrains the direction of movement it may be impossible to satisfy both targets simultaneously, and these parameters determine which takes priority.
 
@@ -156,21 +161,21 @@ The optimisation is performed independently for each simulation, age class, and 
 
 Catch-at-age (in numbers) is calculated using the Baranov catch equation, apportioning total deaths among fleets:
 
-$$C^{\text{ret}}_{a,f,k,t} = N_{a,k,t}\,(1 - \exp(-Z_{a,k,t}))\cdot\frac{F^{\text{ret}}_{a,f,k,t}}{Z_{a,k,t}}$$
+$$C^{\text{ret}}_{a,f,k,t} = N_{a,k,t}\,(1 - \exp(-Z_{a,k,t}))\cdot\frac{F^{\text{ret}}_{a,f,k,t}}{Z_{a,k,t}}$$ {#eq-hist-catch-retained}
 
-$$C^{\text{dis}}_{a,f,k,t} = N_{a,k,t}\,(1 - \exp(-Z_{a,k,t}))\cdot\frac{F^{\text{dis}}_{a,f,k,t}}{Z_{a,k,t}}$$
+$$C^{\text{dis}}_{a,f,k,t} = N_{a,k,t}\,(1 - \exp(-Z_{a,k,t}))\cdot\frac{F^{\text{dis}}_{a,f,k,t}}{Z_{a,k,t}}$$ {#eq-hist-catch-discard}
 
 Discards are always dead discards: fish released alive are not included in $C^{\text{dis}}$, because $F^{\text{dis}}$ includes discard mortality. Biomass landings and discards are obtained by multiplying by fleet-specific weight-at-age and summing over ages and areas:
 
-$$\text{Landings}_{f,t} = \sum_a \sum_k C^{\text{ret}}_{a,f,k,t}\,\bar{W}_{a,f,t}$$
+$$\text{Landings}_{f,t} = \sum_a \sum_k C^{\text{ret}}_{a,f,k,t}\,\bar{W}_{a,f,t}$$ {#eq-hist-landings}
 
-$$\text{Discards}_{f,t} = \sum_a \sum_k C^{\text{dis}}_{a,f,k,t}\,\bar{W}_{a,f,t}$$
+$$\text{Discards}_{f,t} = \sum_a \sum_k C^{\text{dis}}_{a,f,k,t}\,\bar{W}_{a,f,t}$$ {#eq-hist-discards}
 
 Landings-at-length and discards-at-length (in numbers) are also computed for each fleet. Let $K_{a,l,f,t}$ be the conditional age-length key: the population age-length key reweighted within each age class by size-specific selectivity for fleet $f$, so that $K_{a,l,f,t}$ gives the probability of a fish of age $a$ being of length $l$ given that it was captured by fleet $f$. Landings-at-length and discards-at-length are then:
 
-$$L_{l,f,t} = \sum_a \sum_k K_{a,l,f,t}\, C^{\text{ret}}_{a,f,k,t}$$
+$$L_{l,f,t} = \sum_a \sum_k K_{a,l,f,t}\, C^{\text{ret}}_{a,f,k,t}$$ {#eq-hist-landings-size}
 
-$$D_{l,f,t} = \sum_a \sum_k K_{a,l,f,t}\, C^{\text{dis}}_{a,f,k,t}$$
+$$D_{l,f,t} = \sum_a \sum_k K_{a,l,f,t}\, C^{\text{dis}}_{a,f,k,t}$$ {#eq-hist-discards-size}
 
 If an age-weight key is available instead of an age-length key, the same approach is applied to give catch-at-weight. Results are stored in `Hist@LandingsAtSize` and `Hist@DiscardsAtSize` as nested lists (by stock, then fleet), each array with dimensions `Sim × Class × Year × Area`. 
 

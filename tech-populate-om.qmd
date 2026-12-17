@@ -70,13 +70,13 @@ Model parameters are often specified as distributions rather than fixed values. 
 
 A common pattern is a uniform distribution bounded by a minimum and maximum value, from which $n_\text{sim}$ draws are taken:
 
-$$\theta_s \sim \text{Uniform}(\theta_\text{min},\; \theta_\text{max}), \quad s = 1, \ldots, n_\text{sim}$$
+$$\theta_s \sim \text{Uniform}(\theta_\text{min},\; \theta_\text{max}), \quad s = 1, \ldots, n_\text{sim}$$ {#eq-pop-uniform}
 
 When a parameter is fixed (i.e. $\theta_\text{min} = \theta_\text{max}$), all simulations share the same value. 
 
 Some parameters are instead specified with a mean and coefficient of variation (CV), in which case draws are taken from a log-normal distribution:
 
-$$\theta_s \sim \text{LogNormal}\!\left(\log(\bar\theta) - \tfrac{1}{2}\sigma^2,\; \sigma\right), \quad \sigma = \sqrt{\log(1 + \text{CV}^2)}$$
+$$\theta_s \sim \text{LogNormal}\!\left(\log(\bar\theta) - \tfrac{1}{2}\sigma^2,\; \sigma\right), \quad \sigma = \sqrt{\log(1 + \text{CV}^2)}$$ {#eq-pop-lognormal}
 
 Random draws are seeded deterministically from `Seed(OM)` so that results are reproducible.
 
@@ -92,7 +92,7 @@ There are two broad approaches to specifying a schedule (see @sec-schedules for 
 
 - *Year to year variation*: if a parameter `Pars$foo` is accompanied by a paired `Pars$fooSD` entry, independent lognormal deviations are applied in each year, rescaled to a mean of 1 within each simulation:
 
-  $$\theta_{s,t} = \theta_s \cdot \frac{\epsilon_{s,t}}{\bar\epsilon_s}, \quad \log\epsilon_{s,t} \sim \mathcal{N}\!\left(-\tfrac{1}{2}\sigma^2,\; \sigma\right)$$
+  $$\theta_{s,t} = \theta_s \cdot \frac{\epsilon_{s,t}}{\bar\epsilon_s}, \quad \log\epsilon_{s,t} \sim \mathcal{N}\!\left(-\tfrac{1}{2}\sigma^2,\; \sigma\right)$$ {#eq-pop-annual-dev}
 
   where $\sigma$ is the value of `Pars$fooSD` and $\bar\epsilon_s = T^{-1}\sum_t \epsilon_{s,t}$ is the mean of the deviations within a simulation. The deviations are independent between years: this is not a random walk. After processing, the `*SD` entry is removed from the parameter list.
 

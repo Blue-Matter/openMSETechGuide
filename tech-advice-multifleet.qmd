@@ -20,9 +20,9 @@ A single (complex total) `TAC` is allocated across fleets using `OM@FleetAllocat
 
 The fleets fishing a complex share the same vulnerable biomass, so the catch of each fleet depends on the effort of every other fleet. The efforts of all active fleets (those with a positive allocated TAC) are therefore solved jointly, so that each fleet's catch equals its allocated TAC:
 
-$$C_f(E_1, \dots, E_{n_f}) = \text{TAC}_f \quad \text{for every active fleet } f$$
+$$C_f(E_1, \dots, E_{n_f}) = \text{TAC}_f \quad \text{for every active fleet } f$$ {#eq-adv-tac-multifleet}
 
-where $C_f$ is the catch of fleet $f$ from the Baranov catch equation (@sec-tech-historical-catch), in the units and catch type of the TAC. The system is solved numerically on the log scale of effort.
+where $C_f$ is the catch of fleet $f$ from the Baranov catch equation (@eq-hist-catch-retained and @eq-hist-catch-discard), in the units and catch type of the TAC. The system is solved numerically on the log scale of effort.
 
 Each fleet's effort is bounded above by its effort ceiling: its maximum effort (`Effort@Maximum`) where one is set, the effort at which the fishing mortality cap (`OM@maxF`) is reached otherwise, and never more than any effort advice for that fleet (@sec-tech-advice-resolve). A fleet that cannot catch its TAC even at its ceiling fishes at the ceiling, and its TAC is not caught. The remaining fleets are solved with that fleet's effort fixed, so a severely depleted stock or a TAC that is larger than the stock can support does not affect the solution for the other fleets.
 
